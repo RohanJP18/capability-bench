@@ -1,6 +1,24 @@
-# File map — proposed target tree, not implemented
+# File map — M1 implementation and proposed target
 
-Starter contains documentation and skill only. Create source paths only when their milestone is approved; no empty scaffolding for appearance. Each milestone updates actual path, public functions, callers/dependencies and status here. Add `__init__.py` files as needed for chosen package layout. All paths below are proposed except shipped Markdown.
+M0 tooling exists. The following M1 paths are implemented in the working tree. Source paths are relative to `src/capability_bench/`. Package markers are `__init__.py` in the root, families, oracles, evaluation and analysis.
+
+| Actual path | Responsibility and caller |
+|---|---|
+| `configs/m1_mock.yaml`, `config.py` | CLI calls load_config for the strict offline fixture |
+| `cli.py` | main, demo and analyze compose dependencies. provenance hashes source, config and tooling and reads Git state |
+| `schemas.py`, `randomness.py` | Shared immutable Pydantic records, canonical_json, digest and derive_seed |
+| `families/base.py`, `families/constraints.py` | Family protocol and AllocationFamily.generate, render, verify with parse_assignment |
+| `oracles/matching.py` | MatchingOracle.solve calls iterative maximum_matching without verifier access |
+| `evaluation/validation.py` | CLI calls validate before admitting the task |
+| `evaluation/clients.py`, `evaluation/runner.py` | ModelClient and MockModelClient.generate, make_job and StaticRunner.run with injected family, client and store |
+| `evaluation/result_store.py` | SQLiteResultStore.put_task, reserve_job, finalize_result, iter_scores and close. Inline evidence in ignored results/m1.sqlite3 |
+| `analysis/metrics.py` | analyze calls summarize on persisted score rows |
+| `tests/test_generation.py`, `tests/test_oracles.py`, `tests/test_verification.py` | Cross-process identity, graph cross-checks and assignment cases |
+| `tests/test_runner.py`, `tests/test_result_store.py`, `tests/test_metrics.py` | Injection, CLI replay, integrity, rollback and scoring |
+
+## Target tree
+
+The following design inventory includes deferred features. Only the M1 subset above is implemented.
 
 ```text
 capability-bench/
@@ -55,3 +73,31 @@ capability-bench/
 | `datasets/`, `results/`, `reports/` | generated manifests/exports, local persistence, evidence/report | runtime artifacts, retention/ignore rules at M0 |
 
 Dependency direction: CLI → evaluation/analysis → research contracts; core never imports concrete provider or storage. Oracle/cache persistence via injected interface. Future Prime adapter belongs outside core and is not created now. Avoid cycles. Actual file paths and complexity must be reported with real diff after each approved change.
+
+## Overnight M1 audit
+
+cli.py local_head reads a loose branch or detached revision if Git fails. git_status unavailable forces conservative dirty=true. tests/test_provenance.py covers fallback and rejection.
+
+## Overnight M2
+
+configs/screen.yaml → cli.py generate → generation.load/Plan → candidates → registry (families/constraints.cycles, commitments.generate, state_tracking.generate) → transforms.rename → probes.Probe → oracles/cache.cached → direct verify → generation.build SQLite. inspect/export stream rows. oracles/state_interpreter.execute underlies explicit control construction. tests/test_probes.py covers the generation contract.
+
+## Overnight M3
+
+generation.build → evaluation/validation.quality → validation table. cli validate and generation.inspect → check_catalog → eligible (unique accepted records in a reader transaction). tests/test_quality.py and test_probes.py cover independent checks and projections.
+
+## Overnight M4
+
+cli.evaluate command → evaluation/scheduler.evaluate → stream (validated reader transaction) → Engine.run_one/request → rate_limiter.Window → adapters.Mock or Responses with injected async POST → Writer → ledger.Ledger. tests/test_ledger.py and tests/test_scheduler.py exercise failure boundaries.
+
+## Overnight M5
+
+cli report → analysis/reporting.reader (read transaction) → report (hash validation and score groups) → analysis/metrics.aggregate and paired → publish (summary, Markdown curves and separate selected_failures). evaluation/scheduler.py records verifier seconds for new runs. tests/test_reporting.py covers arithmetic and corrupt evidence.
+
+## Overnight M6
+
+performance/__init__.py and load_test.py main → catalog → generation.build → exercise → scheduler.evaluate → persisted checks. measure wraps the full async run. Delayed is a local Mock only. tests/test_load.py checks a five-job replay.
+
+## Overnight M7
+
+configs/confirmation.yaml → existing generation and validation → M7_SCREEN.json and M7_CONFIRM.json → set intersection → M7_DISCOVERY.md. Protocol and export digests in M7_FREEZE.json.
