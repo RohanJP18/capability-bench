@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/ruff.exe","args":["check","--no-cache","--select","I","--fix","src/capability_bench/probes.py","src/capability_bench/families/commitments.py","src/capability_bench/oracles/state_interpreter.py","src/capability_bench/families/state_tracking.py","src/capability_bench/families/transforms.py","src/capability_bench/oracles/cache.py","src/capability_bench/generation.py","src/capability_bench/cli.py","src/capability_bench/families/constraints.py","tests/test_probes.py"],"code":0}
+All checks passed!

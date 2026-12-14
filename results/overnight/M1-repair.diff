@@ -1,0 +1,109 @@
+--- a/docs/architecture/file_map.md
++++ b/docs/architecture/file_map.md
+@@ -73,3 +73,7 @@
+ | `datasets/`, `results/`, `reports/` | generated manifests/exports, local persistence, evidence/report | runtime artifacts, retention/ignore rules at M0 |
+ 
+ Dependency direction: CLI → evaluation/analysis → research contracts; core never imports concrete provider or storage. Oracle/cache persistence via injected interface. Future Prime adapter belongs outside core and is not created now. Avoid cycles. Actual file paths and complexity must be reported with real diff after each approved change.
++
++## Overnight M1 audit
++
++cli.py local_head reads a loose branch or detached revision if Git fails. git_status unavailable forces conservative dirty=true. tests/test_provenance.py covers fallback and rejection.
+--- a/docs/development/handoff.md
++++ b/docs/development/handoff.md
+@@ -22,3 +22,7 @@
+ 39 tests passed, lint and format passed. Demo twice and separate analysis exited 0. The second demo skipped both completed IDs. Database integrity returned ok and foreign key check returned no rows. Experiment m1-mock-v1, task 36bb31ebda6358223e6ca123a0b5d59538dfb2c0f6b17f24a40528c9c26322c2, derived seed 8727317201748682056. Verified 20 file hashes, fingerprint bb3120579dad036754d19974c85db09ade07e3749ce44913066d8a9bdbdb441b. Changed source or Git provenance can conflict with the saved experiment. Preserve the original database and use a distinct ignored database for a new provenance snapshot.
+ 
+ Rewards 1 and 0 from two scripted responses, no exclusions, $0. No capability result. Sparse construction uses O(n+E) work and space. Matching uses O(V+E sqrt(V)) time and O(V+E) space. Direct checks use expected linear work in graph and answer size. Durable per-job writes may limit throughput. No load profile, live access or automatic recovery. Interrupted jobs require review. No ADR changes. Await explicit acceptance and separate commit permission.
++
++## Overnight M1 audit
++
++overnight-m2-m7 @ 22c3576090059ee48df78f0c8f67bf693d709952. This supersedes the older uncommitted status above. Original source fingerprint confirmed. Baseline 38 passed, CLI replay blocked by Git access. Repaired suite 41 passed and Ruff clean. Use fresh databases. Original DB and sidecars unchanged. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/docs/development/progress.md
++++ b/docs/development/progress.md
+@@ -21,3 +21,7 @@
+ 
+ ## Update per milestone
+ Date, status, approval, exact paths, Git commit/diff, tests/exit codes, metrics/artifacts, complexity and limitations, blockers, next action. Never mark planned work complete. Keep mock and real experiment results distinct. No secrets.
++
++## Overnight M1 audit
++
++overnight-m2-m7 @ 22c3576090059ee48df78f0c8f67bf693d709952. This supersedes the older uncommitted status above. Original source fingerprint confirmed. Baseline 38 passed, CLI replay blocked by Git access. Repaired suite 41 passed and Ruff clean. Use fresh databases. Original DB and sidecars unchanged. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/src/capability_bench/cli.py
++++ b/src/capability_bench/cli.py
+@@ -1,6 +1,7 @@
+ import argparse
+ import asyncio
+ import hashlib
++import re
+ import shutil
+ import subprocess
+ from contextlib import closing
+@@ -35,12 +36,33 @@
+     hashes = {
+         p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
+     }
++    try:
++        revision = {
++            "commit": read("rev-parse", "HEAD").decode(),
++            "dirty": bool(read("status", "--porcelain", "--untracked-files=all")),
++        }
++    except (OSError, subprocess.CalledProcessError):
++        # Fail closed for consumers that require a verified clean checkout.
++        revision = {"commit": local_head(), "dirty": True, "git_status": "unavailable"}
+     return {
+-        "commit": read("rev-parse", "HEAD").decode(),
+-        "dirty": bool(read("status", "--porcelain", "--untracked-files=all")),
++        **revision,
+         "fingerprint": digest(hashes),
+         "files": hashes,
+     }
++
++
++def local_head() -> str:
++    """Resolve a detached HEAD or a loose local branch without invoking Git."""
++    git_dir = ROOT / ".git"
++    head = (git_dir / "HEAD").read_text(encoding="ascii").strip()
++    if head.startswith("ref: "):
++        ref = head[5:]
++        if not re.fullmatch(r"refs/heads/[A-Za-z0-9_/-]+", ref):
++            raise ValueError("Unsupported branch reference")
++        head = (git_dir / ref).read_text(encoding="ascii").strip()
++    if not re.fullmatch("[0-9a-f]{40}", head):
++        raise ValueError("Invalid HEAD")
++    return head
+ 
+ 
+ def demo(config_path: Path, path: Path):
+--- a/tests/test_provenance.py
++++ b/tests/test_provenance.py
+@@ -0,0 +1,30 @@
++from pathlib import Path
++
++import pytest
++
++from capability_bench import cli
++
++
++def test_fallback(monkeypatch):
++    def denied(*args, **kwargs):
++        raise PermissionError
++
++    monkeypatch.setattr(cli.subprocess, "check_output", denied)
++    monkeypatch.setattr(cli, "local_head", lambda: "a" * 40)
++    result = cli.provenance(Path("configs/m1_mock.yaml"))
++    assert result["git_status"] == "unavailable" and result["dirty"] is True
++    assert result["commit"] == "a" * 40 and len(result["fingerprint"]) == 64
++
++
++def test_local_head(tmp_path, monkeypatch):
++    monkeypatch.setattr(cli, "ROOT", tmp_path)
++    branch = tmp_path / ".git/refs/heads/test"
++    branch.parent.mkdir(parents=True)
++    branch.write_text("b" * 40)
++    head = tmp_path / ".git/HEAD"
++    head.write_text("ref: refs/heads/test")
++    assert cli.local_head() == "b" * 40
++    for bad in ("ref: refs/heads/../../other", "invalid"):
++        head.write_text(bad)
++        with pytest.raises(ValueError):
++            cli.local_head()

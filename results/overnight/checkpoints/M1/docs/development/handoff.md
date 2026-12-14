@@ -1,0 +1,24 @@
+# M1 handoff — awaiting Rohan's acceptance
+
+Owner approved M1 offline implementation and safeguards. No commit authorized. Clean M0 base 6d465ccfe5cb05cd571b82eab098c74109fe0bdc. Implementation remains dirty and untracked. See [actual file map](../architecture/file_map.md) and [progress](progress.md).
+
+CLI loads strict YAML, generates the seeded [3,3] fixture with P1=B and validates an independent matching. Only the public projection goes to the scripted client. Direct verification accepts both solutions. SQLite stores private validation evidence and atomic terminal results. Analysis streams saved scores. No network or credential required. Git must be accessible for demo provenance.
+
+## Reproduce from project root in PowerShell
+
+Use the existing environment. Create results if absent. Use a fresh test directory for each run.
+
+```powershell
+$uv = "$HOME\.local\bin\uv.exe"
+$tempPath = "results/pytest-" + [guid]::NewGuid().ToString("N")
+& $uv run --offline --no-sync pytest -q --tb=short -p no:cacheprovider --basetemp $tempPath
+& $uv run --offline --no-sync ruff check --no-cache .
+& $uv run --offline --no-sync ruff format --no-cache --check .
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+.\.venv\Scripts\python.exe -m capability_bench.cli demo --config configs/m1_mock.yaml --db results/m1.sqlite3
+.\.venv\Scripts\python.exe -m capability_bench.cli analyze --db results/m1.sqlite3 --experiment m1-mock-v1
+```
+
+39 tests passed, lint and format passed. Demo twice and separate analysis exited 0. The second demo skipped both completed IDs. Database integrity returned ok and foreign key check returned no rows. Experiment m1-mock-v1, task 36bb31ebda6358223e6ca123a0b5d59538dfb2c0f6b17f24a40528c9c26322c2, derived seed 8727317201748682056. Verified 20 file hashes, fingerprint bb3120579dad036754d19974c85db09ade07e3749ce44913066d8a9bdbdb441b. Changed source or Git provenance can conflict with the saved experiment. Preserve the original database and use a distinct ignored database for a new provenance snapshot.
+
+Rewards 1 and 0 from two scripted responses, no exclusions, $0. No capability result. Sparse construction uses O(n+E) work and space. Matching uses O(V+E sqrt(V)) time and O(V+E) space. Direct checks use expected linear work in graph and answer size. Durable per-job writes may limit throughput. No load profile, live access or automatic recovery. Interrupted jobs require review. No ADR changes. Await explicit acceptance and separate commit permission.

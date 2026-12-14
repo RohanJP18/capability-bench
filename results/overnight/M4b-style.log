@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/ruff.exe","args":["format","--no-cache","src/capability_bench/evaluation/adapters.py","src/capability_bench/evaluation/ledger.py","src/capability_bench/evaluation/scheduler.py","src/capability_bench/evaluation/rate_limiter.py","src/capability_bench/cli.py","tests/test_scheduler.py","tests/test_ledger.py"],"code":0}
+4 files reformatted, 3 files left unchanged

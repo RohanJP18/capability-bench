@@ -1,0 +1,5 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-c","import os,re,decimal\ndef valid(value,integer=False):\n if not re.fullmatch(r\"[0-9]+\" if integer else r\"[0-9]+(?:[.][0-9]+)?\",value):return False\n return decimal.Decimal(value)>0\nprint(\"enabled flag\",os.getenv(\"CAPABILITY_BENCH_LIVE\",\"\").lower() in (\"1\",\"true\"))\nprint(\"credential available\",bool(os.getenv(\"CAPABILITY_BENCH_OPENAI_API_KEY\",\"\").strip()))\nprint(\"budget valid\",valid(os.getenv(\"CAPABILITY_BENCH_BUDGET_USD\",\"\")))\nprint(\"request cap valid\",valid(os.getenv(\"CAPABILITY_BENCH_MAX_REQUESTS\",\"\"),True))"],"code":0}
+enabled flag False
+credential available False
+budget valid False
+request cap valid False

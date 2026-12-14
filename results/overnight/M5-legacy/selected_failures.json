@@ -1,0 +1,186 @@
+{
+  "manifest": "7167e0ed34d69a3bfee2a87daa4bbad7af52060a24cb474fde7974d8b02cfb7b",
+  "rows": [
+    {
+      "job": "07fd227de1485926f52ec731d79c7025477f06dae5726064518a365cb4596971",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "4a2b7a3e86bd6f53b57dc128cacc925ab3f46785a95e8553efe7eaba26de2ad1"
+    },
+    {
+      "job": "09aed5a22888e3410055faa12bcd77fd110a6980d531ab8e94c368958a3ad7e7",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "d60f93f5e1539fc32cb1790c77e70c7cc9d908879bd5d0ec7fd0e77547e04029"
+    },
+    {
+      "job": "2aee2147a52869a668d89db0c7f6a1a31c28c49c71a3babf0db322ab1506d2a3",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "550e0d371c82cbb966303ff67b71a705cc190487cadfe184a9f81a4567eafa76"
+    },
+    {
+      "job": "3454cc708a2a8fa566806b87b01384a6f1c427f22920406a121234194e10b6b7",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "d60f93f5e1539fc32cb1790c77e70c7cc9d908879bd5d0ec7fd0e77547e04029"
+    },
+    {
+      "job": "3a72c005454ff67223928b4a41d73bf99d0618a594bf15655e069305741deb5a",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "4132332e13814200dd938fa894c7e4ea3382b9bc3d1d2fd9a9a50cca616f2700"
+    },
+    {
+      "job": "3f316c235911e22f647deef97751d4d7a5e0860263876719c894348c7aa4ecb3",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "c82716f88c7a6ea3b228f659e95023e5556055695dcdbb49f9e1a39814c9d1ef"
+    },
+    {
+      "job": "402e8ce794e125381c14057d0e8e81bf922122ee052df9a2f23cb4850e519ca5",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "fa8e7bd9c022ac93d9bbbb885248f7f170f6ca1cebf88865fe4c0dd852979ab5"
+    },
+    {
+      "job": "53ea437473f4e2746c71208b8464059c84cad16b545792e2895e0ac1794434d1",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "4e33c49d9a410c49fd5388aacaed5da38d9c2a30db0fab6f78b967333effaca4"
+    },
+    {
+      "job": "58fd3333826605df32dc51bc9056a184a23e2634d6c160e77c8c65ad153c3d64",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "2d0db459587e5093c074262a0e15face5481298ac771af60e719a8defd8d5892"
+    },
+    {
+      "job": "62b6613b33721cd427eb5580468ce157983330982d0b7d7c4adb2f56be1b5482",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "ad95775b7fbddc8f39baa973a3b88387abed590dd6416b63de8396b135b10443"
+    },
+    {
+      "job": "6704b127ff384bd72fafb78197bea889e967879ce4abf5db6ef5aacbb37ff817",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "81293fb755220fc9a171d055671c6f62e7abfb186e48c55d50e790e332504b81"
+    },
+    {
+      "job": "77f86ace6b9619266f7d7545effad75027f951b3894961ba4083d8e175ba87aa",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "0a59c7f79a4db2f483e0ac0ce0b6b522f1ce7a5038a758ab54de97b942685dfb"
+    },
+    {
+      "job": "84260f7d10c8422dd6d07fce32342bba34d29093a46634dcca5a50dfb33e2751",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "6eaf2b63c8eb0a16e41492b7779c9c6a344bdd8fceda358a83c64197ee39a6b7"
+    },
+    {
+      "job": "8a7e1398fd6e01728d6ec2cd1120045244d8818c88e98a1963c9a6f7a675bd48",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "4a2b7a3e86bd6f53b57dc128cacc925ab3f46785a95e8553efe7eaba26de2ad1"
+    },
+    {
+      "job": "9447b4d1bb87d0f50bb2e6afac4a6937adbbfca7871374b4a5272278a6eb8f54",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "f8de1b3bd62c3f553d17d74467b45bf5a46af77211caf7ccbcf6fb8a71c07f84"
+    },
+    {
+      "job": "97b73e8bca69354a7e321a9d78e8ba94dc1ee02eabe9eb5598694ec84b45eeae",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "57d885900b7151da22837a2a5bb281b75cacfbbe706d476668fa303b50d04431"
+    },
+    {
+      "job": "a7c2ece1d759a4c8165c25e7339da870e50dd638610ec004f8c518f878201f31",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "f8de1b3bd62c3f553d17d74467b45bf5a46af77211caf7ccbcf6fb8a71c07f84"
+    },
+    {
+      "job": "acdf9a0d54669054df1f660ec70f0f962da584a8b0769d46dbf3c1a412f71138",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "4e33c49d9a410c49fd5388aacaed5da38d9c2a30db0fab6f78b967333effaca4"
+    },
+    {
+      "job": "b0354bcdbaef427f1016b2bc4f6a257348d15dd72ce36a859284c472db74f3dd",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "550e0d371c82cbb966303ff67b71a705cc190487cadfe184a9f81a4567eafa76"
+    },
+    {
+      "job": "b34ec3e85fffa80dcd794ac4c2493485c54ad8ff0c79d46a5e916e42e58214cd",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "c82716f88c7a6ea3b228f659e95023e5556055695dcdbb49f9e1a39814c9d1ef"
+    },
+    {
+      "job": "c127244511e027d84a1fa794fbac0286ba1697056caf0cf578d5fd661eeda90b",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "ad95775b7fbddc8f39baa973a3b88387abed590dd6416b63de8396b135b10443"
+    },
+    {
+      "job": "c190d86681ec2d76d58eb6ef9191d0f7e9f96675d8245015bebaf210cf1bea0a",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "81293fb755220fc9a171d055671c6f62e7abfb186e48c55d50e790e332504b81"
+    },
+    {
+      "job": "c5455f47e84b3faacdeb5d2d7dfabb7bfad3ee2b1b9501cfe004dbe36804a610",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "57d885900b7151da22837a2a5bb281b75cacfbbe706d476668fa303b50d04431"
+    },
+    {
+      "job": "c918659e7fa1a9c29f4f63a3f6edf9c9dd2df4396d45f6438f0cef4a5647f408",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "6c1ec6cd3423a757df69ec1374768e230e10c69139d2095c78fe1723d79bc347"
+    },
+    {
+      "job": "cd4d6e9e974b0997cd7d470a740f524b4303463ddb6b6d9482c5f6d4089706e7",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "4132332e13814200dd938fa894c7e4ea3382b9bc3d1d2fd9a9a50cca616f2700"
+    },
+    {
+      "job": "d1a1b0e3a8a2a48949a937353ef93ec6c365bc22c0a9fed2c9ef0412de18ede7",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "6c1ec6cd3423a757df69ec1374768e230e10c69139d2095c78fe1723d79bc347"
+    },
+    {
+      "job": "db3f0c28335d785990230112ebc5f4f1f5cdc688c38698894e3b84a412343b7e",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "fa8e7bd9c022ac93d9bbbb885248f7f170f6ca1cebf88865fe4c0dd852979ab5"
+    },
+    {
+      "job": "dce597882d834a6a89251df9f4041dfdb9870a956126a0c1e013d062e0a1740b",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "2d0db459587e5093c074262a0e15face5481298ac771af60e719a8defd8d5892"
+    },
+    {
+      "job": "e2f68c7c4b10234c41f7856e1d01d10ecda5764f3ddb634ccaa7485717cfe6a2",
+      "model": "mock-empty",
+      "reason": "format",
+      "task": "6eaf2b63c8eb0a16e41492b7779c9c6a344bdd8fceda358a83c64197ee39a6b7"
+    },
+    {
+      "job": "f37ef83fde595fad04a8e589122a3637a57e9d43427447f3fabc1b719c91aa74",
+      "model": "mock-malformed",
+      "reason": "format",
+      "task": "0a59c7f79a4db2f483e0ac0ce0b6b522f1ce7a5038a758ab54de97b942685dfb"
+    }
+  ],
+  "selection": "observed scored zeros only, unconfirmed"
+}

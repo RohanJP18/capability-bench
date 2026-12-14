@@ -1,0 +1,33 @@
+         213123 function calls (212473 primitive calls) in 0.398 seconds
+
+   Ordered by: cumulative time
+   List reduced from 213 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.398    0.398 load_test.py:32(measure)
+        1    0.006    0.006    0.398    0.398 generation.py:148(build)
+      100    0.014    0.000    0.253    0.003 validation.py:99(quality)
+     2300    0.044    0.000    0.184    0.000 probes.py:185(verify)
+1600/1000    0.002    0.000    0.130    0.000 {built-in method builtins.all}
+     1500    0.003    0.000    0.128    0.000 validation.py:134(accepts)
+     3702    0.005    0.000    0.104    0.000 __init__.py:183(dumps)
+     3702    0.006    0.000    0.098    0.000 encoder.py:183(encode)
+     2300    0.004    0.000    0.098    0.000 constraints.py:13(parse_object)
+     3602    0.076    0.000    0.090    0.000 encoder.py:205(iterencode)
+     1902    0.002    0.000    0.086    0.000 randomness.py:7(canonical_json)
+     2300    0.013    0.000    0.085    0.000 __init__.py:299(loads)
+      800    0.001    0.000    0.075    0.000 validation.py:159(<genexpr>)
+     2300    0.004    0.000    0.060    0.000 decoder.py:333(decode)
+      101    0.002    0.000    0.057    0.001 generation.py:127(candidates)
+      700    0.001    0.000    0.052    0.000 validation.py:160(<genexpr>)
+     1001    0.001    0.000    0.051    0.000 randomness.py:23(digest)
+     2300    0.045    0.000    0.049    0.000 decoder.py:344(raw_decode)
+      500    0.001    0.000    0.036    0.000 probes.py:150(task_hash)
+      100    0.009    0.000    0.030    0.000 state_tracking.py:8(generate)
+      100    0.001    0.000    0.024    0.000 cache.py:20(cached)
+      401    0.000    0.000    0.022    0.000 generation.py:38(encode)
+     1700    0.012    0.000    0.019    0.000 state_interpreter.py:4(execute)
+     3700    0.002    0.000    0.016    0.000 main.py:270(__init__)
+     4702    0.003    0.000    0.015    0.000 randomness.py:8(encode)
+
+

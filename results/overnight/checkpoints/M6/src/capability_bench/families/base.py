@@ -1,0 +1,9 @@
+from typing import Protocol
+
+from ..schemas import ExperimentConfig, PublicTask, TaskSpec, VerificationResult
+
+
+class Family(Protocol):
+    def generate(self, config: ExperimentConfig, seed: int) -> TaskSpec: ...
+    def render(self, task: TaskSpec) -> PublicTask: ...
+    def verify(self, task: TaskSpec, outcome: str) -> VerificationResult: ...

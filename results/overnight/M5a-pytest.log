@@ -1,0 +1,4 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-m","pytest","-q","--tb=short","-p","no:cacheprovider","--basetemp","results/overnight/M5a-tmp"],"code":0}
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 3.09s

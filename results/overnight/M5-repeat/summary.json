@@ -1,0 +1,589 @@
+{
+  "accounted_nanodollars": 0,
+  "generation": {
+    "attempts": 27,
+    "counts": {
+      "unique": 15,
+      "variant": 12
+    },
+    "gates": {
+      "accepted": 27
+    },
+    "hits": 0,
+    "oracle_s": {
+      "mean": 4.566296680692445e-05,
+      "n": 27,
+      "p50": 3.9700011257082224e-05,
+      "p95": 9.600000339560211e-05
+    },
+    "rejected_fraction": 0.0
+  },
+  "halted": null,
+  "latency_s": {
+    "mean": 3.858999601410081e-05,
+    "n": 30,
+    "p50": 3.239998477511108e-05,
+    "p95": 5.849997978657484e-05
+  },
+  "models": {
+    "mock-empty": {
+      "attempted": 15,
+      "cells": {
+        "C1": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "C2": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "C3": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "D1": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "D2": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "D3": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "S1": {
+          "n": 3,
+          "rate": 0.0
+        },
+        "S2": {
+          "n": 3,
+          "rate": 0.0
+        },
+        "S3": {
+          "n": 3,
+          "rate": 0.0
+        }
+      },
+      "covered": 15,
+      "diagnostics": {},
+      "excluded": {},
+      "families": {
+        "allocation": 0.0,
+        "commitment": 0.0,
+        "state": 0.0
+      },
+      "k": 2,
+      "k_coverage": 0,
+      "macro_family": 0.0,
+      "micro": 0.0,
+      "outcomes": {
+        "format": 15
+      },
+      "pass_k": null,
+      "pooled": 0.0,
+      "samples": [
+        {
+          "cell": "C1",
+          "family": "allocation",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "6eaf2b63c8eb0a16e41492b7779c9c6a344bdd8fceda358a83c64197ee39a6b7",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "C2",
+          "family": "allocation",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "d60f93f5e1539fc32cb1790c77e70c7cc9d908879bd5d0ec7fd0e77547e04029",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "C3",
+          "family": "allocation",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "6c1ec6cd3423a757df69ec1374768e230e10c69139d2095c78fe1723d79bc347",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "D1",
+          "family": "commitment",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "2d0db459587e5093c074262a0e15face5481298ac771af60e719a8defd8d5892",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "D2",
+          "family": "commitment",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "f8de1b3bd62c3f553d17d74467b45bf5a46af77211caf7ccbcf6fb8a71c07f84",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "D3",
+          "family": "commitment",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "81293fb755220fc9a171d055671c6f62e7abfb186e48c55d50e790e332504b81",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S1",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "0a59c7f79a4db2f483e0ac0ce0b6b522f1ce7a5038a758ab54de97b942685dfb",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S1",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "4a2b7a3e86bd6f53b57dc128cacc925ab3f46785a95e8553efe7eaba26de2ad1",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S1",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "57d885900b7151da22837a2a5bb281b75cacfbbe706d476668fa303b50d04431",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S2",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "4132332e13814200dd938fa894c7e4ea3382b9bc3d1d2fd9a9a50cca616f2700",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S2",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "4e33c49d9a410c49fd5388aacaed5da38d9c2a30db0fab6f78b967333effaca4",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S2",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "c82716f88c7a6ea3b228f659e95023e5556055695dcdbb49f9e1a39814c9d1ef",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S3",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "550e0d371c82cbb966303ff67b71a705cc190487cadfe184a9f81a4567eafa76",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S3",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "ad95775b7fbddc8f39baa973a3b88387abed590dd6416b63de8396b135b10443",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S3",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "fa8e7bd9c022ac93d9bbbb885248f7f170f6ca1cebf88865fe4c0dd852979ab5",
+          "valid": 1,
+          "wilson95": null
+        }
+      ],
+      "scored": 15,
+      "successful": 0,
+      "tasks": 15
+    },
+    "mock-malformed": {
+      "attempted": 15,
+      "cells": {
+        "C1": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "C2": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "C3": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "D1": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "D2": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "D3": {
+          "n": 1,
+          "rate": 0.0
+        },
+        "S1": {
+          "n": 3,
+          "rate": 0.0
+        },
+        "S2": {
+          "n": 3,
+          "rate": 0.0
+        },
+        "S3": {
+          "n": 3,
+          "rate": 0.0
+        }
+      },
+      "covered": 15,
+      "diagnostics": {},
+      "excluded": {},
+      "families": {
+        "allocation": 0.0,
+        "commitment": 0.0,
+        "state": 0.0
+      },
+      "k": 2,
+      "k_coverage": 0,
+      "macro_family": 0.0,
+      "micro": 0.0,
+      "outcomes": {
+        "format": 15
+      },
+      "pass_k": null,
+      "pooled": 0.0,
+      "samples": [
+        {
+          "cell": "C1",
+          "family": "allocation",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "6eaf2b63c8eb0a16e41492b7779c9c6a344bdd8fceda358a83c64197ee39a6b7",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "C2",
+          "family": "allocation",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "d60f93f5e1539fc32cb1790c77e70c7cc9d908879bd5d0ec7fd0e77547e04029",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "C3",
+          "family": "allocation",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "6c1ec6cd3423a757df69ec1374768e230e10c69139d2095c78fe1723d79bc347",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "D1",
+          "family": "commitment",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "2d0db459587e5093c074262a0e15face5481298ac771af60e719a8defd8d5892",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "D2",
+          "family": "commitment",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "f8de1b3bd62c3f553d17d74467b45bf5a46af77211caf7ccbcf6fb8a71c07f84",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "D3",
+          "family": "commitment",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "81293fb755220fc9a171d055671c6f62e7abfb186e48c55d50e790e332504b81",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S1",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "0a59c7f79a4db2f483e0ac0ce0b6b522f1ce7a5038a758ab54de97b942685dfb",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S1",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "4a2b7a3e86bd6f53b57dc128cacc925ab3f46785a95e8553efe7eaba26de2ad1",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S1",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "57d885900b7151da22837a2a5bb281b75cacfbbe706d476668fa303b50d04431",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S2",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "4132332e13814200dd938fa894c7e4ea3382b9bc3d1d2fd9a9a50cca616f2700",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S2",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "4e33c49d9a410c49fd5388aacaed5da38d9c2a30db0fab6f78b967333effaca4",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S2",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "c82716f88c7a6ea3b228f659e95023e5556055695dcdbb49f9e1a39814c9d1ef",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S3",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "550e0d371c82cbb966303ff67b71a705cc190487cadfe184a9f81a4567eafa76",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S3",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "ad95775b7fbddc8f39baa973a3b88387abed590dd6416b63de8396b135b10443",
+          "valid": 1,
+          "wilson95": null
+        },
+        {
+          "cell": "S3",
+          "family": "state",
+          "pass_k": null,
+          "rate": 0.0,
+          "success": 0,
+          "task": "fa8e7bd9c022ac93d9bbbb885248f7f170f6ca1cebf88865fe4c0dd852979ab5",
+          "valid": 1,
+          "wilson95": null
+        }
+      ],
+      "scored": 15,
+      "successful": 0,
+      "tasks": 15
+    }
+  },
+  "pairs": [
+    {
+      "binary": {
+        "agreement": 1.0,
+        "delta": 0.0,
+        "left_higher": 0,
+        "n": 15,
+        "right_higher": 0,
+        "unmatched": 0
+      },
+      "left": "mock-empty",
+      "right": "mock-malformed",
+      "task": {
+        "agreement": 1.0,
+        "delta": 0.0,
+        "left_higher": 0,
+        "n": 15,
+        "right_higher": 0,
+        "unmatched": 0
+      }
+    }
+  ],
+  "protocol": {
+    "experiment": "mock-v1",
+    "grader": "quality-v2",
+    "limits": {
+      "budget": 0,
+      "concurrency": 2,
+      "mode": "static",
+      "queue": 16,
+      "repeats": 1,
+      "requests": 20000,
+      "retries": 0,
+      "rpm": 60000,
+      "timeout": 120.0,
+      "tpm": 1000000000,
+      "workers": 5
+    },
+    "manifest": "7167e0ed34d69a3bfee2a87daa4bbad7af52060a24cb474fde7974d8b02cfb7b",
+    "models": [
+      {
+        "effort": "medium",
+        "input_price": 0,
+        "name": "mock-empty",
+        "output": 4096,
+        "output_price": 0
+      },
+      {
+        "effort": "medium",
+        "input_price": 0,
+        "name": "mock-malformed",
+        "output": 4096,
+        "output_price": 0
+      }
+    ],
+    "source": {
+      "commit": "22c3576090059ee48df78f0c8f67bf693d709952",
+      "dirty": true,
+      "files": {
+        "configs/screen.yaml": "2a29dae16379896da2bfb82fc04d8fee471d8b681a64b8524bd1ba6572161571",
+        "pyproject.toml": "3b37f7f614063edc7ec1c056cd9e9a5c930c4d54a2ee77375f9305935311b523",
+        "src/capability_bench/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "src/capability_bench/analysis/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "src/capability_bench/analysis/metrics.py": "35f0432fdd6f81d40dffe88decdccdf9f9fc098ea2337e350ff5a28b23f7fec8",
+        "src/capability_bench/analysis/reporting.py": "e326e9f6389901a308e8cabbbcf178f842bb69fd152ec07c05681def7cbe3524",
+        "src/capability_bench/cli.py": "dbaefe370f50e490d6b253304e5bed9ee95f9c8f6b4d1ac2457ab732827ebe72",
+        "src/capability_bench/config.py": "2142eb7a94252f0e91f3479941e31c23a9297ff22a4b00ca375eb21047f3c4c2",
+        "src/capability_bench/evaluation/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "src/capability_bench/evaluation/adapters.py": "852b2acb9855c02b32ad46a42a05b83ec57528c9df0d130bf77bfed2eeff1215",
+        "src/capability_bench/evaluation/clients.py": "a006c6d37f5fb9327a8bb4bafed05072ee148f93e7d9d18e2ab87fb952bdf2d3",
+        "src/capability_bench/evaluation/ledger.py": "123208f60b4f19b548d36164736011ad1d3f3b78ce757d4172df3c8ad72a9fcf",
+        "src/capability_bench/evaluation/rate_limiter.py": "2d77750d81bb6d19c24b49a2c9d212b5701351efa3970322665ecde009d1b384",
+        "src/capability_bench/evaluation/result_store.py": "1f558546bce108a6906d0e862630a2d532155a033e6be4d32ee48ccf397fcce4",
+        "src/capability_bench/evaluation/runner.py": "d7d6a0642d4a812ce7a936e422a68b1b9d1784df92e0da31dbc57a088bd340b8",
+        "src/capability_bench/evaluation/scheduler.py": "8096ecb2551d21a4f6398f8e06cf97d2a41ac2e4324c51f3aaeca33be2085743",
+        "src/capability_bench/evaluation/validation.py": "58991d7d37c60e7af8d7d9c37a6aa05fd26901bdd73982065770398103005141",
+        "src/capability_bench/families/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "src/capability_bench/families/base.py": "0998a0da5811df30c8135c0f9c6562874d4ba819c31b5e2b1bf06c37b752f8ca",
+        "src/capability_bench/families/commitments.py": "718c9f66ec71cd5c53d7d588983dfc63f276b9f59a6ccb16cd1831f48581415a",
+        "src/capability_bench/families/constraints.py": "4b178f9620939a5e0023d1cfe216a5ffee2e02b444a0f16059fb04bb28af0271",
+        "src/capability_bench/families/state_tracking.py": "0ade0bac6a7d7121241024dea131c1538c7b88271adcd155cbbe53bec20792a7",
+        "src/capability_bench/families/transforms.py": "c15411a5521539b12834e7aaec7db70234e0e9822bc711ad9a724602078bec87",
+        "src/capability_bench/generation.py": "33ccbf15e2ff36ab7f426d6b012b107edd7b01128eca1b5cc12e4f15e5e5d7d9",
+        "src/capability_bench/oracles/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "src/capability_bench/oracles/cache.py": "29665df97e60a6b8e5b0473e0ffc0f05e49f5b47e9d567350f5bf4464fb930c2",
+        "src/capability_bench/oracles/matching.py": "3685bc084bc14c17ea889a19d713de520ef70ce23c99e713d264680f8a512639",
+        "src/capability_bench/oracles/state_interpreter.py": "c807fedb86c2795aed7f42b4e1a16431c372b6ba4f46726f6a05d08fc140b72d",
+        "src/capability_bench/probes.py": "33454474ce1c70201e08d65cb8f3976b64dbd5ba20070375a429c43b8d5546e3",
+        "src/capability_bench/randomness.py": "2d0c89901e4d11414743b242217703de9ee9099e50c258a9cf3cea3f21643c11",
+        "src/capability_bench/schemas.py": "966374ec364fd2d9f7466aa23ac882028e0c1af84a7e13f8aab16d1e2eef3ce5",
+        "uv.lock": "ce137cbf9a41b928db8c57254e61457b9906ebb3b75f68281a5ce3b26da23b6f"
+      },
+      "fingerprint": "478666ea8223c995b8fec7c21e512a2bbffd7c2b66c6e3bcc45bfd8a023b59d1",
+      "git_status": "unavailable"
+    },
+    "stage": "mock",
+    "version": "scheduler-1"
+  },
+  "requests": 30,
+  "rollout_s": {
+    "mean": 0.009134733334455329,
+    "n": 30,
+    "p50": 0.008288900018669665,
+    "p95": 0.011980799987213686
+  },
+  "runs": [
+    {
+      "active_peak": 1,
+      "elapsed_s": 0.14451890002237633,
+      "finalized": 30,
+      "finalized_per_s": 207.5853054192566,
+      "pending_peak": 16,
+      "skipped": 0,
+      "state": [
+        30,
+        0,
+        null
+      ],
+      "writer_peak": 5,
+      "writer_wait_s": 0.30928379998658784
+    }
+  ],
+  "usage": {
+    "inputs": 0,
+    "ok": 30,
+    "outputs": 0
+  },
+  "verifier_s": {
+    "mean": 2.8156665697072942e-05,
+    "n": 30,
+    "p50": 2.720000338740647e-05,
+    "p95": 3.670001751743257e-05
+  }
+}

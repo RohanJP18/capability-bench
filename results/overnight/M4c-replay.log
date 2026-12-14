@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-c","import sys;sys.path.insert(0,\"src\");from capability_bench.cli import main;main()","evaluate","--db","results/overnight/M4c.sqlite3","--catalog","results/overnight/quality.sqlite3"],"code":0}
+{'writer_peak': 5, 'writer_wait_s': 0.054474700009450316, 'active_peak': 0, 'pending_peak': 8, 'skipped': 30, 'finalized': 0, 'state': (30, 0, None), 'elapsed_s': 0.05974309999146499}

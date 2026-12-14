@@ -1,0 +1,14 @@
+{
+  "accepted": 10000,
+  "counts": {
+    "unchanged": 42,
+    "unique": 10000
+  },
+  "cpu": 24.78125,
+  "db_bytes": 29904896,
+  "manifest": "3cc18123d1d148f5b1d82e4888a5c4466d22cdb8d663f743d69f08de6b9aa518",
+  "oracle_s": 0.8482399991189595,
+  "peak_python": 195137,
+  "unique_per_s": 395.21984443758396,
+  "wall": 25.302373199985595
+}

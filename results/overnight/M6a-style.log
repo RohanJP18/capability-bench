@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/ruff.exe","args":["format","--no-cache","src/capability_bench/performance/__init__.py","src/capability_bench/performance/load_test.py","tests/test_load.py"],"code":0}
+2 files reformatted, 1 file left unchanged

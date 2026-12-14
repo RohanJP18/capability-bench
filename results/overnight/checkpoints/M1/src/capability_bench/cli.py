@@ -1,0 +1,103 @@
+import argparse
+import asyncio
+import hashlib
+import shutil
+import subprocess
+from contextlib import closing
+from pathlib import Path
+
+from .analysis.metrics import summarize
+from .config import load_config
+from .evaluation.clients import MockModelClient
+from .evaluation.result_store import SQLiteResultStore
+from .evaluation.runner import StaticRunner, make_job
+from .evaluation.validation import validate
+from .families.constraints import AllocationFamily
+from .oracles.matching import MatchingOracle
+from .randomness import derive_seed, digest
+from .schemas import ModelConfig, Protocol
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def provenance(config: Path) -> dict:
+    git = shutil.which("git") or str(Path.home() / "AppData/Local/Programs/Git/cmd/git.exe")
+
+    def read(*args):
+        return subprocess.check_output([git, "--no-optional-locks", *args], cwd=ROOT).strip()
+
+    paths = [
+        *(ROOT / "src/capability_bench").rglob("*.py"),
+        ROOT / "pyproject.toml",
+        ROOT / "uv.lock",
+        config.resolve(),
+    ]
+    hashes = {
+        p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
+    }
+    return {
+        "commit": read("rev-parse", "HEAD").decode(),
+        "dirty": bool(read("status", "--porcelain", "--untracked-files=all")),
+        "fingerprint": digest(hashes),
+        "files": hashes,
+    }
+
+
+def demo(config_path: Path, path: Path):
+    config = load_config(config_path)
+    family = AllocationFamily()
+    task = family.generate(
+        config, derive_seed(config.master_seed, "allocation.presentation", "fixture-6", 0)
+    )
+    oracle = MatchingOracle().solve(task)
+    report = validate(task, oracle, family)
+    protocol = Protocol(
+        config=config, manifest_hash=digest([task.task_hash, task.seed, task.lineage_id])
+    )
+    source = provenance(config_path)
+    print(
+        "offline | 1 fixture | up to 2 mock calls | $0",
+        task.task_hash,
+        oracle.status,
+        report.status,
+    )
+    with closing(SQLiteResultStore(path)) as store:
+        store.put_task(task, oracle, report, protocol, source)
+        if report.status != "accepted":
+            raise ValueError(report.reason)
+        runner = StaticRunner(family, MockModelClient(), store)
+        for scenario in config.scenarios:
+            job = make_job(task, family.render(task), ModelConfig(model_id=scenario), protocol)
+            record = asyncio.run(runner.run(job, task, protocol))
+            print(
+                scenario,
+                job.rollout_id,
+                "skipped" if record is None else record.status,
+                record.verification.reward if record and record.verification else "",
+            )
+    analyze(path, config.experiment_id)
+
+
+def analyze(path: Path, experiment: str):
+    with closing(SQLiteResultStore(path, readonly=True)) as store:
+        print(summarize(store.iter_scores(experiment)).model_dump_json())
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("demo")
+    run.add_argument("--config", type=Path, required=True)
+    run.add_argument("--db", type=Path, required=True)
+    report = commands.add_parser("analyze")
+    report.add_argument("--db", type=Path, required=True)
+    report.add_argument("--experiment", required=True)
+    args = parser.parse_args()
+    if args.command == "demo":
+        demo(args.config, args.db)
+    else:
+        analyze(args.db, args.experiment)
+
+
+if __name__ == "__main__":
+    main()

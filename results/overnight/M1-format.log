@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/ruff.exe","args":["format","--no-cache","--check","src","tests"],"code":0}
+23 files already formatted

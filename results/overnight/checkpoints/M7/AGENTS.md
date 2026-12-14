@@ -1,0 +1,21 @@
+# Project instructions — capability-bench
+
+Read this file and use `.agents/skills/research-engineering-copilot/SKILL.md` for every implementation milestone, research experiment, architecture change and review. Owner: Rohan. The approved direction is in `PROJECT_ROADMAP.md` and `docs/architecture/architecture_decisions.md`. Resolve conflicts with the owner; ADR-017 supersedes ADR-007 storage only. This starter is documentation, not permission to implement.
+
+## Mandatory approval gates
+- Start read-only. Inspect repository status, applicable specs, current milestone and relevant ADRs. Never assume a clean tree or erase unrelated work.
+- Before **any** implementation or dependency installation, give a preflight: milestone scope, proposed file changes (paths and add/modify/delete), architecture/data-flow diagram, interfaces, algorithms, rationale/alternatives, complexity and bottlenecks, acceptance tests, commands and risks. Stop and wait for explicit owner approval of this scope. No edits during preflight, including to documentation.
+- Implement only the approved scope. If an unapproved path, new dependency, schema change, experiment change, framework change, destructive operation or architectural deviation becomes necessary, stop and propose the change (ADR where consequential). Do not use approval for one milestone to justify another.
+- No paid calls, training, external uploads, public repository creation, or assessment access without separate explicit authorization and a budget/protocol. No secrets in output. Do not request or use private assessment credentials. Preserve user changes; do not reset, clean or force-push.
+- After implementation, run approved tests, inspect real diffs including untracked files, update approved living docs and report using skill postflight. Distinguish measured from estimated performance and mock from live results. Stop. Commit only after explicit acceptance/commit authorization. No automatic next milestone.
+
+## Engineering requirements
+For every significant component, explain time and space complexity with input definitions, relevant cases and assumptions; likely scalability bottlenecks; why chosen design is preferable to alternatives; and actual measured performance when available. For API/storage/scheduler components use appropriate throughput, latency, memory, quotas, cost and I/O analysis instead of invented Big-O. Give a small worked example and component/data-flow diagram where useful. Keep docs aligned to implementation, not aspirational claims.
+
+Keep research core independent of model clients and frameworks. Use pure/testable transitions, isolated episodes, explicit public vs private task views, stable hashes/seeds, efficient algorithms and bounded work. SQLite is authoritative for jobs/results; JSONL exports. Do not reimplement full Prime Intellect or build distributed services in discovery. Build a vertical slice first; add abstractions for real variation. Follow Windows-compatible Python/uv development; pin dependency versions after approval. Use tests and static checks as available.
+
+## Research integrity
+Freeze confirmation protocol before evaluation, separate discovery/development/confirmation/training/test as applicable. Use same task instances for paired comparisons. Do not silently switch model IDs, prompt/tool access, budgets, scoring, or exclusion rules. Keep model failures separate from infrastructure/task/verifier failures. Do not claim a gap from unvalidated tasks or hypothetical numbers. Never count cached model outputs as independent attempts. Validate oracle, NOP, alternatives and mutations. Preserve raw observable trajectories (not private reasoning), provenance and evidence, sanitize secrets, and distinguish empirical difficulty from structural complexity. Report uncertainty and selection bias; Sol-filtered subset is not a representative benchmark.
+
+## Living docs
+Within approved milestone scope update `docs/development/progress.md`, `docs/development/handoff.md`, `docs/architecture/file_map.md` (if changed), and record ADR deviations only with approval. For postflight include real commands, test results and missing tests; don't claim checks not run. See skill reference templates for exact review contents.

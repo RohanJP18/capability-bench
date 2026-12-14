@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/ruff.exe","args":["format","--no-cache","src/capability_bench/generation.py","src/capability_bench/evaluation/validation.py","src/capability_bench/cli.py","tests/test_quality.py","tests/test_probes.py"],"code":0}
+4 files reformatted, 1 file left unchanged

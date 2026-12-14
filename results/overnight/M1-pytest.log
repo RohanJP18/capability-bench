@@ -1,0 +1,46 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-m","pytest","-q","--tb=short","-p","no:cacheprovider","--basetemp","results/overnight/M1-tmp"],"code":1}
+......................F................                                  [100%]
+================================== FAILURES ===================================
+_______________________________ test_cli_replay _______________________________
+tests\test_runner.py:91: in test_cli_replay
+    assert cli(*args).count("completed") == 2
+           ^^^^^^^^^^
+tests\test_runner.py:77: in cli
+    return subprocess.check_output(
+..\..\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\subprocess.py:466: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+..\..\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\subprocess.py:571: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['C:\\Users\\sroha\\Projects\\capability-bench-setup\\.venv\\Scripts\\python.exe', '-m', 'capability_bench.cli', 'demo', '--config', 'configs/m1_mock.yaml', '--db', 'C:\\Users\\sroha\\Projects\\capability-bench-setup\\results\\overnight\\M1-tmp\\test_cli_replay0\\replay.sqlite3']' returned non-zero exit status 1.
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sroha\Projects\capability-bench-setup\src\capability_bench\cli.py", line 103, in <module>
+    main()
+  File "C:\Users\sroha\Projects\capability-bench-setup\src\capability_bench\cli.py", line 97, in main
+    demo(args.config, args.db)
+  File "C:\Users\sroha\Projects\capability-bench-setup\src\capability_bench\cli.py", line 57, in demo
+    source = provenance(config_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sroha\Projects\capability-bench-setup\src\capability_bench\cli.py", line 39, in provenance
+    "commit": read("rev-parse", "HEAD").decode(),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sroha\Projects\capability-bench-setup\src\capability_bench\cli.py", line 27, in read
+    return subprocess.check_output([git, "--no-optional-locks", *args], cwd=ROOT).strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sroha\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sroha\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sroha\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\sroha\AppData\Roaming\uv\python\cpython-3.12.16-windows-x86_64-none\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied
+=========================== short test summary info ===========================
+FAILED tests/test_runner.py::test_cli_replay - subprocess.CalledProcessError:...
+1 failed, 38 passed in 0.88s

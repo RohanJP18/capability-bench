@@ -1,0 +1,1084 @@
+--- a/docs/architecture/file_map.md
++++ b/docs/architecture/file_map.md
+@@ -85,3 +85,7 @@
+ ## Overnight M3
+ 
+ generation.build → evaluation/validation.quality → validation table. cli validate and generation.inspect → check_catalog → eligible (unique accepted records in a reader transaction). tests/test_quality.py and test_probes.py cover independent checks and projections.
++
++## Overnight M4
++
++cli.evaluate command → evaluation/scheduler.evaluate → stream (validated reader transaction) → Engine.run_one/request → rate_limiter.Window → adapters.Mock or Responses with injected async POST → Writer → ledger.Ledger. tests/test_ledger.py and tests/test_scheduler.py exercise failure boundaries.
+--- a/docs/development/handoff.md
++++ b/docs/development/handoff.md
+@@ -34,3 +34,7 @@
+ ## Overnight M3
+ 
+ AC-05/06/07 offline gates passed. M3b 56 passed in 1.68 s, Ruff clean. quality.sqlite3 manifest 7167e0ed, quality.jsonl 27 accepted variants, 15 eligible. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M4
++
++Offline AC-07–10 passed. M4c 74 passed in 2.84 s, lint and format exit 0. M4c.sqlite3 contains 30 mock results, replay skipped 30. No live transport enabled. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/docs/development/progress.md
++++ b/docs/development/progress.md
+@@ -33,3 +33,7 @@
+ ## Overnight M3
+ 
+ AC-05/06/07 offline gates passed. M3b 56 passed in 1.68 s, Ruff clean. quality.sqlite3 manifest 7167e0ed, quality.jsonl 27 accepted variants, 15 eligible. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M4
++
++Offline AC-07–10 passed. M4c 74 passed in 2.84 s, lint and format exit 0. M4c.sqlite3 contains 30 mock results, replay skipped 30. No live transport enabled. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/src/capability_bench/cli.py
++++ b/src/capability_bench/cli.py
+@@ -122,7 +122,26 @@
+         if name == "export":
+             command.add_argument("--output", type=Path, required=True)
+             command.add_argument("--private", action="store_true")
++    evaluate = commands.add_parser("evaluate")
++    evaluate.add_argument("--catalog", type=Path, required=True)
++    evaluate.add_argument("--db", type=Path, required=True)
+     args = parser.parse_args()
++    if args.command == "evaluate":
++        from .evaluation.scheduler import Limits, Model, evaluate
++
++        source = provenance(ROOT / "configs/screen.yaml")
++        print(
++            asyncio.run(
++                evaluate(
++                    args.catalog,
++                    args.db,
++                    (Model(name="mock-empty"), Model(name="mock-malformed")),
++                    Limits(),
++                    source=source,
++                )
++            )
++        )
++        return
+     if args.command in ("generate", "inspect", "export", "validate"):
+         from . import generation
+ 
+--- a/src/capability_bench/evaluation/adapters.py
++++ b/src/capability_bench/evaluation/adapters.py
+@@ -0,0 +1,109 @@
++"""Offline transports only. The Responses contract is a mock-tested assumption."""
++
++import asyncio
++from typing import Literal, Protocol
++
++from pydantic import Field
++
++from ..randomness import canonical_json
++from ..schemas import Record
++
++
++class Model(Record):
++    name: Literal["mock-empty", "mock-malformed", "gpt-6.1-sol", "gpt-6.2-sol"]
++    effort: Literal["medium"] = "medium"
++    output: Literal[4096] = 4096
++    # Integer nanodollars per token. Nonzero prices in tests are synthetic.
++    input_price: int = Field(default=0, ge=0, le=1000000)
++    output_price: int = Field(default=0, ge=0, le=1000000)
++
++    def reserve(self, tokens):
++        return tokens * self.input_price + self.output * self.output_price
++
++
++class Reply(Record):
++    text: str = Field(max_length=200000)
++    model: str
++    inputs: int = Field(ge=0)
++    outputs: int = Field(ge=0)
++    finish: Literal["stop", "length"] = "stop"
++    request_id: str | None = None
++
++
++class Client(Protocol):
++    async def generate(self, prompt: str, model: Model) -> Reply: ...
++
++
++class Failure(Exception):
++    def __init__(self, kind="uncertain", delay=0.0):
++        self.kind = kind
++        self.delay = delay
++        super().__init__(kind)
++
++
++class Mock:
++    async def generate(self, prompt, model):
++        if not model.name.startswith("mock-"):
++            raise Failure("unsupported")
++        await asyncio.sleep(0)
++        return Reply(
++            text="" if model.name == "mock-empty" else "{", model=model.name, inputs=0, outputs=0
++        )
++
++
++class Responses:
++    endpoint = "https://api.openai.com/v1/responses"
++
++    def __init__(self, post):
++        self.post = post
++
++    async def generate(self, prompt, model):
++        if model.name.startswith("mock-") or min(model.input_price, model.output_price) <= 0:
++            raise Failure("unsupported")
++        body = {
++            "model": model.name,
++            "input": prompt,
++            "store": False,
++            "reasoning": {"effort": model.effort},
++            "max_output_tokens": model.output,
++            "service_tier": "default",
++        }
++        status, data = await self.post(self.endpoint, canonical_json(body))
++        if status in (401, 403):
++            raise Failure("auth")
++        if status in (400, 404, 422):
++            raise Failure("unsupported")
++        if status != 200:
++            # Even 429 isn't replayable without an explicit non-execution guarantee.
++            raise Failure()
++        try:
++            if data["model"] != model.name:
++                raise Failure("identity")
++            finish = data["status"]
++            truncated = finish == "incomplete" and data["incomplete_details"]["reason"] == (
++                "max_output_tokens"
++            )
++            if finish != "completed" and not truncated:
++                raise Failure()
++            parts = []
++            for item in data["output"]:
++                if item["type"] == "reasoning":
++                    continue
++                if item["type"] != "message" or item["role"] != "assistant":
++                    raise Failure()
++                for part in item["content"]:
++                    if part["type"] != "output_text":
++                        raise Failure()
++                    parts.append(part["text"])
++            if not parts and not truncated:
++                raise Failure()
++            return Reply(
++                text="".join(parts),
++                model=model.name,
++                inputs=data["usage"]["input_tokens"],
++                outputs=data["usage"]["output_tokens"],
++                finish="length" if truncated else "stop",
++                request_id=data["id"],
++            )
++        except (ValueError, KeyError, TypeError):
++            raise Failure() from None
+--- a/src/capability_bench/evaluation/rate_limiter.py
++++ b/src/capability_bench/evaluation/rate_limiter.py
+@@ -0,0 +1,31 @@
++import asyncio
++import time
++from collections import deque
++
++
++class Window:
++    """Single coordinator. Admission lock is held through durable reservation."""
++
++    def __init__(self, rpm, tpm, clock=time.monotonic, sleep=asyncio.sleep):
++        if min(rpm, tpm) < 1:
++            raise ValueError("Positive quotas required")
++        self.rpm, self.tpm = rpm, tpm
++        self.clock, self.sleep = clock, sleep
++        self.lock = asyncio.Lock()
++        self.events = deque()
++        self.tokens = 0
++
++    async def wait(self, tokens):
++        if tokens > self.tpm:
++            raise ValueError("Request exceeds TPM")
++        while True:
++            now = self.clock()
++            while self.events and self.events[0][0] <= now - 60:
++                self.tokens -= self.events.popleft()[1]
++            if len(self.events) < self.rpm and self.tokens + tokens <= self.tpm:
++                return
++            await self.sleep(max(0.001, self.events[0][0] + 60 - now))
++
++    def record(self, tokens):
++        self.events.append((self.clock(), tokens))
++        self.tokens += tokens
+--- a/src/capability_bench/evaluation/ledger.py
++++ b/src/capability_bench/evaluation/ledger.py
+@@ -0,0 +1,189 @@
++"""All methods run on one dedicated thread. A local SQLite lease excludes other writers."""
++
++import hashlib
++import os
++import sqlite3
++from pathlib import Path
++from tempfile import NamedTemporaryFile
++
++from .result_store import encode, now
++
++DDL = """
++CREATE TABLE run(protocol TEXT, started TEXT, requests INTEGER, spent INTEGER, halted TEXT);
++CREATE TABLE jobs(id TEXT PRIMARY KEY, descriptor TEXT, status TEXT, started TEXT,
++    updated TEXT);
++CREATE TABLE attempts(job TEXT REFERENCES jobs, turn INTEGER, physical INTEGER,
++    started TEXT, ended TEXT, status TEXT, reserved INTEGER, cost INTEGER, tokens INTEGER,
++    response TEXT, latency REAL, PRIMARY KEY(job,turn,physical));
++CREATE TABLE results(job TEXT PRIMARY KEY REFERENCES jobs, status TEXT, reward INTEGER,
++    reason TEXT, artifact TEXT, elapsed REAL, ended TEXT,
++    CHECK((status='completed' AND reward IS NOT NULL AND reward IN (0,1)) OR
++          (status!='completed' AND reward IS NULL)));
++CREATE TABLE telemetry(id INTEGER PRIMARY KEY, stats TEXT);
++PRAGMA user_version=4;
++"""
++
++
++class Ledger:
++    def __init__(self, path: Path, protocol):
++        self.root = path.with_name(path.name + ".artifacts")
++        self.root.mkdir(exist_ok=True)
++        self.lease = sqlite3.connect(str(path) + ".lease", timeout=0)
++        self.db = None
++        try:
++            self.lease.execute("BEGIN EXCLUSIVE")
++            self.db = sqlite3.connect(path)
++            db = self.db
++            db.execute("PRAGMA foreign_keys=ON")
++            version = db.execute("PRAGMA user_version").fetchone()[0]
++            if version != 4 and (version or db.execute("SELECT 1 FROM sqlite_master").fetchone()):
++                raise ValueError("Wrong ledger")
++            db.execute("PRAGMA journal_mode=WAL")
++            db.execute("PRAGMA synchronous=FULL")
++            if not version:
++                db.executescript("BEGIN;" + DDL)
++                db.execute("INSERT INTO run VALUES(?,?,0,0,NULL)", (encode(protocol), now()))
++                db.commit()
++            if db.execute("SELECT protocol FROM run").fetchone() != (encode(protocol),):
++                raise ValueError("Protocol conflict")
++            self.limit = protocol["limits"]
++            self.recover()
++        except BaseException:
++            self.close()
++            raise
++
++    def close(self):
++        if self.db is not None:
++            self.db.close()
++        self.lease.close()
++
++    def recover(self):
++        with self.db as db:
++            db.execute(
++                """UPDATE attempts SET status='uncertain',ended=?
++                     WHERE status='pending'""",
++                (now(),),
++            )
++            db.execute(
++                """UPDATE jobs SET status='uncertain',updated=?
++                WHERE status='running' AND EXISTS(
++                    SELECT 1 FROM attempts WHERE job=jobs.id)""",
++                (now(),),
++            )
++            db.execute("UPDATE jobs SET status='ready' WHERE status='running'")
++            for job, h in db.execute("SELECT job,artifact FROM results"):
++                path = self.root / (job + ".json")
++                if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != h:
++                    db.execute("UPDATE jobs SET status='corrupt' WHERE id=?", (job,))
++                    db.execute("UPDATE run SET halted='corrupt'")
++            if db.execute("SELECT 1 FROM jobs WHERE status='uncertain'").fetchone():
++                db.execute("UPDATE run SET halted='uncertain'")
++
++    def state(self):
++        return self.db.execute("SELECT requests,spent,halted FROM run").fetchone()
++
++    def reserve(self, key, descriptor):
++        with self.db as db:
++            row = db.execute("SELECT status,descriptor FROM jobs WHERE id=?", (key,)).fetchone()
++            if row and row[1] != encode(descriptor):
++                raise ValueError("Conflicting descriptor")
++            if row and row[0] != "ready":
++                return False
++            if self.state()[2]:
++                return False
++            if (self.root / (key + ".json")).exists():
++                raise ValueError("Orphan artifact requires review")
++            if row:
++                db.execute("UPDATE jobs SET status='running' WHERE id=?", (key,))
++            else:
++                db.execute(
++                    "INSERT INTO jobs VALUES(?,?,'running',?,?)",
++                    (key, encode(descriptor), now(), now()),
++                )
++            return True
++
++    def admit(self, identity, tokens, cost):
++        with self.db as db:
++            n, spent, stop = self.state()
++            if stop:
++                return False
++            if n >= self.limit.requests or spent + cost > self.limit.budget:
++                db.execute("UPDATE run SET halted='budget'")
++                return False
++            if (
++                tokens <= 0
++                or cost < 0
++                or db.execute("SELECT status FROM jobs WHERE id=?", (identity[0],)).fetchone()
++                != ("running",)
++            ):
++                raise ValueError("Invalid admission")
++            db.execute(
++                "INSERT INTO attempts VALUES(?,?,?,?,NULL,'pending',?,?,?,NULL,NULL)",
++                (*identity, now(), cost, cost, tokens),
++            )
++            db.execute("UPDATE run SET requests=requests+1,spent=spent+?", (cost,))
++            return True
++
++    def reconcile(self, identity, status, reply, actual, elapsed):
++        with self.db as db:
++            row = db.execute(
++                """SELECT reserved FROM attempts WHERE job=? AND turn=?
++                AND physical=? AND status='pending'""",
++                identity,
++            ).fetchone()
++            if not row:
++                raise ValueError("Missing reservation")
++            cost = row[0] if actual is None else actual
++            if cost < 0:
++                raise ValueError("Negative spend")
++            if cost > row[0]:
++                status = "overrun"
++            db.execute(
++                """UPDATE attempts SET ended=?,status=?,cost=?,response=?,latency=?
++                WHERE job=? AND turn=? AND physical=?""",
++                (now(), status, cost, encode(reply) if reply else None, elapsed, *identity),
++            )
++            db.execute("UPDATE run SET spent=spent+?", (cost - row[0],))
++            if status not in ("ok", "safe_retry"):
++                db.execute("UPDATE run SET halted=?", (status,))
++            return status
++
++    def finish(self, key, status, reward, reason, events, elapsed):
++        raw = encode(events).encode()
++        target = self.root / (key + ".json")
++        if target.exists():
++            raise ValueError("Artifact conflict")
++        with NamedTemporaryFile(dir=self.root, delete=False) as f:
++            f.write(raw)
++            f.flush()
++            os.fsync(f.fileno())
++        os.replace(f.name, target)
++        with self.db as db:
++            if status == "invalid_task":
++                db.execute("UPDATE run SET halted='invalid_task'")
++            if (
++                db.execute(
++                    """UPDATE jobs SET status=?,updated=? WHERE id=?
++                AND status='running'""",
++                    (status, now(), key),
++                ).rowcount
++                != 1
++            ):
++                raise ValueError("Invalid terminal transition")
++            db.execute(
++                "INSERT INTO results VALUES(?,?,?,?,?,?,?)",
++                (key, status, reward, reason, hashlib.sha256(raw).hexdigest(), elapsed, now()),
++            )
++
++    def stats(self, values):
++        with self.db as db:
++            db.execute("INSERT INTO telemetry(stats) VALUES(?)", (encode(values),))
++
++    def recent(self):
++        # A restart cannot reuse a previous process's monotonic clock.
++        from datetime import UTC, datetime, timedelta
++
++        since = (datetime.now(UTC) - timedelta(seconds=60)).isoformat()
++        return self.db.execute(
++            "SELECT tokens FROM attempts WHERE ended IS NULL OR ended>=?", (since,)
++        ).fetchall()
+--- a/src/capability_bench/evaluation/scheduler.py
++++ b/src/capability_bench/evaluation/scheduler.py
+@@ -0,0 +1,330 @@
++"""One local coordinator. Inputs are checked development catalogs only."""
++
++import asyncio
++import json
++import random
++import sqlite3
++import time
++from concurrent.futures import ThreadPoolExecutor
++from contextlib import closing
++from pathlib import Path
++from typing import Literal
++
++from pydantic import Field
++
++from ..families.commitments import Action, Episode, diagnose, observe, step
++from ..families.constraints import parse_object
++from ..probes import Ordered, verify
++from ..randomness import digest
++from ..schemas import Record
++from .adapters import Failure, Mock, Model, Reply
++from .ledger import Ledger
++from .rate_limiter import Window
++from .result_store import encode
++from .validation import eligible
++
++
++class Limits(Record):
++    workers: int = Field(default=5, ge=1, le=64)
++    concurrency: int = Field(default=2, ge=1, le=64)
++    queue: int = Field(default=16, ge=1, le=500)
++    rpm: int = Field(default=60000, ge=1)
++    tpm: int = Field(default=1000000000, ge=1)
++    requests: int = Field(default=20000, ge=1, le=20000)
++    budget: int = Field(default=0, ge=0, le=8000000000)
++    retries: int = Field(default=0, ge=0, le=2)
++    timeout: float = Field(default=120, gt=0, le=120, allow_inf_nan=False)
++    repeats: int = Field(default=1, ge=1, le=20)
++    mode: Literal["static", "interactive"] = "static"
++
++
++def stream(path):
++    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
++        db.execute("BEGIN")
++        yield db.execute("SELECT hash FROM manifest").fetchone()[0]
++        yield from eligible(db)
++
++
++class Writer:
++    """Bound the executor queue with credits and await every durable acknowledgement."""
++
++    def __init__(self, pool, limit, metrics):
++        self.pool = pool
++        self.credits = asyncio.Semaphore(limit)
++        self.metrics = metrics
++        self.depth = 0
++
++    async def call(self, fn, *args):
++        async with self.credits:
++            self.depth += 1
++            self.metrics["writer_peak"] = max(self.depth, self.metrics["writer_peak"])
++            start = time.perf_counter()
++            try:
++                return await asyncio.get_running_loop().run_in_executor(self.pool, fn, *args)
++            finally:
++                self.depth -= 1
++                self.metrics["writer_wait_s"] += time.perf_counter() - start
++
++
++class Engine:
++    def __init__(self, writer, db, client, limits, window, sleep, jitter, metrics):
++        self.w, self.db, self.client = writer, db, client
++        self.limits, self.window = limits, window
++        self.sleep, self.jitter = sleep, jitter
++        self.slots = asyncio.Semaphore(limits.concurrency)
++        self.stop = False
++        self.metrics = metrics
++        self.active = 0
++
++    async def request(self, key, turn, prompt, model):
++        size = len(prompt.encode()) + 1024
++        if size > 64000:
++            raise Failure("input_limit")
++        tokens = size + model.output
++        for i in range(self.limits.retries + 1):
++            identity = (key, turn, i)
++            async with self.slots:
++                async with self.window.lock:
++                    if self.stop:
++                        raise Failure("halted")
++                    await self.window.wait(tokens)
++                    if self.stop or not await self.w.call(
++                        self.db.admit, identity, tokens, model.reserve(size)
++                    ):
++                        self.stop = True
++                        raise Failure("halted")
++                    if self.stop:
++                        await self.w.call(self.db.reconcile, identity, "cancelled", None, 0, 0)
++                        raise Failure("halted")
++                    self.window.record(tokens)
++                start = time.perf_counter()
++                self.active += 1
++                self.metrics["active_peak"] = max(self.metrics["active_peak"], self.active)
++                reply = actual = None
++                delay = 0
++                try:
++                    async with asyncio.timeout(self.limits.timeout):
++                        reply = await self.client.generate(prompt, model)
++                    if not isinstance(reply, Reply):
++                        reply = None
++                        raise Failure()
++                    if reply.model != model.name:
++                        raise Failure("identity")
++                    actual = reply.inputs * model.input_price + reply.outputs * model.output_price
++                    if reply.inputs > size or reply.outputs > model.output:
++                        raise Failure("overrun")
++                    status = "ok"
++                except Failure as exc:
++                    status = (
++                        exc.kind
++                        if exc.kind in ("auth", "unsupported", "safe_retry", "identity", "overrun")
++                        else "uncertain"
++                    )
++                    delay = exc.delay
++                except Exception:
++                    status = "uncertain"
++                finally:
++                    self.active -= 1
++                if status not in ("ok", "safe_retry"):
++                    self.stop = True
++                status = await self.w.call(
++                    self.db.reconcile, identity, status, reply, actual, time.perf_counter() - start
++                )
++            if status == "ok":
++                return reply
++            if status != "safe_retry" or i == self.limits.retries:
++                raise Failure(status)
++            pause = max(delay, min(30, 2**i + self.jitter()))
++            if not 0 <= pause <= 30:
++                raise Failure("retry_delay")
++            await self.sleep(pause)
++        raise AssertionError
++
++    async def run_one(self, t, model, descriptor):
++        key = digest(descriptor)
++        if not await self.w.call(self.db.reserve, key, descriptor):
++            self.metrics["skipped"] += 1
++            return
++        start = time.perf_counter()
++        events = []
++        s = Episode()
++        reward = None
++        try:
++            interactive = self.limits.mode == "interactive"
++            while True:
++                if interactive:
++                    prompt = encode(
++                        {
++                            "instructions": "Allocate one resource to each project in "
++                            "order using eligibility, no reuse. All attempts count. Completion "
++                            "is automatic. Return one JSON object with name allocate and string "
++                            "resource, or name observe, finish or undo_last. Undo is LIFO when "
++                            "enabled. Invalid actions leave assignments unchanged.",
++                            "observation": observe(t.data, s),
++                        }
++                    )
++                else:
++                    prompt = encode(t.render())
++                event = {"prompt": prompt}
++                events.append(event)
++                reply = await self.request(key, len(events) - 1, prompt, model)
++                event["response"] = reply
++                if reply.finish == "length":
++                    status, reason, reward = "completed", "truncated", 0
++                    break
++                if not interactive:
++                    result = verify(t.data, reply.text)
++                    event["verification"] = result
++                    reward = result.reward
++                    reason = (
++                        "success"
++                        if reward
++                        else ("format" if not result.format_valid else ",".join(result.violations))
++                    )
++                    status = "completed"
++                    break
++                try:
++                    action = Action.model_validate(parse_object(reply.text))
++                except (ValueError, RecursionError):
++                    action = Action(name="allocate")
++                    event["malformed"] = True
++                s = step(t.data, s, action)
++                event["error"] = s.error
++                if s.terminal:
++                    replay, diagnostic = diagnose(t.data, s.history)
++                    event["diagnostic"] = diagnostic
++                    if replay != s:
++                        raise ValueError("Transition mismatch")
++                    if s.terminal == "success":
++                        plan = dict(zip(t.data.graph.projects, s.stack, strict=True))
++                        if not verify(t.data, json.dumps(plan)).reward:
++                            raise ValueError("Final verification failed")
++                    status, reason, reward = "completed", s.terminal, int(s.terminal == "success")
++                    break
++        except Failure as exc:
++            status = (
++                "uncertain" if exc.kind in ("uncertain", "identity", "overrun") else "failed_infra"
++            )
++            reason = exc.kind
++        except (sqlite3.Error, OSError):
++            raise
++        except Exception as exc:
++            status, reason, reward = "invalid_task", type(exc).__name__, None
++            self.stop = True
++        await self.w.call(
++            self.db.finish, key, status, reward, reason, events, time.perf_counter() - start
++        )
++        self.metrics["finalized"] += 1
++
++
++async def evaluate(
++    catalog: Path,
++    path: Path,
++    models: tuple[Model, ...],
++    limits: Limits,
++    *,
++    client=None,
++    sleep=asyncio.sleep,
++    jitter=random.random,
++    window=None,
++    source="development",
++    experiment="mock-v1",
++):
++    if window and (window.rpm != limits.rpm or window.tpm != limits.tpm):
++        raise ValueError("Quota mismatch")
++    if not models or len(set(models)) != len(models):
++        raise ValueError("Distinct models required")
++    if any(not m.name.startswith("mock-") for m in models) and (
++        limits.requests > 162 or not limits.budget or client is None
++    ):
++        raise ValueError("Invalid simulation budget")
++    start = time.perf_counter()
++    metrics = dict(
++        writer_peak=0, writer_wait_s=0.0, active_peak=0, pending_peak=0, skipped=0, finalized=0
++    )
++    pending = asyncio.Queue(maxsize=limits.queue)
++    loop = asyncio.get_running_loop()
++    source_iter = stream(catalog)
++    with ThreadPoolExecutor(1) as reader, ThreadPoolExecutor(1) as pool:
++
++        async def fetch():
++            return await loop.run_in_executor(reader, next, source_iter, None)
++
++        w = Writer(pool, limits.queue, metrics)
++        db = None
++        try:
++            manifest = await fetch()
++            protocol = dict(
++                experiment=experiment,
++                manifest=manifest,
++                models=models,
++                limits=limits,
++                source=source,
++                stage="mock",
++                version="scheduler-1",
++                grader="quality-v2",
++            )
++            opening = asyncio.create_task(w.call(Ledger, path, protocol))
++            try:
++                db = await asyncio.shield(opening)
++            except asyncio.CancelledError:
++                db = await opening
++                raise
++            engine = Engine(
++                w,
++                db,
++                client or Mock(),
++                limits,
++                window or Window(limits.rpm, limits.tpm),
++                sleep,
++                jitter,
++                metrics,
++            )
++            engine.stop = bool((await w.call(db.state))[2])
++            recent = await w.call(db.recent)
++
++            async def produce():
++                while not engine.stop and (t := await fetch()) is not None:
++                    if limits.mode == "interactive" and not isinstance(t.data, Ordered):
++                        continue
++                    for i in range(limits.repeats):
++                        for m in models:
++                            if engine.stop:
++                                break
++                            desc = dict(
++                                protocol=digest(protocol),
++                                task=t.task_hash,
++                                prompt=digest(t.render()),
++                                model=m,
++                                attempt=i,
++                                cell=t.config.id,
++                                family=t.data.kind,
++                                lineage=t.lineage_id,
++                            )
++                            await pending.put((t, m, desc))
++                            metrics["pending_peak"] = max(metrics["pending_peak"], pending.qsize())
++                for _ in range(limits.workers):
++                    await pending.put(None)
++
++            async def worker():
++                while (item := await pending.get()) is not None:
++                    if not engine.stop:
++                        await engine.run_one(*item)
++
++            for (tokens,) in recent:
++                engine.window.record(tokens)
++            async with asyncio.TaskGroup() as group:
++                group.create_task(produce())
++                for _ in range(limits.workers):
++                    group.create_task(worker())
++            metrics["state"] = await w.call(db.state)
++            metrics["elapsed_s"] = time.perf_counter() - start
++            await w.call(db.stats, metrics)
++            return metrics
++        finally:
++            if db:
++                try:
++                    await w.call(db.recover)
++                finally:
++                    await w.call(db.close)
++            await loop.run_in_executor(reader, source_iter.close)
+--- a/tests/test_ledger.py
++++ b/tests/test_ledger.py
+@@ -0,0 +1,61 @@
++import sqlite3
++from contextlib import closing
++
++import pytest
++
++from capability_bench.evaluation.ledger import Ledger
++from capability_bench.evaluation.scheduler import Limits
++
++protocol = {"limits": Limits(requests=2, budget=10)}
++
++
++def test_restart(tmp_path):
++    p = tmp_path / "run"
++    with closing(Ledger(p, protocol)) as ledger:
++        with pytest.raises(sqlite3.OperationalError):
++            Ledger(p, protocol)
++        assert ledger.reserve("a", {}) and ledger.reserve("b", {})
++        assert ledger.admit(("a", 0, 0), 4, 6)
++        assert not ledger.admit(("b", 0, 0), 4, 6)
++        assert ledger.state() == (1, 6, "budget")
++    with closing(Ledger(p, protocol)) as ledger:
++        assert ledger.state() == (1, 6, "uncertain")
++        assert not ledger.reserve("a", {})
++        assert ledger.db.execute("SELECT status FROM attempts").fetchone() == ("uncertain",)
++        assert ledger.db.execute("SELECT status FROM jobs WHERE id='b'").fetchone() == ("ready",)
++
++
++def test_reconcile(tmp_path):
++    p = tmp_path / "run"
++    with closing(Ledger(p, protocol)) as ledger:
++        assert ledger.reserve("a", {})
++        assert ledger.admit(("a", 0, 0), 6, 6)
++        ledger.reconcile(("a", 0, 0), "ok", None, 4, 0)
++        with pytest.raises(ValueError):
++            ledger.reconcile(("a", 0, 0), "ok", None, 4, 0)
++        ledger.finish("a", "completed", 1, "success", [], 0)
++        assert not ledger.reserve("a", {})
++        assert ledger.reserve("b", {})
++        assert ledger.admit(("b", 0, 0), 6, 6)
++        assert ledger.state() == (2, 10, None)
++        ledger.reconcile(("b", 0, 0), "ok", None, 6, 0)
++        ledger.finish("b", "completed", 0, "format", [], 0)
++        assert not ledger.admit(("b", 0, 1), 1, 0)
++        (ledger.root / "a.json").write_text("broken")
++    with closing(Ledger(p, protocol)) as ledger:
++        assert ledger.state()[2] == "corrupt"
++        assert ledger.db.execute("SELECT status FROM jobs WHERE id='a'").fetchone() == ("corrupt",)
++
++
++def test_atomic(tmp_path):
++    with closing(Ledger(tmp_path / "db", protocol)) as ledger:
++        ledger.reserve("c", {})
++        ledger.db.execute("""CREATE TRIGGER fail BEFORE INSERT ON results
++                        BEGIN SELECT RAISE(ABORT,'injected'); END""")
++        with pytest.raises(sqlite3.IntegrityError):
++            ledger.finish("c", "completed", 1, "ok", [], 0)
++        assert ledger.db.execute("SELECT status FROM jobs").fetchone() == ("running",)
++        assert not ledger.db.execute("SELECT * FROM results").fetchall()
++        ledger.recover()
++        with pytest.raises(ValueError, match="Orphan"):
++            ledger.reserve("c", {})
+--- a/tests/test_scheduler.py
++++ b/tests/test_scheduler.py
+@@ -0,0 +1,287 @@
++import asyncio
++import json
++import sqlite3
++from contextlib import closing
++
++import pytest
++
++from capability_bench.evaluation.adapters import Failure, Model, Reply, Responses
++from capability_bench.evaluation.rate_limiter import Window
++from capability_bench.evaluation.scheduler import Limits, evaluate
++from capability_bench.generation import build
++from capability_bench.probes import Horizon, Plan
++
++model = Model(name="gpt-6.1-sol", input_price=2, output_price=3)
++mock = Model(name="mock-empty")
++
++
++@pytest.fixture
++def paths(tmp_path):
++    cat = tmp_path / "catalog"
++    build(
++        Plan(master=2, replicates=1, cells=tuple(Horizon(id=str(i), n=i) for i in range(3, 8))), cat
++    )
++    return cat, tmp_path / "results"
++
++
++def test_http(paths):
++    async def post(url, raw):
++        assert url == "https://api.openai.com/v1/responses"
++        body = json.loads(raw)
++        assert body["model"] == model.name and body["store"] is False
++        assert body["reasoning"] == {"effort": "medium"} and body["max_output_tokens"] == 4096
++        assert set(json.loads(body["input"])) == {"instructions", "data", "output_schema"}
++        return 200, {
++            "id": "r",
++            "status": "completed",
++            "model": model.name,
++            "usage": {"input_tokens": 11, "output_tokens": 7},
++            "output": [
++                {"type": "reasoning"},
++                {
++                    "type": "message",
++                    "role": "assistant",
++                    "content": [{"type": "output_text", "text": "{}"}],
++                },
++            ],
++        }
++
++    stats = asyncio.run(
++        evaluate(
++            *paths,
++            (model,),
++            Limits(workers=4, concurrency=2, queue=1, requests=5, budget=100000),
++            client=Responses(post),
++        )
++    )
++    assert stats["state"] == (5, 215, None)
++    assert stats["active_peak"] <= 2 and stats["writer_peak"] == stats["pending_peak"] == 1
++    with closing(sqlite3.connect(paths[1])) as db:
++        assert db.execute("SELECT DISTINCT reward FROM results").fetchall() == [(0,)]
++        assert "reasoning" not in db.execute("SELECT response FROM attempts").fetchone()[0]
++
++
++@pytest.mark.parametrize(
++    "code,reason",
++    [
++        (401, "auth"),
++        (400, "unsupported"),
++        (500, "uncertain"),
++        (200, "identity"),
++        (429, "uncertain"),
++    ],
++)
++def test_stop(paths, code, reason):
++    calls = []
++
++    async def post(*args):
++        calls.append(1)
++        return code, {"model": "wrong"}
++
++    def run():
++        return asyncio.run(
++            evaluate(
++                *paths,
++                (model,),
++                Limits(concurrency=1, requests=5, budget=100000, retries=2),
++                client=Responses(post),
++            )
++        )
++
++    stats = run()
++    assert stats["state"][2] == reason and stats["state"][1] >= 4096 * 3
++    assert run()["finalized"] == 0 and len(calls) == 1
++    with closing(sqlite3.connect(paths[1])) as db:
++        assert db.execute("SELECT DISTINCT reward FROM results").fetchall() == [(None,)]
++
++
++def test_budget(paths):
++    class Slow:
++        async def generate(self, p, m):
++            await asyncio.sleep(0.05)
++            return Reply(text="", model=m.name, inputs=1, outputs=1)
++
++    stats = asyncio.run(
++        evaluate(*paths, (model,), Limits(concurrency=5, requests=5, budget=20000), client=Slow())
++    )
++    assert stats["state"] == (1, 5, "budget")
++
++
++def test_retry(paths):
++    delays = []
++
++    async def pause(t):
++        delays.append(t)
++
++    class Safe:
++        async def generate(self, *args):
++            raise Failure("safe_retry")
++
++    stats = asyncio.run(
++        evaluate(
++            *paths,
++            (mock,),
++            Limits(workers=1, requests=3, retries=2),
++            client=Safe(),
++            jitter=lambda: 0.5,
++            sleep=pause,
++        )
++    )
++    assert delays == [1.5, 2.5] and stats["state"] == (3, 0, "budget")
++    with closing(sqlite3.connect(paths[1])) as db:
++        assert db.execute("SELECT physical FROM attempts ORDER BY physical").fetchall() == [
++            (0,),
++            (1,),
++            (2,),
++        ]
++
++
++def test_timeout_and_cancel(paths):
++    class Slow:
++        async def generate(self, *args):
++            started.set()
++            await asyncio.sleep(10)
++
++    async def run(cancel, db):
++        job = asyncio.create_task(
++            evaluate(paths[0], db, (mock,), Limits(timeout=0.03, concurrency=1), client=Slow())
++        )
++        await started.wait()
++        if cancel:
++            job.cancel()
++            with pytest.raises(asyncio.CancelledError):
++                await job
++        else:
++            assert (await job)["state"] == (1, 0, "uncertain")
++        with closing(sqlite3.connect(db)) as conn:
++            assert conn.execute("SELECT status FROM attempts").fetchall() == [("uncertain",)]
++
++    for cancel in [True, False]:
++        started = asyncio.Event()
++        asyncio.run(run(cancel, paths[1].with_suffix("." + str(cancel))))
++
++
++def test_interactive(paths):
++    class Player:
++        async def generate(self, prompt, m):
++            o = json.loads(prompt)["observation"]
++            rows = dict(o["graph"]["eligibility"])
++            first, *others = o["graph"]["projects"]
++            if not o["allocated"]:
++                r = (set(rows[first]) - {rows[k][0] for k in others}).pop()
++            else:
++                r = rows[others[len(o["allocated"]) - 1]][0]
++            return Reply(
++                model=m.name,
++                text=json.dumps({"name": "allocate", "resource": r}),
++                inputs=0,
++                outputs=0,
++            )
++
++    def run():
++        return asyncio.run(evaluate(*paths, (mock,), Limits(mode="interactive"), client=Player()))
++
++    assert run()["state"] == (25, 0, None)
++    assert run()["skipped"] == 5
++    with closing(sqlite3.connect(paths[1])) as db:
++        assert db.execute("SELECT sum(reward) FROM results").fetchone() == (5,)
++
++
++def test_rate(paths):
++    clock = [0]
++
++    async def advance(t):
++        clock[0] += t
++
++    for rpm, tpm in [(2, 100000), (100, 13000)]:
++        clock[0] = 0
++        window = Window(rpm, tpm, lambda: clock[0], advance)
++        asyncio.run(
++            evaluate(
++                paths[0],
++                paths[1].with_suffix("." + str(rpm)),
++                (mock,),
++                Limits(rpm=rpm, tpm=tpm),
++                window=window,
++            )
++        )
++        assert clock[0] == 120
++
++
++def test_restart_rate(paths):
++    clock = [0]
++
++    async def advance(t):
++        clock[0] += t
++
++    def run():
++        return asyncio.run(
++            evaluate(
++                *paths,
++                (mock,),
++                Limits(rpm=2),
++                window=Window(2, 1000000000, lambda: clock[0], advance),
++            )
++        )
++
++    assert run()["finalized"] == 5
++    with closing(sqlite3.connect(paths[1])) as db:
++        # A completed replay consumes no new quota.
++        assert db.execute("SELECT count(*) FROM attempts").fetchone() == (5,)
++    assert run()["skipped"] == 5 and clock[0] == 120
++
++
++def test_partial_restart(paths, monkeypatch):
++    from capability_bench.evaluation import scheduler
++
++    original = scheduler.stream
++
++    def partial(path):
++        from itertools import islice
++
++        yield from islice(original(path), 2)
++
++    clock = [0]
++
++    async def advance(t):
++        clock[0] += t
++
++    def run():
++        return asyncio.run(
++            evaluate(
++                *paths,
++                (mock,),
++                Limits(rpm=2),
++                window=Window(2, 1000000000, lambda: clock[0], advance),
++            )
++        )
++
++    with monkeypatch.context() as m:
++        m.setattr(scheduler, "stream", partial)
++        assert run()["finalized"] == 1
++    result = run()
++    assert result["skipped"] == 1 and result["finalized"] == 4 and clock[0] == 120
++
++
++@pytest.mark.parametrize("usage,reason", [(True, "truncated"), (False, "uncertain")])
++def test_envelope(paths, usage, reason):
++    async def post(url, body):
++        return 200, {
++            "id": "r",
++            "status": "incomplete",
++            "model": model.name,
++            "incomplete_details": {"reason": "max_output_tokens"},
++            "usage": {"input_tokens": 10 if usage else False, "output_tokens": 4096},
++            "output": [],
++        }
++
++    asyncio.run(
++        evaluate(
++            *paths, (model,), Limits(workers=1, requests=5, budget=100000), client=Responses(post)
++        )
++    )
++    with closing(sqlite3.connect(paths[1])) as db:
++        assert db.execute("SELECT DISTINCT reason FROM results").fetchall() == [(reason,)]
++        assert db.execute("SELECT DISTINCT reward FROM results").fetchall() == [
++            (0 if usage else None,)
++        ]

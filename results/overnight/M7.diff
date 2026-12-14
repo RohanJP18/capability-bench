@@ -1,0 +1,45 @@
+--- a/docs/architecture/file_map.md
++++ b/docs/architecture/file_map.md
+@@ -97,3 +97,7 @@
+ ## Overnight M6
+ 
+ performance/__init__.py and load_test.py main → catalog → generation.build → exercise → scheduler.evaluate → persisted checks. measure wraps the full async run. Delayed is a local Mock only. tests/test_load.py checks a five-job replay.
++
++## Overnight M7
++
++configs/confirmation.yaml → existing generation and validation → M7_SCREEN.json and M7_CONFIRM.json → set intersection → M7_DISCOVERY.md. Protocol and export digests in M7_FREEZE.json.
+--- a/docs/development/handoff.md
++++ b/docs/development/handoff.md
+@@ -46,3 +46,7 @@
+ ## Overnight M6
+ 
+ AC-13 passed. M6a 77 tests passed in 3.23 s, both Ruff checks and load matrix exit 0. 10k unique build and 20k mock rollouts across five ledgers. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M7
++
++M7 offline preparation complete only. AC-14 live evidence unavailable. M7 suite 77 passed in 3.18 s, Ruff clean. M6 remains highest fully checked offline engineering milestone. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/docs/development/progress.md
++++ b/docs/development/progress.md
+@@ -45,3 +45,7 @@
+ ## Overnight M6
+ 
+ AC-13 passed. M6a 77 tests passed in 3.23 s, both Ruff checks and load matrix exit 0. 10k unique build and 20k mock rollouts across five ledgers. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M7
++
++M7 offline preparation complete only. AC-14 live evidence unavailable. M7 suite 77 passed in 3.18 s, Ruff clean. M6 remains highest fully checked offline engineering milestone. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/configs/confirmation.yaml
++++ b/configs/confirmation.yaml
+@@ -0,0 +1,12 @@
++master: 20261214
++replicates: 3
++cells:
++  - {id: C1, family: allocation, cycles: [2,2]}
++  - {id: C2, family: allocation, cycles: [6,6]}
++  - {id: C3, family: allocation, cycles: [30]}
++  - {id: D1, family: commitment, n: 4}
++  - {id: D2, family: commitment, n: 8}
++  - {id: D3, family: commitment, n: 16}
++  - {id: S1, family: state, entities: 2, steps: 5, fraction: 0.2}
++  - {id: S2, family: state, entities: 5, steps: 20, fraction: 0.5}
++  - {id: S3, family: state, entities: 12, steps: 60, fraction: 0.8}

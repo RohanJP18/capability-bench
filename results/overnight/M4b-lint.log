@@ -1,0 +1,56 @@
+{"file":".venv/Scripts/ruff.exe","args":["check","--no-cache","src","tests"],"code":1}
+E741 Ambiguous variable name: `l`
+  --> tests\test_ledger.py:14:42
+   |
+12 | def test_restart(tmp_path):
+13 |     p = tmp_path / "run"
+14 |     with closing(Ledger(p, protocol)) as l:
+   |                                          ^
+15 |         with pytest.raises(sqlite3.OperationalError):
+16 |             Ledger(p, protocol)
+   |
+
+E741 Ambiguous variable name: `l`
+  --> tests\test_ledger.py:21:42
+   |
+19 |         assert not l.admit(("b", 0, 0), 4, 6)
+20 |         assert l.state() == (1, 6, "budget")
+21 |     with closing(Ledger(p, protocol)) as l:
+   |                                          ^
+22 |         assert l.state() == (1, 6, "uncertain")
+23 |         assert not l.reserve("a", {})
+   |
+
+E741 Ambiguous variable name: `l`
+  --> tests\test_ledger.py:30:42
+   |
+28 | def test_reconcile(tmp_path):
+29 |     p = tmp_path / "run"
+30 |     with closing(Ledger(p, protocol)) as l:
+   |                                          ^
+31 |         assert l.reserve("a", {})
+32 |         assert l.admit(("a", 0, 0), 6, 6)
+   |
+
+E741 Ambiguous variable name: `l`
+  --> tests\test_ledger.py:45:42
+   |
+43 |         assert not l.admit(("b", 0, 1), 1, 0)
+44 |         (l.root / "a.json").write_text("broken")
+45 |     with closing(Ledger(p, protocol)) as l:
+   |                                          ^
+46 |         assert l.state()[2] == "corrupt"
+47 |         assert l.db.execute("SELECT status FROM jobs WHERE id='a'").fetchone() == ("corrupt",)
+   |
+
+E741 Ambiguous variable name: `l`
+  --> tests\test_ledger.py:51:56
+   |
+50 | def test_atomic(tmp_path):
+51 |     with closing(Ledger(tmp_path / "db", protocol)) as l:
+   |                                                        ^
+52 |         l.reserve("c", {})
+53 |         l.db.execute("""CREATE TRIGGER fail BEFORE INSERT ON results
+   |
+
+Found 5 errors.

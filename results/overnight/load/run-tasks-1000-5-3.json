@@ -1,0 +1,36 @@
+{
+  "artifact_bytes": 2492809,
+  "counts": {
+    "attempts": 3000,
+    "jobs": 3000,
+    "results": 3000
+  },
+  "cpu": 14.1875,
+  "db_bytes": 4259840,
+  "foreign": null,
+  "integrity": "ok",
+  "ok": 3000,
+  "peak_python": 1465482,
+  "per_s": 195.9773032413057,
+  "physical_mean": 0.00015342706679560554,
+  "rollout_p50_p95": [
+    0.009474499995121732,
+    0.011552799987839535
+  ],
+  "stats": {
+    "active_peak": 1,
+    "elapsed_s": 14.781328999990365,
+    "finalized": 3000,
+    "pending_peak": 32,
+    "skipped": 0,
+    "state": [
+      3000,
+      0,
+      null
+    ],
+    "writer_peak": 5,
+    "writer_wait_s": 59.934239699767204
+  },
+  "unique": 3000,
+  "wall": 15.307895100006135
+}

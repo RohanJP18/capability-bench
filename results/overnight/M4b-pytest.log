@@ -1,0 +1,3 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-m","pytest","-q","--tb=short","-p","no:cacheprovider","--basetemp","results/overnight/M4b-tmp"],"code":0}
+.......................................................................  [100%]
+71 passed in 2.63s

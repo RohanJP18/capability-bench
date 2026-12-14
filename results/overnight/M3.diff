@@ -1,0 +1,530 @@
+--- a/docs/architecture/file_map.md
++++ b/docs/architecture/file_map.md
+@@ -81,3 +81,7 @@
+ ## Overnight M2
+ 
+ configs/screen.yaml → cli.py generate → generation.load/Plan → candidates → registry (families/constraints.cycles, commitments.generate, state_tracking.generate) → transforms.rename → probes.Probe → oracles/cache.cached → direct verify → generation.build SQLite. inspect/export stream rows. oracles/state_interpreter.execute underlies explicit control construction. tests/test_probes.py covers the generation contract.
++
++## Overnight M3
++
++generation.build → evaluation/validation.quality → validation table. cli validate and generation.inspect → check_catalog → eligible (unique accepted records in a reader transaction). tests/test_quality.py and test_probes.py cover independent checks and projections.
+--- a/docs/development/handoff.md
++++ b/docs/development/handoff.md
+@@ -30,3 +30,7 @@
+ ## Overnight M2
+ 
+ AC-03/04 passed. M2d 49 passed in 1.41 s, Ruff lint and format clean. Development manifest 8a9a9905 has 27 seeded instances across 15 structures. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M3
++
++AC-05/06/07 offline gates passed. M3b 56 passed in 1.68 s, Ruff clean. quality.sqlite3 manifest 7167e0ed, quality.jsonl 27 accepted variants, 15 eligible. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/docs/development/progress.md
++++ b/docs/development/progress.md
+@@ -29,3 +29,7 @@
+ ## Overnight M2
+ 
+ AC-03/04 passed. M2d 49 passed in 1.41 s, Ruff lint and format clean. Development manifest 8a9a9905 has 27 seeded instances across 15 structures. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M3
++
++AC-05/06/07 offline gates passed. M3b 56 passed in 1.68 s, Ruff clean. quality.sqlite3 manifest 7167e0ed, quality.jsonl 27 accepted variants, 15 eligible. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/src/capability_bench/cli.py
++++ b/src/capability_bench/cli.py
+@@ -114,7 +114,7 @@
+     report = commands.add_parser("analyze")
+     report.add_argument("--db", type=Path, required=True)
+     report.add_argument("--experiment", required=True)
+-    for name in ("generate", "inspect", "export"):
++    for name in ("generate", "inspect", "export", "validate"):
+         command = commands.add_parser(name)
+         command.add_argument("--db", type=Path, required=True)
+         if name == "generate":
+@@ -123,7 +123,7 @@
+             command.add_argument("--output", type=Path, required=True)
+             command.add_argument("--private", action="store_true")
+     args = parser.parse_args()
+-    if args.command in ("generate", "inspect", "export"):
++    if args.command in ("generate", "inspect", "export", "validate"):
+         from . import generation
+ 
+         if args.command == "generate":
+--- a/src/capability_bench/evaluation/validation.py
++++ b/src/capability_bench/evaluation/validation.py
+@@ -41,3 +41,253 @@
+         status="accepted" if ok else "rejected" if oracle.status == "infeasible" else "quarantined",
+         reason="passed" if ok else "fixture validation failed",
+     )
++
++
++# Discovery checks intentionally do not call the matching or interpreter implementations.
++def independent(graph, forbidden=None):
++    """Augment one project at a time, preserving anchors."""
++    from collections import deque
++
++    answer = dict(graph.fixed)
++    fixed = set(answer)
++    owner = {v: k for k, v in answer.items()}
++    edges = dict(graph.eligibility)
++    for root in graph.projects:
++        if root in fixed:
++            continue
++        queue = deque([root])
++        predecessor = {}
++        while queue:
++            p = queue.popleft()
++            for r in reversed(edges[p]):
++                if r in predecessor or (p, r) == forbidden or owner.get(r) in fixed:
++                    continue
++                predecessor[r] = p
++                if r in owner:
++                    queue.append(owner[r])
++                    continue
++                while True:
++                    k = predecessor[r]
++                    old = answer.get(k)
++                    answer[k] = r
++                    owner[r] = k
++                    if old is None:
++                        break
++                    r = old
++                queue.clear()
++                break
++        if root not in answer:
++            return None
++    return {p: answer[p] for p in graph.projects}
++
++
++def reference_state(data):
++    from operator import add
++
++    values = dict(data.initial)
++    if any(abs(v) > 99 for v in values.values()):
++        raise ValueError("Initial range")
++    for op in data.operations:
++        rhs = op.operand if op.op.endswith("_CONST") else values[op.operand]
++        value = rhs if op.op.startswith("SET_") else add(values[op.target], rhs)
++        if abs(value) > 99:
++            raise ValueError("Intermediate range")
++        values[op.target] = value
++    return values
++
++
++def quality(task, witness):
++    from ..probes import Ordered, State, verify
++    from ..randomness import canonical_json
++    from ..schemas import PublicTask
++
++    gates = {}
++    try:
++        d = task.data
++        state = isinstance(d, State)
++        public = task.render()
++        if state:
++            from ..probes import STATE_RULES
++
++            gates["projection"] = canonical_json(public) == canonical_json(
++                {"initial": d.initial, "operations": d.operations, "instructions": STATE_RULES}
++            )
++            reference = reference_state(d)
++        else:
++            from ..families.constraints import RULES
++            from ..probes import ORDER
++
++            gates["projection"] = (
++                type(public) is PublicTask
++                and public.data == d.graph
++                and public.instructions == RULES
++                and public.output_schema
++                == (
++                    ORDER
++                    if isinstance(d, Ordered)
++                    else "Return a JSON object mapping every project to a resource."
++                )
++            )
++            reference = independent(d.graph)
++        gates["feasible"] = reference is not None
++
++        def accepts(a):
++            return verify(d, json.dumps(a)).reward == 1
++
++        gates["reference"] = accepts(reference)
++        gates["witness"] = accepts(witness)
++        gates["nop"] = not verify(d, "").reward and not accepts({})
++        if reference:
++            k = next(iter(reference))
++            value = reference[k]
++            missing = reference.copy()
++            del missing[k]
++            extra = "__extra__"
++            while extra in reference:
++                extra += "_"
++            gates["keys"] = not accepts(missing) and not accepts(reference | {extra: value})
++            encoded = json.dumps(reference)
++            adversarial = [
++                "[]",
++                "null",
++                "{",
++                encoded + " trailing",
++                encoded + encoded,
++                "{" + json.dumps(k) + ":" + json.dumps(value) + "," + encoded[1:],
++                "[" * 1100 + "]" * 1100,
++            ]
++            gates["malformed"] = all(not verify(d, s).reward for s in adversarial)
++            gates["types"] = all(
++                not accepts(reference | {k: v}) for v in (None, False, True, [], {}, 1.5)
++            )
++            if state:
++                initial = dict(d.initial)
++                changed = next((p for p in initial if initial[p] != reference[p]), None)
++                gates["independent"] = reference == witness
++                gates["stale"] = (
++                    changed is not None
++                    and not accepts(reference | {changed: initial[changed]})
++                    and not accepts(initial)
++                )
++                gates["off_by_one"] = not accepts(reference | {k: value + 1})
++                gates["string"] = not accepts(reference | {k: str(value)})
++            else:
++                g = d.graph
++                gates["unknown"] = not accepts(reference | {k: "__invalid__"})
++                gates["independent"] = bool(witness) and (
++                    set(witness) == set(g.projects)
++                    and set(witness.values()) == set(g.resources)
++                    and all(witness[p] in row for p, row in g.eligibility)
++                    and all(witness[p] == v for p, v in g.fixed)
++                )
++                if len(reference) > 1:
++                    second = g.projects[1]
++                    gates["reuse"] = not accepts(reference | {k: reference[second]})
++                    if isinstance(d, Ordered):
++                        gates["order"] = not accepts(dict(reversed(list(reference.items()))))
++                alt = None
++                if reference != witness:
++                    alt = reference
++                else:
++                    anchors = dict(g.fixed)
++                    for p, row in g.eligibility:
++                        if p not in anchors and len(row) > 1:
++                            alt = independent(g, (p, reference[p]))
++                            if alt:
++                                break
++                if alt:
++                    gates["alternative"] = accepts(alt)
++                if g.fixed:
++                    from ..schemas import AllocationPayload
++
++                    free = AllocationPayload.model_validate(g.model_dump() | {"fixed": ()})
++                    wrong = independent(free, g.fixed[0])
++                    if wrong:
++                        gates["anchor"] = not accepts(wrong)
++                if isinstance(d, Ordered):
++                    from ..families.commitments import Action, Episode, step
++
++                    reset = Episode()
++                    bad = step(d, reset, Action(name="undo_last"))
++                    gates["invalid"] = bool(bad.error and not bad.stack and len(bad.history) == 1)
++                    s = reset
++                    for v in reference.values():
++                        s = step(d, s, Action(name="allocate", resource=v))
++                    gates["transition"] = s.terminal == "success" and reset == Episode()
++    except Exception as exc:
++        gates["exception_" + type(exc).__name__] = False
++    ok = bool(gates) and all(gates.values())
++    return ValidationReport(
++        task_hash=task.task_hash,
++        version="quality-v2",
++        gates=tuple(gates.items()),
++        status="accepted" if ok else "quarantined",
++        reason="passed" if ok else ",".join(k for k, v in gates.items() if not v),
++    )
++
++
++def check_catalog(db):
++    """Replay recipes and evidence. Fail closed on any mismatch."""
++    from ..generation import candidates, encode
++    from ..probes import Plan
++    from ..randomness import digest
++
++    manifests = db.execute("SELECT hash,plan,version,stage FROM manifest LIMIT 2").fetchall()
++    if len(manifests) != 1 or manifests[0][2:] != ("generator-v2/quality-v2", "development"):
++        raise ValueError("Unsupported or ambiguous catalog")
++    manifest = manifests[0]
++    if not manifest:
++        raise ValueError("Incomplete catalog")
++    plan = Plan.model_validate_json(manifest[1])
++    chain = digest(["development", plan, "generator-v2/quality-v2"])
++    n = 0
++    for n, (key, reason, t) in enumerate(candidates(plan), 1):
++        pos = n - 1
++        row = db.execute(
++            """SELECT cell,replicate,trial,seed,reason,structure,task_hash,
++            prompt_hash,private,public FROM attempts WHERE pos=?""",
++            (pos,),
++        ).fetchone()
++        if not row or row[:4] != key:
++            raise ValueError("Attempt mismatch")
++        chain = digest([chain, key, row[4], row[5:8]])
++        if not t:
++            if row[4] != reason or any(row[5:]):
++                raise ValueError("Rejected attempt mismatch")
++            continue
++        prior = db.execute(
++            "SELECT 1 FROM attempts WHERE structure=? AND pos<? LIMIT 1", (t.lineage_id, pos)
++        ).fetchone()
++        if row[4] != ("variant" if prior else "unique"):
++            raise ValueError("Structure classification mismatch")
++        if row[5:] != (
++            t.lineage_id,
++            t.task_hash,
++            digest(t.render()),
++            encode(t),
++            encode(t.render()),
++        ):
++            raise ValueError("Task mismatch")
++        cache = db.execute(
++            "SELECT answer FROM oracle_cache WHERE key=?",
++            (digest([t.task_hash, "matching-1/interpreter-1", {"capacity": 1, "range": 99}]),),
++        ).fetchone()
++        answer = dict(json.loads(cache[0])) if cache else None
++        report = quality(t, answer)
++        saved = db.execute("SELECT status,report FROM validation WHERE pos=?", (pos,)).fetchone()
++        if saved != (report.status, encode(report)):
++            raise ValueError("Quality evidence mismatch")
++    if chain != manifest[0] or n != db.execute("SELECT count(*) FROM attempts").fetchone()[0]:
++        raise ValueError("Manifest mismatch")
++    return dict(db.execute("SELECT status,count(*) FROM validation GROUP BY status"))
++
++
++def eligible(db):
++    from ..probes import Probe
++
++    if not db.in_transaction:
++        db.execute("BEGIN")
++    check_catalog(db)
++    for (raw,) in db.execute("""SELECT private FROM attempts JOIN validation USING(pos)
++        WHERE reason='unique' AND status='accepted' ORDER BY pos"""):
++        yield Probe.model_validate_json(raw)
+--- a/src/capability_bench/generation.py
++++ b/src/capability_bench/generation.py
+@@ -10,7 +10,7 @@
+ 
+ from .families import commitments, constraints, state_tracking, transforms
+ from .oracles.cache import cached
+-from .probes import Ordered, Plan, Probe, State, verify
++from .probes import Ordered, Plan, Probe, State
+ from .randomness import canonical_json, derive_seed, digest
+ 
+ REGISTRY = {
+@@ -19,6 +19,7 @@
+     "state": state_tracking.generate,
+ }
+ DDL = """
++CREATE TABLE validation(pos INTEGER PRIMARY KEY,status TEXT,report TEXT);
+ CREATE TABLE attempts(pos INTEGER PRIMARY KEY, cell TEXT, replicate INTEGER, trial INTEGER,
+  seed TEXT, reason TEXT, structure TEXT, task_hash TEXT, prompt_hash TEXT,
+  private TEXT, public TEXT, diagnostics TEXT, hit INTEGER);
+@@ -150,13 +151,20 @@
+         db.execute("PRAGMA journal_mode=WAL")
+         db.execute("PRAGMA synchronous=FULL")
+         db.executescript(DDL)
+-        chain = digest(["development", plan, "v2"])
++        chain = digest(["development", plan, "generator-v2/quality-v2"])
+         for pos, (key, reason, t) in enumerate(candidates(plan)):
+             fields = (None,) * 7
+             if t:
+-                answer, hit = cached(db, t)
+-                if not verify(t.data, json.dumps(answer)).reward:
+-                    raise ValueError("reference failed")
++                from .evaluation.validation import quality
++
++                try:
++                    answer, hit = cached(db, t)
++                except (ValueError, OverflowError):
++                    answer, hit = None, False
++                report = quality(t, answer)
++                db.execute(
++                    "INSERT INTO validation VALUES(?,?,?)", (pos, report.status, encode(report))
++                )
+                 seen = db.execute(
+                     "SELECT 1 FROM attempts WHERE structure=? LIMIT 1", (t.lineage_id,)
+                 ).fetchone()
+@@ -183,7 +191,7 @@
+                 db.commit()
+         db.execute(
+             "INSERT INTO manifest VALUES(?,?,?,?)",
+-            (chain, encode(plan), "generator-v2/reference-v1", "development"),
++            (chain, encode(plan), "generator-v2/quality-v2", "development"),
+         )
+         db.commit()
+         return chain
+@@ -195,26 +203,32 @@
+         if not manifest:
+             raise ValueError("Incomplete generation")
+         counts = Counter()
++        from .evaluation.validation import check_catalog
++
++        db.execute("BEGIN")
++        coverage = check_catalog(db)
+         if output:
+             with output.open("x", encoding="utf8") as f:
+                 if private:
+                     rows = db.execute("""SELECT pos,cell,replicate,trial,seed,reason,
+                     structure,task_hash,prompt_hash,private,diagnostics,
++                    (SELECT report FROM validation v WHERE v.pos=a.pos) AS report,
+                     (SELECT answer FROM oracle_cache c WHERE c.task_hash=a.task_hash) AS answer
+                     FROM attempts a ORDER BY pos""")
+                     for row in rows:
+                         item = dict(zip([x[0] for x in rows.description], row, strict=True))
+-                        for k in ("private", "diagnostics", "answer"):
++                        for k in ("private", "diagnostics", "answer", "report"):
+                             if item[k] is not None:
+                                 item[k] = json.loads(item[k])
+                         f.write(encode(item) + "\n")
+                 else:
+                     for (public,) in db.execute(
+-                        "SELECT public FROM attempts WHERE reason='unique' ORDER BY pos"
++                        "SELECT public FROM attempts JOIN validation USING(pos) "
++                        "WHERE reason='unique' AND status='accepted' ORDER BY pos"
+                     ):
+                         f.write(public + "\n")
+         for cell, reason, n in db.execute(
+             "SELECT cell,reason,count(*) FROM attempts GROUP BY cell,reason"
+         ):
+             counts[cell + "/" + reason] = n
+-        return {"manifest": manifest[0], "counts": dict(counts)}
++        return {"manifest": manifest[0], "counts": dict(counts), "quality": coverage}
+--- a/tests/test_probes.py
++++ b/tests/test_probes.py
+@@ -178,3 +178,14 @@
+         (17, 17, 45),
+         (17, 19, 45),
+     ]
++
++
++def test_public_fields():
++    for t in tasks:
++        payload = json.loads(gen.encode(t.render()))
++        assert set(payload) == (
++            {"initial", "instructions", "operations"}
++            if isinstance(t.data, State)
++            else {"instructions", "data", "output_schema"}
++        )
++        assert t.lineage_id not in gen.encode(payload)
+--- a/tests/test_quality.py
++++ b/tests/test_quality.py
+@@ -0,0 +1,115 @@
++import asyncio
++import itertools
++import random
++import sqlite3
++from contextlib import closing
++from pathlib import Path
++
++import pytest
++
++from capability_bench import generation as gen
++from capability_bench import probes
++from capability_bench.evaluation.validation import eligible, independent, quality
++from capability_bench.families.commitments import Action, Episode, observe, step
++from capability_bench.families.transforms import paired, simple
++from capability_bench.oracles.cache import solve
++from capability_bench.schemas import VerificationResult
++
++plan = gen.load(Path("configs/screen.yaml"))
++tasks = [t for _, _, t in gen.candidates(plan) if t]
++
++
++def test_all():
++    for t in tasks:
++        for item in (t, *paired(t)):
++            report = quality(item, solve(item.data))
++            assert report.status == "accepted", report
++        assert quality(t, None).status == "quarantined"
++
++
++def test_impossible_and_loopholes(monkeypatch):
++    t = tasks[0].model_copy(update={"data": simple(2, ["A", "A"])})
++    assert quality(t, None).status == "quarantined"
++    for task in tasks[::9]:
++        monkeypatch.setattr(
++            probes, "verify", lambda *_: VerificationResult(format_valid=True, violations=())
++        )
++        report = quality(task, solve(task.data))
++        assert report.status == "quarantined" and "nop" in report.reason
++
++    def broken(*args):
++        raise RuntimeError("private")
++
++    monkeypatch.setattr(probes, "verify", broken)
++    report = quality(tasks[0], solve(tasks[0].data))
++    assert report.status == "quarantined" and "private" not in report.reason
++
++
++def test_quarantine(tmp_path, monkeypatch):
++    path = tmp_path / "fault"
++    monkeypatch.setattr(
++        probes, "verify", lambda *_: VerificationResult(format_valid=True, violations=())
++    )
++    gen.build(plan, path)
++    with closing(sqlite3.connect(path)) as db:
++        assert list(eligible(db)) == []
++        assert db.execute("SELECT DISTINCT status FROM validation").fetchall() == [("quarantined",)]
++        db.execute("UPDATE validation SET status='accepted'")
++        with pytest.raises(ValueError, match="evidence"):
++            list(eligible(db))
++
++
++def test_integrity(tmp_path):
++    path = tmp_path / "catalog"
++    gen.build(plan, path)
++    with closing(sqlite3.connect(path)) as db:
++        assert len(list(eligible(db))) == 15
++        db.execute("UPDATE attempts SET public='{}' WHERE pos=1")
++        with pytest.raises(ValueError, match="mismatch"):
++            next(eligible(db))
++
++
++def test_independent():
++    rng = random.Random(27)
++    for n in range(1, 7):
++        for _ in range(25):
++            rows = ["".join(k for k in "ABCDEF"[:n] if rng.randrange(2)) for _ in range(n)]
++            g = simple(n, rows).graph
++            feasible = any(
++                all(r in row for r, row in zip(perm, rows, strict=True))
++                for perm in itertools.permutations(g.resources)
++            )
++            assert (independent(g) is not None) == feasible
++
++
++def test_isolation():
++    t = tasks[9].data.model_copy(update={"reversible": True})
++    start = Episode()
++    actions = list(solve(t).values())
++
++    async def episode(i):
++        s = start
++        if i % 2:
++            s = step(t, s, Action(name="undo_last"))
++            assert s.error and s.stack == ()
++        for v in actions:
++            await asyncio.sleep(0)
++            s = step(t, s, Action(name="allocate", resource=v))
++            assert len(s.stack) == len(set(s.stack))
++        assert s.terminal == "success" and len(s.history) == len(actions) + i % 2
++        with pytest.raises(ValueError):
++            step(t, s, Action(name="undo_last"))
++
++    async def main():
++        await asyncio.gather(*(episode(i) for i in range(40)))
++
++    asyncio.run(main())
++    assert start == Episode()
++    assert set(observe(t, start)) == {
++        "graph",
++        "undo_enabled",
++        "allocated",
++        "actions_left",
++        "terminal",
++        "error",
++    }

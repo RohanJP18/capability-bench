@@ -1,0 +1,1 @@
+[".venv/Scripts/python.exe","-B","-c","import sys;sys.path.insert(0,\"src\");from capability_bench.performance.load_test import main,Path;main(Path(sys.argv[1]))","results/overnight/load"]

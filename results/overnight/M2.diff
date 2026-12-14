@@ -1,0 +1,1126 @@
+--- a/docs/architecture/file_map.md
++++ b/docs/architecture/file_map.md
+@@ -77,3 +77,7 @@
+ ## Overnight M1 audit
+ 
+ cli.py local_head reads a loose branch or detached revision if Git fails. git_status unavailable forces conservative dirty=true. tests/test_provenance.py covers fallback and rejection.
++
++## Overnight M2
++
++configs/screen.yaml → cli.py generate → generation.load/Plan → candidates → registry (families/constraints.cycles, commitments.generate, state_tracking.generate) → transforms.rename → probes.Probe → oracles/cache.cached → direct verify → generation.build SQLite. inspect/export stream rows. oracles/state_interpreter.execute underlies explicit control construction. tests/test_probes.py covers the generation contract.
+--- a/docs/development/handoff.md
++++ b/docs/development/handoff.md
+@@ -26,3 +26,7 @@
+ ## Overnight M1 audit
+ 
+ overnight-m2-m7 @ 22c3576090059ee48df78f0c8f67bf693d709952. This supersedes the older uncommitted status above. Original source fingerprint confirmed. Baseline 38 passed, CLI replay blocked by Git access. Repaired suite 41 passed and Ruff clean. Use fresh databases. Original DB and sidecars unchanged. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M2
++
++AC-03/04 passed. M2d 49 passed in 1.41 s, Ruff lint and format clean. Development manifest 8a9a9905 has 27 seeded instances across 15 structures. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/docs/development/progress.md
++++ b/docs/development/progress.md
+@@ -25,3 +25,7 @@
+ ## Overnight M1 audit
+ 
+ overnight-m2-m7 @ 22c3576090059ee48df78f0c8f67bf693d709952. This supersedes the older uncommitted status above. Original source fingerprint confirmed. Baseline 38 passed, CLI replay blocked by Git access. Repaired suite 41 passed and Ruff clean. Use fresh databases. Original DB and sidecars unchanged. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M2
++
++AC-03/04 passed. M2d 49 passed in 1.41 s, Ruff lint and format clean. Development manifest 8a9a9905 has 27 seeded instances across 15 structures. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/src/capability_bench/cli.py
++++ b/src/capability_bench/cli.py
+@@ -114,7 +114,26 @@
+     report = commands.add_parser("analyze")
+     report.add_argument("--db", type=Path, required=True)
+     report.add_argument("--experiment", required=True)
++    for name in ("generate", "inspect", "export"):
++        command = commands.add_parser(name)
++        command.add_argument("--db", type=Path, required=True)
++        if name == "generate":
++            command.add_argument("--config", type=Path, required=True)
++        if name == "export":
++            command.add_argument("--output", type=Path, required=True)
++            command.add_argument("--private", action="store_true")
+     args = parser.parse_args()
++    if args.command in ("generate", "inspect", "export"):
++        from . import generation
++
++        if args.command == "generate":
++            generation.build(generation.load(args.config), args.db)
++        print(
++            generation.inspect(
++                args.db, getattr(args, "output", None), getattr(args, "private", False)
++            )
++        )
++        return
+     if args.command == "demo":
+         demo(args.config, args.db)
+     else:
+--- a/src/capability_bench/families/constraints.py
++++ b/src/capability_bench/families/constraints.py
+@@ -10,7 +10,7 @@
+ )
+ 
+ 
+-def parse_assignment(text: str) -> dict[str, str]:
++def parse_object(text: str) -> dict:
+     def unique(pairs):
+         result = dict(pairs)
+         if len(result) != len(pairs):
+@@ -20,7 +20,14 @@
+     text = text.strip()
+     fence = re.fullmatch(r"\x60{3}json[ \t]*\r?\n(.*?)\r?\n\x60{3}", text, re.S)
+     data = json.loads(fence[1] if fence else text, object_pairs_hook=unique)
+-    if not isinstance(data, dict) or any(not isinstance(v, str) for v in data.values()):
++    if not isinstance(data, dict):
++        raise ValueError("Expected object")
++    return data
++
++
++def parse_assignment(text: str) -> dict[str, str]:
++    data = parse_object(text)
++    if any(not isinstance(v, str) for v in data.values()):
+         raise ValueError("expected a string map")
+     return data
+ 
+@@ -63,11 +70,14 @@
+         )
+ 
+     def verify(self, task: TaskSpec, outcome: str) -> VerificationResult:
++        return self.verify_payload(task.payload, outcome)
++
++    @staticmethod
++    def verify_payload(graph: AllocationPayload, outcome: str) -> VerificationResult:
+         try:
+             answer = parse_assignment(outcome)
+         except (ValueError, RecursionError):
+             return VerificationResult(format_valid=False, violations=("format",))
+-        graph = task.payload
+         projects = set(graph.projects)
+         resources = set(graph.resources)
+         eligible = sum(answer.get(p) in set(choices) for p, choices in graph.eligibility)
+@@ -99,3 +109,28 @@
+                 ("extra", extra),
+             ),
+         )
++
++
++def cycles(config, seed):
++    """Canonical names. Relabel only in presentation transforms."""
++    from ..probes import Graph
++
++    n = sum(config.cycles)
++    projects = tuple(f"P{i + 1}" for i in range(n))
++    resources = tuple(f"R{i + 1}" for i in range(n))
++    rows = []
++    start = 0
++    partition = random.Random(seed).choice((config.cycles, *config.partitions))
++    for size in partition:
++        for j in range(size):
++            i = start + j
++            rows.append((projects[i], (resources[i], resources[start + (j + 1) % size])))
++        start += size
++    return Graph(
++        graph=AllocationPayload(
++            projects=projects,
++            resources=resources,
++            eligibility=tuple(rows),
++            fixed=tuple((projects[i], rows[i][1][1]) for i in config.anchors),
++        )
++    )
+--- a/configs/screen.yaml
++++ b/configs/screen.yaml
+@@ -0,0 +1,12 @@
++master: 20261213
++replicates: 3
++cells:
++  - {id: C1, family: allocation, cycles: [2,2]}
++  - {id: C2, family: allocation, cycles: [6,6]}
++  - {id: C3, family: allocation, cycles: [30]}
++  - {id: D1, family: commitment, n: 4}
++  - {id: D2, family: commitment, n: 8}
++  - {id: D3, family: commitment, n: 16}
++  - {id: S1, family: state, entities: 2, steps: 5, fraction: 0.2}
++  - {id: S2, family: state, entities: 5, steps: 20, fraction: 0.5}
++  - {id: S3, family: state, entities: 12, steps: 60, fraction: 0.8}
+--- a/src/capability_bench/probes.py
++++ b/src/capability_bench/probes.py
+@@ -0,0 +1,208 @@
++"""V2 discovery contracts, separate from the frozen M1 fixture."""
++
++from typing import Annotated, Literal, Self
++
++from pydantic import Field, model_validator
++
++from .families.constraints import RULES, AllocationFamily, parse_object
++from .randomness import digest
++from .schemas import AllocationPayload, PublicTask, Record, Seed, VerificationResult
++
++Size = Annotated[int, Field(ge=1, le=1000)]
++
++
++class Cell(Record):
++    id: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
++
++
++class Cycles(Cell):
++    family: Literal["allocation"] = "allocation"
++    cycles: tuple[Annotated[int, Field(ge=2, le=1000)], ...]
++    # Zero-based project offsets forced to their successor resource.
++    anchors: tuple[int, ...] = (0,)
++    edges: int | None = None
++    partitions: tuple[tuple[int, ...], ...] = ()
++
++    @model_validator(mode="after")
++    def limits(self) -> Self:
++        n = sum(self.cycles)
++        if not 2 <= n <= 1000 or self.edges not in (None, 2 * n):
++            raise ValueError("Expected 2n edges and 2..1000 projects")
++        if any(sum(row) != n or min(row) < 2 for row in self.partitions):
++            raise ValueError("Alternative partitions must preserve size")
++        if len(set(self.anchors)) != len(self.anchors) or not set(self.anchors) <= set(range(n)):
++            raise ValueError("Invalid anchor indices")
++        return self
++
++
++class Horizon(Cell):
++    family: Literal["commitment"] = "commitment"
++    n: Size = Field(ge=2)
++    distance: int | None = None
++    reversible: bool = False
++
++    @model_validator(mode="after")
++    def limits(self) -> Self:
++        if self.n < 2 or (self.distance is not None and not 1 <= self.distance < self.n):
++            raise ValueError("Invalid horizon")
++        return self
++
++
++class Tracking(Cell):
++    family: Literal["state"] = "state"
++    entities: Size
++    attributes: Size = 1
++    steps: Size
++    fraction: float = Field(ge=0, le=1)
++
++    @model_validator(mode="after")
++    def limits(self) -> Self:
++        if self.entities * self.attributes > 1000 or (self.entities == 1 and self.fraction):
++            raise ValueError("Invalid register dimensions")
++        return self
++
++
++Config = Annotated[Cycles | Horizon | Tracking, Field(discriminator="family")]
++
++
++class Plan(Record):
++    master: Seed
++    replicates: int = Field(ge=1, le=20000)
++    cells: tuple[Config, ...] = Field(min_length=1, max_length=100)
++
++    @model_validator(mode="after")
++    def unique(self) -> Self:
++        if len({c.id for c in self.cells}) != len(self.cells):
++            raise ValueError("Duplicate cell")
++        return self
++
++
++class Operation(Record):
++    op: Literal["ADD_CONST", "SET_CONST", "ADD_REF", "SET_REF"]
++    target: str
++    operand: int | str
++
++    @model_validator(mode="after")
++    def grammar(self) -> Self:
++        if self.op.endswith("REF") != isinstance(self.operand, str) or self.target == self.operand:
++            raise ValueError("Invalid operand")
++        return self
++
++
++class State(Record):
++    kind: Literal["state"] = "state"
++    initial: tuple[tuple[str, int], ...]
++    operations: tuple[Operation, ...]
++
++    @model_validator(mode="after")
++    def grammar(self) -> Self:
++        keys = dict(self.initial)
++        if not keys or len(keys) != len(self.initial) or not self.operations:
++            raise ValueError("Expected distinct registers and operations")
++        for o in self.operations:
++            if o.target not in keys or isinstance(o.operand, str) and o.operand not in keys:
++                raise ValueError("Unknown register")
++        return self
++
++
++class Graph(Record):
++    kind: Literal["allocation"] = "allocation"
++    graph: AllocationPayload
++
++
++class Ordered(Record):
++    kind: Literal["commitment"] = "commitment"
++    graph: AllocationPayload
++    reversible: bool = False
++
++    @model_validator(mode="after")
++    def unanchored(self) -> Self:
++        if self.graph.fixed:
++            raise ValueError("Commitments use visible eligibility only")
++        return self
++
++
++Problem = Annotated[Graph | Ordered | State, Field(discriminator="kind")]
++STATE_RULES = (
++    "Start with the listed integer pairs. Apply operations in order. ADD adds to "
++    "target, SET replaces it. CONST is literal, REF reads the named register immediately "
++    "before this operation. Return a JSON object of all final register integers."
++)
++ORDER = " Return a JSON object in projects order. This is a full static plan."
++
++
++class Probe(Record):
++    schema_version: Literal[2] = 2
++    generator: Literal["probes-v2"] = "probes-v2"
++    config: Config
++    seed: Seed
++    lineage_id: str
++    pair_id: str | None = None
++    variant: str = "base"
++    data: Problem
++
++    @model_validator(mode="after")
++    def family(self) -> Self:
++        if self.data.kind != self.config.family:
++            raise ValueError("Family mismatch")
++        return self
++
++    @property
++    def task_hash(self):
++        return digest([self.schema_version, self.generator, self.data.kind, self.semantic()])
++
++    @property
++    def task_id(self):
++        return f"{self.data.kind}:{self.generator}:{self.task_hash}"
++
++    def semantic(self):
++        # Label-sensitive content. Discard presentation order except in sequential tasks.
++        d = self.data
++        if isinstance(d, State):
++            return [STATE_RULES, sorted(d.initial), d.operations]
++        g = d.graph
++        return [
++            RULES,
++            sorted(g.resources),
++            sorted((k, sorted(v)) for k, v in g.eligibility),
++            sorted(g.fixed),
++            (ORDER, g.projects, d.reversible) if isinstance(d, Ordered) else None,
++        ]
++
++    def render(self):
++        d = self.data
++        if isinstance(d, State):
++            return {"instructions": STATE_RULES, "initial": d.initial, "operations": d.operations}
++        return PublicTask(
++            instructions=RULES,
++            data=d.graph,
++            output_schema=ORDER
++            if isinstance(d, Ordered)
++            else "Return a JSON object mapping every project to a resource.",
++        )
++
++
++def verify(data: Problem, text: str) -> VerificationResult:
++    if isinstance(data, Graph):
++        return AllocationFamily().verify_payload(data.graph, text)
++    try:
++        answer = parse_object(text)
++    except (ValueError, RecursionError):
++        return VerificationResult(format_valid=False, violations=("format",))
++    if isinstance(data, Ordered):
++        result = AllocationFamily().verify_payload(data.graph, text)
++        if tuple(answer) != data.graph.projects:
++            return result.model_copy(
++                update={"format_valid": False, "violations": result.violations + ("order",)}
++            )
++        return result
++    from .oracles.state_interpreter import execute
++
++    final = execute(data)
++    correct = sum(type(answer.get(k)) is int and answer[k] == v for k, v in final.items())
++    valid = answer.keys() == final.keys() and all(type(v) is int for v in answer.values())
++    return VerificationResult(
++        format_valid=valid,
++        violations=(() if valid else ("format",)) + (() if correct == len(final) else ("value",)),
++        counts=(("correct", correct), ("required", len(final))),
++    )
+--- a/src/capability_bench/families/commitments.py
++++ b/src/capability_bench/families/commitments.py
+@@ -0,0 +1,102 @@
++from typing import Literal
++
++from ..oracles.matching import maximum_matching
++from ..probes import Horizon, Ordered
++from ..schemas import AllocationPayload, Record
++
++
++def generate(c: Horizon, seed: int) -> Ordered:
++    p = tuple(f"P{i + 1}" for i in range(c.n))
++    r = tuple(f"R{i + 1}" for i in range(c.n))
++    tail = list(r[2:])
++    tail.insert((c.distance or c.n - 1) - 1, r[0])
++    rows = ((p[0], r[:2]),) + tuple((k, (v,)) for k, v in zip(p[1:], tail, strict=True))
++    return Ordered(
++        graph=AllocationPayload(projects=p, resources=r, eligibility=rows), reversible=c.reversible
++    )
++
++
++class Action(Record):
++    name: Literal["allocate", "undo_last", "observe", "finish"]
++    resource: str | None = None
++
++
++class Episode(Record):
++    stack: tuple[str, ...] = ()
++    history: tuple[Action, ...] = ()
++    terminal: str | None = None
++    error: str | None = None
++
++
++def feasible(task: Ordered, stack: tuple[str, ...]) -> bool:
++    """Can this prefix finish without undo? Never expose to the player."""
++    g = task.graph
++    if len(stack) > len(g.projects):
++        return False
++    try:
++        residual = AllocationPayload.model_validate(
++            g.model_dump() | {"fixed": tuple(zip(g.projects[: len(stack)], stack, strict=True))}
++        )
++    except ValueError:
++        return False
++    return len(maximum_matching(residual)) == len(g.projects)
++
++
++def observe(task: Ordered, s: Episode):
++    return {
++        "graph": task.graph,
++        "undo_enabled": task.reversible,
++        "allocated": s.stack,
++        "actions_left": 3 * len(task.graph.projects) + 2 - len(s.history),
++        "terminal": s.terminal,
++        "error": s.error,
++    }
++
++
++def step(task: Ordered, s: Episode, a: Action) -> Episode:
++    if s.terminal:
++        raise ValueError("Episode ended")
++    g = task.graph
++    n = len(g.projects)
++    choices = dict(g.eligibility)
++    stack = s.stack
++    error = terminal = None
++    history = s.history + (a,)
++    if a.name == "allocate":
++        if a.resource in choices[g.projects[len(stack)]] and a.resource not in stack:
++            stack += (a.resource,)
++        else:
++            error = "invalid_resource"
++    elif a.resource is not None:
++        error = "unexpected_argument"
++    elif a.name == "undo_last":
++        if task.reversible and stack:
++            stack = stack[:-1]
++        else:
++            error = "cannot_undo"
++    elif a.name == "finish":
++        error = "incomplete"
++    if len(stack) == n:
++        terminal = "success"
++    elif not task.reversible and not set(choices[g.projects[len(stack)]]) - set(stack):
++        terminal = "blocked"
++    elif len(history) >= 3 * n + 2:
++        terminal = "budget"
++    return Episode(stack=stack, history=history, error=error, terminal=terminal)
++
++
++def diagnose(task: Ordered, actions: tuple[Action, ...]):
++    s = Episode()
++    first = lost = restored = None
++    previous = feasible(task, ())
++    for i, a in enumerate(actions, 1):
++        s = step(task, s, a)
++        current = feasible(task, s.stack)
++        if a.name == "allocate" and not s.error and first is None:
++            first = current
++        if previous and not current and lost is None:
++            lost = i
++        if not previous and current and restored is None:
++            restored = i
++        previous = current
++    return s, {"first_feasible": first, "first_loss": lost, "first_recovery": restored}
+--- a/src/capability_bench/oracles/state_interpreter.py
++++ b/src/capability_bench/oracles/state_interpreter.py
+@@ -0,0 +1,17 @@
++from ..probes import State
++
++
++def execute(task: State, trace: list | None = None) -> dict[str, int]:
++    values = dict(task.initial)
++    if trace is not None:
++        trace.append(values.copy())
++    for o in task.operations:
++        value = values[o.operand] if isinstance(o.operand, str) else o.operand
++        if o.op.startswith("ADD"):
++            value += values[o.target]
++        if not -99 <= value <= 99:
++            raise OverflowError("range")
++        values[o.target] = value
++        if trace is not None:
++            trace.append(values.copy())
++    return values
+--- a/src/capability_bench/families/state_tracking.py
++++ b/src/capability_bench/families/state_tracking.py
+@@ -0,0 +1,54 @@
++import random
++from fractions import Fraction
++
++from ..oracles.state_interpreter import execute
++from ..probes import Operation, State, Tracking
++
++
++def generate(c: Tracking, seed: int) -> State:
++    rng = random.Random(seed)
++    keys = [f"E{i + 1}.{j + 1}" for i in range(c.entities) for j in range(c.attributes)]
++    initial = tuple((k, rng.randint(-9, 9)) for k in keys)
++    q = Fraction(str(c.fraction)) * c.steps
++    refs = rng.sample(range(c.steps), int(q) + int(q - int(q) > Fraction(1, 2)))
++    positions = set(refs)
++    adds = set(rng.sample(range(c.steps), (c.steps + 1) // 2))
++    ops = []
++    for i in range(c.steps):
++        index = rng.randrange(len(keys))
++        op = "ADD" if i in adds else "SET"
++        if i in positions:
++            other = (index // c.attributes + rng.randrange(1, c.entities)) % c.entities
++            operand = keys[other * c.attributes + rng.randrange(c.attributes)]
++            op += "_REF"
++        else:
++            operand = rng.randint(-9, 9)
++            op += "_CONST"
++        ops.append(Operation(op=op, target=keys[index], operand=operand))
++    task = State(initial=initial, operations=tuple(ops))
++    if execute(task) == dict(initial):
++        raise ValueError("unchanged")
++    return task
++
++
++def explicit(task: State, positions: set[int] | None = None) -> State:
++    trace = []
++    execute(task, trace)
++    ops = []
++    for i, o in enumerate(task.operations):
++        if isinstance(o.operand, str) and (positions is None or i in positions):
++            o = Operation(
++                op=o.op.replace("REF", "CONST"), target=o.target, operand=trace[i][o.operand]
++            )
++        ops.append(o)
++    return State(initial=task.initial, operations=tuple(ops))
++
++
++def distances(task: State):
++    last = {}
++    gaps = []
++    for i, o in enumerate(task.operations, 1):
++        if isinstance(o.operand, str):
++            gaps.append(i - last.get(o.operand, 0))
++        last[o.target] = i
++    return gaps
+--- a/src/capability_bench/families/transforms.py
++++ b/src/capability_bench/families/transforms.py
+@@ -0,0 +1,134 @@
++"""Constructive checks for MFT, INV, DIR and matched controls."""
++
++import random
++
++from ..probes import Cycles, Graph, Horizon, Operation, Ordered, State
++from ..schemas import AllocationPayload
++from .commitments import generate
++from .constraints import cycles
++from .state_tracking import explicit
++
++
++def rename(data, seed):
++    rng = random.Random(seed)
++
++    def shuffle(items):
++        a = list(items)
++        rng.shuffle(a)
++        return tuple(a)
++
++    def bijection(items):
++        return dict(zip(items, shuffle(items), strict=True))
++
++    if isinstance(data, State):
++        keys = dict(data.initial)
++        if all("." in k for k in keys):
++            entities = bijection(dict.fromkeys(k.split(".")[0] for k in keys))
++            names = {k: entities[k.split(".")[0]] + "." + k.split(".", 1)[1] for k in keys}
++        else:
++            names = bijection(keys)
++        result = State(
++            initial=shuffle((names[k], v) for k, v in data.initial),
++            operations=tuple(
++                Operation(op=o.op, target=names[o.target], operand=names.get(o.operand, o.operand))
++                for o in data.operations
++            ),
++        )
++        return result, names, {}
++    g = data.graph
++    p, r = bijection(g.projects), bijection(g.resources)
++    order = g.projects if isinstance(data, Ordered) else shuffle(g.projects)
++    edges = dict(g.eligibility)
++    graph = AllocationPayload(
++        projects=tuple(p[k] for k in order),
++        resources=shuffle(r.values()),
++        eligibility=tuple((p[k], shuffle(r[v] for v in edges[k])) for k in order),
++        fixed=tuple((p[k], r[v]) for k, v in g.fixed),
++    )
++    return data.model_copy(update={"graph": graph}), p, r
++
++
++def mapped(answer, p, r):
++    return {p[k]: r.get(v, v) for k, v in answer.items()}
++
++
++def simple(n, rows, ordered=False, fixed=()):
++    p = tuple(f"P{i + 1}" for i in range(n))
++    g = AllocationPayload(
++        projects=p,
++        resources=tuple("ABCDEF"[:n]),
++        eligibility=tuple(zip(p, map(tuple, rows), strict=True)),
++        fixed=fixed,
++    )
++    return Ordered(graph=g) if ordered else Graph(graph=g)
++
++
++def mft():
++    return (
++        simple(2, ["A", "B"]),
++        simple(1, ["A"], True),
++        State(initial=(("A", 1),), operations=(Operation(op="ADD_CONST", target="A", operand=1),)),
++    )
++
++
++def directional():
++    def register(a):
++        return State(
++            initial=(("A", a), ("B", 0)),
++            operations=(
++                Operation(op="SET_REF", target="B", operand="A"),
++                Operation(op="ADD_CONST", target="B", operand=2),
++            ),
++        )
++
++    return (
++        (simple(2, ["AB", "AB"]), simple(2, ["AB", "AB"], fixed=(("P1", "A"),))),
++        (simple(2, ["AB", "A"], True), simple(2, ["AB", "AB"], True)),
++        (register(1), register(2)),
++    )
++
++
++def matched(data, seed):
++    if isinstance(data, State):
++        return (explicit(data), data)
++    n = len(data.graph.projects)
++    if isinstance(data, Ordered):
++        return tuple(
++            generate(Horizon(id="pair", n=n, distance=d, reversible=b), seed)
++            for d in sorted({1, n // 2, n - 1})
++            for b in (False, True)
++        )
++    sizes = [(n,)]
++    if n >= 4:
++        sizes.insert(0, (n // 2, n - n // 2))
++    if n == 12:
++        sizes.insert(0, (3, 3, 3, 3))
++    return tuple(cycles(Cycles(id="pair", cycles=s), seed) for s in sizes)
++
++
++def paired(task):
++    """Counterfactual probes keep lineage even when their task hashes change."""
++    from ..probes import Probe
++    from ..randomness import derive_seed, digest
++    from .commitments import generate
++    from .constraints import cycles
++
++    c = task.config
++    if isinstance(c, Cycles) and c.anchors != (0,):
++        raise ValueError("Matched topology requires one standard anchor")
++    seed = task.seed
++    if isinstance(task.data, State):
++        variants = matched(task.data, seed)
++    else:
++        base = (cycles if isinstance(c, Cycles) else generate)(c, seed)
++        variants = [rename(d, derive_seed(seed, "presentation"))[0] for d in matched(base, seed)]
++    for i, d in enumerate(variants):
++        # Config records the parent recipe. Actual treatment is in data.
++        yield Probe(
++            config=c,
++            seed=seed,
++            lineage_id=task.lineage_id,
++            pair_id=digest([task.task_hash, seed, "pair"]),
++            variant=f"matched-{i}",
++            data=d,
++        )
+--- a/src/capability_bench/oracles/cache.py
++++ b/src/capability_bench/oracles/cache.py
+@@ -0,0 +1,41 @@
++import json
++from time import perf_counter
++
++from ..probes import State
++from ..randomness import canonical_json, digest
++from .matching import maximum_matching
++from .state_interpreter import execute
++
++
++def solve(data):
++    if isinstance(data, State):
++        return execute(data)
++    g = data.graph
++    witness = maximum_matching(g)
++    if len(witness) != len(g.projects):
++        return None
++    return {k: witness[k] for k in g.projects}
++
++
++def cached(db, task, version="matching-1/interpreter-1"):
++    settings = {"capacity": 1, "range": 99}
++    key = digest([task.task_hash, version, settings])
++    row = db.execute("SELECT answer FROM oracle_cache WHERE key=?", (key,)).fetchone()
++    if row:
++        return dict(json.loads(row[0])), True
++    start = perf_counter()
++    answer = solve(task.data)
++    if answer is None:
++        raise ValueError("infeasible")
++    db.execute(
++        "INSERT INTO oracle_cache VALUES(?,?,?,?,?,?)",
++        (
++            key,
++            task.task_hash,
++            version,
++            digest(settings),
++            canonical_json(tuple(answer.items())),
++            perf_counter() - start,
++        ),
++    )
++    return answer, False
+--- a/src/capability_bench/generation.py
++++ b/src/capability_bench/generation.py
+@@ -0,0 +1,220 @@
++"""Single-writer development catalog. One row per attempted generation."""
++
++import json
++import sqlite3
++from collections import Counter
++from contextlib import closing
++from pathlib import Path
++
++import yaml
++
++from .families import commitments, constraints, state_tracking, transforms
++from .oracles.cache import cached
++from .probes import Ordered, Plan, Probe, State, verify
++from .randomness import canonical_json, derive_seed, digest
++
++REGISTRY = {
++    "allocation": constraints.cycles,
++    "commitment": commitments.generate,
++    "state": state_tracking.generate,
++}
++DDL = """
++CREATE TABLE attempts(pos INTEGER PRIMARY KEY, cell TEXT, replicate INTEGER, trial INTEGER,
++ seed TEXT, reason TEXT, structure TEXT, task_hash TEXT, prompt_hash TEXT,
++ private TEXT, public TEXT, diagnostics TEXT, hit INTEGER);
++CREATE INDEX groups_idx ON attempts(structure);
++CREATE TABLE oracle_cache(key TEXT PRIMARY KEY,task_hash TEXT,version TEXT,
++ settings_hash TEXT,answer BLOB,elapsed REAL);
++CREATE INDEX answer_idx ON oracle_cache(task_hash);
++CREATE TABLE manifest(hash TEXT PRIMARY KEY, plan TEXT, version TEXT, stage TEXT);
++"""
++
++
++def load(path: Path):
++    return Plan.model_validate_json(canonical_json(yaml.safe_load(path.read_text("utf8"))))
++
++
++def encode(value):
++    return canonical_json(value).decode()
++
++
++def describe(d):
++    if isinstance(d, State):
++        gaps = state_tracking.distances(d)
++        return {"refs": len(gaps), "fraction": len(gaps) / len(d.operations), "distances": gaps}
++    g = d.graph
++    info = {"edges": sum(len(row) for _, row in g.eligibility)}
++    if isinstance(d, Ordered):
++        first = dict(g.eligibility)[g.projects[0]]
++        info["first"] = {r: commitments.feasible(d, (r,)) for r in first}
++        info["distance"] = next(
++            (i for i, (_, row) in enumerate(g.eligibility) if i and row[0] in first), None
++        )
++        return info
++    # Generated disjoint cycles only. Walk each incidence list twice.
++    owners = {}
++    for k, row in g.eligibility:
++        for r in row:
++            owners.setdefault(r, []).append(k)
++    edges = dict(g.eligibility)
++    unseen = set(g.projects)
++    fixed = dict(g.fixed)
++    components = []
++    free = 0
++    while unseen:
++        todo = [unseen.pop()]
++        group = []
++        while todo:
++            k = todo.pop()
++            group.append(k)
++            for r in edges[k]:
++                for other in owners[r]:
++                    if other in unseen:
++                        unseen.remove(other)
++                        todo.append(other)
++        free += int(not any(k in fixed for k in group))
++        components.append(len(group))
++    return info | {
++        "components": sorted(components),
++        "count": len(components),
++        "largest": max(components),
++        "solutions": 2**free,
++    }
++
++
++def structure(d):
++    if isinstance(d, Ordered):
++        return digest([d.kind, len(d.graph.projects), describe(d)["distance"], d.reversible])
++    if isinstance(d, State):
++        # First-use order removes register names, including consistently renamed copies.
++        initial = dict(d.initial)
++        names = {}
++
++        def index(k):
++            return names.setdefault(k, len(names))
++
++        ops = [
++            (o.op, index(o.target), index(o.operand) if isinstance(o.operand, str) else o.operand)
++            for o in d.operations
++        ]
++        return digest(
++            [
++                d.kind,
++                ops,
++                [initial[k] for k in names],
++                sorted(initial[k] for k in initial.keys() - names.keys()),
++            ]
++        )
++    # Fixed successor edges orient anchored cycles, up to rotation.
++    g = d.graph
++    # Canonical generator order before INV.
++    lengths = []
++    start = 0
++    anchors = dict(g.fixed)
++    for i, (_, row) in enumerate(g.eligibility):
++        if row[1] == g.resources[start]:
++            bits = "".join("1" if k in anchors else "0" for k in g.projects[start : i + 1])
++            if bits.count("1") <= 1:
++                lengths.append((len(bits), bits.count("1"), ""))
++            else:
++                rotation = min(bits[j:] + bits[:j] for j, b in enumerate(bits) if b == "1")
++                lengths.append((len(bits), bits.count("1"), rotation))
++            start = i + 1
++    return digest([d.kind, sorted(lengths)])
++
++
++def candidates(plan: Plan, cap=64):
++    if not 1 <= cap <= 64:
++        raise ValueError("Invalid cap")
++    for c in plan.cells:
++        for rep in range(plan.replicates):
++            for trial in range(cap):
++                seed = derive_seed(plan.master, "structure", c.id, rep, trial)
++                key = (c.id, rep, trial, str(seed))
++                try:
++                    base = REGISTRY[c.family](c, seed)
++                except (ValueError, OverflowError) as exc:
++                    if str(exc) not in ("range", "unchanged"):
++                        raise
++                    yield key, str(exc), None
++                    continue
++                group = structure(base)
++                d, _, _ = transforms.rename(base, derive_seed(seed, "presentation"))
++                yield key, "candidate", Probe(config=c, seed=seed, lineage_id=group, data=d)
++                break
++
++
++def build(plan: Plan, path: Path):
++    path.touch(exist_ok=False)
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("PRAGMA journal_mode=WAL")
++        db.execute("PRAGMA synchronous=FULL")
++        db.executescript(DDL)
++        chain = digest(["development", plan, "v2"])
++        for pos, (key, reason, t) in enumerate(candidates(plan)):
++            fields = (None,) * 7
++            if t:
++                answer, hit = cached(db, t)
++                if not verify(t.data, json.dumps(answer)).reward:
++                    raise ValueError("reference failed")
++                seen = db.execute(
++                    "SELECT 1 FROM attempts WHERE structure=? LIMIT 1", (t.lineage_id,)
++                ).fetchone()
++                reason = "variant" if seen else "unique"
++                public = encode(t.render())
++                fields = (
++                    t.lineage_id,
++                    t.task_hash,
++                    digest(t.render()),
++                    encode(t),
++                    public,
++                    encode(
++                        describe(t.data)
++                        | {"prompt_bytes": len(public.encode()), "task_id": t.task_id}
++                    ),
++                    hit,
++                )
++            chain = digest([chain, key, reason, fields[:3]])
++            db.execute(
++                "INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
++                (pos, *key, reason, *fields),
++            )
++            if pos % 50 == 49:
++                db.commit()
++        db.execute(
++            "INSERT INTO manifest VALUES(?,?,?,?)",
++            (chain, encode(plan), "generator-v2/reference-v1", "development"),
++        )
++        db.commit()
++        return chain
++
++
++def inspect(path: Path, output: Path | None = None, private=False):
++    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
++        manifest = db.execute("SELECT hash FROM manifest").fetchone()
++        if not manifest:
++            raise ValueError("Incomplete generation")
++        counts = Counter()
++        if output:
++            with output.open("x", encoding="utf8") as f:
++                if private:
++                    rows = db.execute("""SELECT pos,cell,replicate,trial,seed,reason,
++                    structure,task_hash,prompt_hash,private,diagnostics,
++                    (SELECT answer FROM oracle_cache c WHERE c.task_hash=a.task_hash) AS answer
++                    FROM attempts a ORDER BY pos""")
++                    for row in rows:
++                        item = dict(zip([x[0] for x in rows.description], row, strict=True))
++                        for k in ("private", "diagnostics", "answer"):
++                            if item[k] is not None:
++                                item[k] = json.loads(item[k])
++                        f.write(encode(item) + "\n")
++                else:
++                    for (public,) in db.execute(
++                        "SELECT public FROM attempts WHERE reason='unique' ORDER BY pos"
++                    ):
++                        f.write(public + "\n")
++        for cell, reason, n in db.execute(
++            "SELECT cell,reason,count(*) FROM attempts GROUP BY cell,reason"
++        ):
++            counts[cell + "/" + reason] = n
++        return {"manifest": manifest[0], "counts": dict(counts)}
+--- a/tests/test_probes.py
++++ b/tests/test_probes.py
+@@ -0,0 +1,180 @@
++import itertools
++import json
++import sqlite3
++from contextlib import closing
++from pathlib import Path
++
++import pytest
++
++from capability_bench import generation as gen
++from capability_bench.families import commitments as seq
++from capability_bench.families import constraints
++from capability_bench.families import transforms as tr
++from capability_bench.oracles.cache import cached, solve
++from capability_bench.oracles.state_interpreter import execute
++from capability_bench.probes import Cycles, Horizon, Plan, Probe, State, Tracking, verify
++
++plan = gen.load(Path("configs/screen.yaml"))
++tasks = [t for _, _, t in gen.candidates(plan) if t]
++
++
++def answers(d):
++    return [
++        a
++        for perm in itertools.permutations(d.graph.resources)
++        if verify(d, json.dumps(a := dict(zip(d.graph.projects, perm, strict=True)))).reward
++    ]
++
++
++def test_catalog(tmp_path):
++    a, b = tmp_path / "a", tmp_path / "b"
++    assert gen.build(plan, a) == gen.build(plan, b)
++    assert len(tasks) == 27 and len({t.lineage_id for t in tasks}) == 15
++    gen.inspect(a, tmp_path / "public")
++    gen.inspect(a, tmp_path / "private", True)
++    assert len((tmp_path / "public").read_text().splitlines()) == 15
++    for line in (tmp_path / "private").read_text().splitlines():
++        row = json.loads(line)
++        if row["private"]:
++            t = Probe.model_validate_json(json.dumps(row["private"]))
++            assert verify(t.data, json.dumps(dict(row["answer"]))).reward
++    with pytest.raises(FileExistsError):
++        gen.build(plan, a)
++    with closing(sqlite3.connect(a)) as db:
++        for t in tasks:
++            assert cached(db, t)[1]
++            assert not cached(db, t, "other")[1]
++
++
++def test_controls():
++    for sizes, count in [((3, 3), 2), ((6,), 1)]:
++        d = constraints.cycles(Cycles(id="x", cycles=sizes), 0)
++        assert gen.describe(d)["solutions"] == count == len(answers(d))
++    with pytest.raises(ValueError):
++        Cycles(id="x", cycles=(3,), edges=5)
++    assert (
++        gen.describe(constraints.cycles(Cycles(id="x", cycles=(2, 2), anchors=()), 0))["solutions"]
++        == 4
++    )
++    for t in tasks[::3]:
++        variants = list(tr.paired(t))
++        assert len({v.pair_id for v in variants}) == 1
++        assert all(v.lineage_id == t.lineage_id for v in variants)
++        if isinstance(t.config, Cycles):
++            assert all(gen.describe(v.data)["edges"] == sum(t.config.cycles) * 2 for v in variants)
++            assert all(v.data.graph.fixed == t.data.graph.fixed for v in variants)
++        elif isinstance(t.config, Horizon):
++            assert len(variants) == 6
++            assert {gen.describe(v.data)["distance"] for v in variants} == {
++                1,
++                t.config.n // 2,
++                t.config.n - 1,
++            }
++            assert len({v.data.graph.projects for v in variants}) == 1
++        else:
++            traces = []
++            for v in variants:
++                trace = []
++                execute(v.data, trace)
++                traces.append(trace)
++            assert traces[0] == traces[1]
++            assert not gen.describe(variants[0].data)["refs"]
++
++
++def test_transforms():
++    for d in [*tr.mft(), *(t.data for t in tasks)]:
++        a = solve(d)
++        assert verify(d, json.dumps(a)).reward
++        other, p, r = tr.rename(d, 123)
++        b = tr.mapped(a, p, r)
++        assert verify(other, json.dumps(b)).reward
++        assert tr.mapped(b, {v: k for k, v in p.items()}, {v: k for k, v in r.items()}) == a
++    (a, b), (c, d), (e, f) = tr.directional()
++    assert len(answers(a)) == 2 and len(answers(b)) == 1 and answers(b)[0] in answers(a)
++    assert not seq.feasible(c, ("A",)) and seq.feasible(d, ("A",))
++    assert execute(f)["B"] == execute(e)["B"] + 1
++
++
++def test_episode():
++    def alloc(v):
++        return seq.Action(name="allocate", resource=v)
++
++    undo = seq.Action(name="undo_last")
++    for rev in (False, True):
++        d = seq.generate(Horizon(id="d", n=4, reversible=rev), 1)
++        actions = (alloc("R1"), alloc("R3"), alloc("R4"))
++        s, diag = seq.diagnose(d, actions)
++        assert diag["first_feasible"] is False and diag["first_loss"] == 1
++        assert s.terminal == (None if rev else "blocked")
++        assert not verify(d, json.dumps(dict(reversed(list(solve(d).items()))))).reward
++        if rev:
++            s, diag = seq.diagnose(d, actions + (undo,) * 3 + tuple(map(alloc, solve(d).values())))
++            assert s.terminal == "success" and diag["first_recovery"] == 6
++        else:
++            assert seq.step(d, seq.Episode(), undo).error
++        assert seq.diagnose(d, (undo,) * 14)[0].terminal == "budget"
++
++
++def test_state():
++    for t in tasks:
++        if isinstance(t.data, State):
++            d = t.data
++            a = dict(d.initial)
++            for o in d.operations:
++                value = a[o.operand] if o.op.endswith("REF") else o.operand
++                a = {
++                    k: v if k != o.target else value + (0 if o.op.startswith("SET") else v)
++                    for k, v in a.items()
++                }
++            assert a == execute(d)
++            assert gen.describe(d)["fraction"] == t.config.fraction
++            assert not verify(d, json.dumps(dict(d.initial))).reward
++    config = Tracking(id="x", entities=2, attributes=3, steps=20, fraction=1)
++    for _, _, t in gen.candidates(Plan(master=1, replicates=10, cells=(config,))):
++        if t:
++            assert all(o.operand.split(".")[0] != o.target.split(".")[0] for o in t.data.operations)
++
++
++def test_bounded(monkeypatch):
++    def reject(*args):
++        raise OverflowError("range")
++
++    monkeypatch.setitem(gen.REGISTRY, "state", reject)
++    rows = list(gen.candidates(Plan(master=1, replicates=1, cells=(plan.cells[-1],)), 2))
++    assert len(rows) == 2 and all(reason == "range" and t is None for _, reason, t in rows)
++
++
++def test_structure():
++    c = Cycles(id="x", cycles=(6,), partitions=((3, 3),))
++    assert {gen.describe(constraints.cycles(c, i))["largest"] for i in range(20)} == {3, 6}
++    t = tasks[0]
++    g = t.data.graph
++    reordered = g.model_copy(update={"projects": g.projects[::-1]})
++    other = t.model_copy(update={"data": t.data.model_copy(update={"graph": reordered})})
++    assert other.task_hash == t.task_hash and other.render() != t.render()
++
++
++def test_hand_trace():
++    from capability_bench.probes import Operation
++
++    ops = (
++        ("ADD_CONST", "A", 5),
++        ("ADD_CONST", "B", -3),
++        ("ADD_REF", "C", "A"),
++        ("SET_REF", "A", "B"),
++        ("ADD_CONST", "B", 2),
++    )
++    d = State(
++        initial=(("A", 10), ("B", 20), ("C", 30)),
++        operations=tuple(Operation(op=k, target=t, operand=v) for k, t, v in ops),
++    )
++    history = []
++    execute(d, history)
++    assert [tuple(s.values()) for s in history] == [
++        (10, 20, 30),
++        (15, 20, 30),
++        (15, 17, 30),
++        (15, 17, 45),
++        (17, 17, 45),
++        (17, 19, 45),
++    ]

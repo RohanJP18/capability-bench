@@ -1,0 +1,43 @@
+# Python environments, bytecode, and tool caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+
+# Generated task data; intentional fixtures and curated manifests remain trackable
+/datasets/generated/
+/datasets/**/generated/
+
+# Local run outputs and trajectory artifacts
+/results/
+/artifacts/trajectories/
+
+# SQLite databases and journal/sidecar files
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Build, packaging, and coverage outputs
+/build/
+/dist/
+*.egg-info/
+.coverage
+.coverage.*
+/htmlcov/

@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-c","import sys;sys.path.insert(0,\"src\");from capability_bench.cli import main;main()","generate","--config","configs/screen.yaml","--db","results/overnight/a.sqlite3"],"code":0}
+{'manifest': '01b978644286ea7b27262c43afd71ef6ab53426ea2200d6dda2ffac9875338bd', 'counts': {'C1/unique': 1, 'C1/variant': 2, 'C2/unique': 1, 'C2/variant': 2, 'C3/unique': 1, 'C3/variant': 2, 'D1/unique': 1, 'D1/variant': 2, 'D2/unique': 1, 'D2/variant': 2, 'D3/unique': 1, 'D3/variant': 2, 'S1/unique': 3, 'S2/unique': 3, 'S3/unique': 3}}

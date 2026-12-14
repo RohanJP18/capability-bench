@@ -1,0 +1,14 @@
+{
+  "delay_ms": 2,
+  "free": 761442471936,
+  "logical_cpus": 10,
+  "machine": "",
+  "master": 20261213,
+  "os": "Windows",
+  "pydantic": "2.14.4",
+  "python": "3.12.16 (main, Dec 11 2026, 14:20:29) [MSC v.1944 64 bit (AMD64)]",
+  "queue": 32,
+  "release": "11",
+  "source": "665630e5fd222fa9a0ec1a1145c439b5908b6a27e29ee4578ef99a5ec22b22fb",
+  "sqlite": "3.55.0"
+}

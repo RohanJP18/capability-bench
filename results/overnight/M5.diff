@@ -1,0 +1,454 @@
+--- a/docs/architecture/file_map.md
++++ b/docs/architecture/file_map.md
+@@ -89,3 +89,7 @@
+ ## Overnight M4
+ 
+ cli.evaluate command → evaluation/scheduler.evaluate → stream (validated reader transaction) → Engine.run_one/request → rate_limiter.Window → adapters.Mock or Responses with injected async POST → Writer → ledger.Ledger. tests/test_ledger.py and tests/test_scheduler.py exercise failure boundaries.
++
++## Overnight M5
++
++cli report → analysis/reporting.reader (read transaction) → report (hash validation and score groups) → analysis/metrics.aggregate and paired → publish (summary, Markdown curves and separate selected_failures). evaluation/scheduler.py records verifier seconds for new runs. tests/test_reporting.py covers arithmetic and corrupt evidence.
+--- a/docs/development/handoff.md
++++ b/docs/development/handoff.md
+@@ -38,3 +38,7 @@
+ ## Overnight M4
+ 
+ Offline AC-07–10 passed. M4c 74 passed in 2.84 s, lint and format exit 0. M4c.sqlite3 contains 30 mock results, replay skipped 30. No live transport enabled. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M5
++
++Offline AC-11/12 passed. M5a 76 passed in 3.09 s, Ruff clean. M5a-report/report.md and summary.json, byte-identical summary on rerun. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/docs/development/progress.md
++++ b/docs/development/progress.md
+@@ -37,3 +37,7 @@
+ ## Overnight M4
+ 
+ Offline AC-07–10 passed. M4c 74 passed in 2.84 s, lint and format exit 0. M4c.sqlite3 contains 30 mock results, replay skipped 30. No live transport enabled. See results/overnight/START_HERE.md for evidence. Local provisional review only.
++
++## Overnight M5
++
++Offline AC-11/12 passed. M5a 76 passed in 3.09 s, Ruff clean. M5a-report/report.md and summary.json, byte-identical summary on rerun. See results/overnight/START_HERE.md for evidence. Local provisional review only.
+--- a/src/capability_bench/analysis/metrics.py
++++ b/src/capability_bench/analysis/metrics.py
+@@ -24,3 +24,102 @@
+         reasons=tuple(sorted(excluded.items())),
+         fraction=successful / scored if scored else None,
+     )
++
++
++def pass_at_k(n: int, c: int, k: int):
++    from math import prod
++
++    if not 0 <= c <= n or k < 1:
++        raise ValueError("Invalid sample counts")
++    if n < k:
++        return None
++    if n - c < k:
++        return 1.0
++    return 1 - prod((n - c - i) / (n - i) for i in range(k))
++
++
++def wilson(n: int, c: int):
++    """95% interval under an iid Bernoulli assumption."""
++    if not 0 <= c <= n:
++        raise ValueError("Invalid counts")
++    if not n:
++        return None
++    z = 1.959963984540054
++    p = c / n
++    center = p + z * z / (2 * n)
++    half = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5
++    denom = 1 + z * z / n
++    return max(0, (center - half) / denom), min(1, (center + half) / denom)
++
++
++def mean(values):
++    from statistics import fmean
++
++    xs = list(values)
++    return fmean(xs) if xs else None
++
++
++def paired(left, right):
++    common = sorted(left.keys() & right.keys())
++    changes = [left[k] - right[k] for k in common]
++    return {
++        "n": len(common),
++        "unmatched": len(left.keys() ^ right.keys()),
++        "delta": mean(changes),
++        "agreement": mean(d == 0 for d in changes),
++        "left_higher": sum(d > 0 for d in changes),
++        "right_higher": sum(d < 0 for d in changes),
++    }
++
++
++def aggregate(tasks, *, iid=False, k=2):
++    """(family, cell, task) to valid binary scores."""
++    from collections import defaultdict
++
++    groups = defaultdict(list)
++    cells = defaultdict(list)
++    samples = []
++    for (family, cell, task), values in sorted(tasks.items()):
++        if any(type(v) is not int or v not in (0, 1) for v in values):
++            raise ValueError("Expected binary scores")
++        n, c = len(values), sum(values)
++        samples.append(
++            dict(
++                family=family,
++                cell=cell,
++                task=task,
++                valid=n,
++                success=c,
++                rate=mean(values),
++                pass_k=pass_at_k(n, c, k) if iid else None,
++                wilson95=wilson(n, c) if iid else None,
++            )
++        )
++        if n:
++            groups[family].append(c / n)
++            cells[cell].append(c / n)
++    rates = [s["rate"] for s in samples if s["valid"]]
++    estimates = [s["pass_k"] for s in samples if s["pass_k"] is not None]
++    return {
++        "tasks": len(tasks),
++        "covered": len(rates),
++        "micro": mean(rates),
++        "macro_family": mean(mean(v) for v in groups.values()),
++        "pass_k": mean(estimates),
++        "k": k,
++        "k_coverage": len(estimates),
++        "samples": samples,
++        "families": {f: mean(v) for f, v in groups.items()},
++        "cells": {f: dict(n=len(v), rate=mean(v)) for f, v in sorted(cells.items())},
++    }
++
++
++def probe_consistency(base, variant, kind):
++    """Aligned binary observations keyed by lineage and attempt, not pooled marginals."""
++    if kind not in ("INV", "DIR", "MFT", "pair"):
++        raise ValueError("Unknown probe")
++    return {
++        "probe": kind,
++        **paired(base, variant),
++        "both_pass": sum(base[k] == variant[k] == 1 for k in base.keys() & variant.keys()),
++    }
+--- a/src/capability_bench/cli.py
++++ b/src/capability_bench/cli.py
+@@ -125,7 +125,15 @@
+     evaluate = commands.add_parser("evaluate")
+     evaluate.add_argument("--catalog", type=Path, required=True)
+     evaluate.add_argument("--db", type=Path, required=True)
++    report = commands.add_parser("report")
++    for flag in ("--db", "--catalog", "--output"):
++        report.add_argument(flag, type=Path, required=True)
+     args = parser.parse_args()
++    if args.command == "report":
++        from .analysis.reporting import publish
++
++        publish(args.db, args.catalog, args.output)
++        return
+     if args.command == "evaluate":
+         from .evaluation.scheduler import Limits, Model, evaluate
+ 
+--- a/src/capability_bench/evaluation/scheduler.py
++++ b/src/capability_bench/evaluation/scheduler.py
+@@ -173,7 +173,9 @@
+                     status, reason, reward = "completed", "truncated", 0
+                     break
+                 if not interactive:
++                    verify_start = time.perf_counter()
+                     result = verify(t.data, reply.text)
++                    event["verify_s"] = time.perf_counter() - verify_start
+                     event["verification"] = result
+                     reward = result.reward
+                     reason = (
+@@ -191,6 +193,7 @@
+                 s = step(t.data, s, action)
+                 event["error"] = s.error
+                 if s.terminal:
++                    verify_start = time.perf_counter()
+                     replay, diagnostic = diagnose(t.data, s.history)
+                     event["diagnostic"] = diagnostic
+                     if replay != s:
+@@ -199,6 +202,7 @@
+                         plan = dict(zip(t.data.graph.projects, s.stack, strict=True))
+                         if not verify(t.data, json.dumps(plan)).reward:
+                             raise ValueError("Final verification failed")
++                    event["verify_s"] = time.perf_counter() - verify_start
+                     status, reason, reward = "completed", s.terminal, int(s.terminal == "success")
+                     break
+         except Failure as exc:
+--- a/src/capability_bench/analysis/reporting.py
++++ b/src/capability_bench/analysis/reporting.py
+@@ -0,0 +1,205 @@
++"""Read-only reporting. No dependency on generation or model clients."""
++
++import hashlib
++import json
++import sqlite3
++from collections import Counter, defaultdict
++from contextlib import closing
++from itertools import combinations
++from math import ceil
++from pathlib import Path
++
++from .metrics import aggregate, mean, paired
++
++
++def timing(values):
++    xs = sorted(x for x in values if x is not None)
++    return {
++        "n": len(xs),
++        "mean": mean(xs),
++        "p50": xs[ceil(0.5 * len(xs)) - 1] if xs else None,
++        "p95": xs[ceil(0.95 * len(xs)) - 1] if xs else None,
++    }
++
++
++def reader(path):
++    db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
++    db.execute("BEGIN")
++    return db
++
++
++def generation(path, manifest):
++    with closing(reader(path)) as db:
++        if db.execute("SELECT hash FROM manifest").fetchall() != [(manifest,)]:
++            raise ValueError("Different catalog")
++        counts = dict(db.execute("SELECT reason,count(*) FROM attempts GROUP BY reason"))
++        total = sum(counts.values())
++        accepted = counts.get("unique", 0) + counts.get("variant", 0)
++        return {
++            "attempts": total,
++            "counts": counts,
++            "rejected_fraction": (1 - accepted / total if total else None),
++            "gates": dict(db.execute("SELECT status,count(*) FROM validation GROUP BY status")),
++            "oracle_s": timing(r[0] for r in db.execute("SELECT elapsed FROM oracle_cache")),
++            "hits": db.execute("SELECT sum(hit) FROM attempts").fetchone()[0],
++        }
++
++
++def report(path: Path, catalog=None):
++    with closing(reader(path)) as db:
++        protocol, requests, spent, halt = db.execute(
++            "SELECT protocol,requests,spent,halted FROM run"
++        ).fetchone()
++        protocol = json.loads(protocol)
++        models = {m["name"]: defaultdict(list) for m in protocol["models"]}
++        if len(models) != len(protocol["models"]):
++            raise ValueError("Model labels ambiguous")
++        reasons = defaultdict(Counter)
++        excluded = defaultdict(Counter)
++        elapsed = []
++        verification = []
++        diagnostic = defaultdict(Counter)
++        failures = []
++        observed = defaultdict(dict)
++        root = path.with_name(path.name + ".artifacts")
++        rows = db.execute("""SELECT j.id,j.descriptor,j.status,r.reward,r.reason,r.artifact,
++            r.elapsed,r.status FROM jobs j LEFT JOIN results r ON j.id=r.job ORDER BY j.id""")
++        for job, desc, status, reward, reason, h, latency, result_status in rows:
++            d = json.loads(desc)
++            m = d["model"]["name"]
++            key = (d["family"], d["cell"], d["task"])
++            values = models[m][key]
++            events = []
++            if h:
++                if len(job) != 64 or not all(c in "0123456789abcdef" for c in job):
++                    raise ValueError("Invalid job key")
++                target = root / (job + ".json")
++                raw = target.read_bytes() if target.is_file() else b""
++                if hashlib.sha256(raw).hexdigest() != h:
++                    status = reason = "corrupt"
++                else:
++                    events = json.loads(raw)
++            elapsed.append(latency)
++            if status != "completed" or result_status != status or not h:
++                excluded[m][reason if status == result_status and reason else status] += 1
++                continue
++            if reward not in (0, 1):
++                raise ValueError("Missing score")
++            values.append(reward)
++            observed[m][key + (d["attempt"],)] = reward
++            reasons[m][reason] += 1
++            for event in events:
++                verification.append(event.get("verify_s"))
++                for k, v in event.get("verification", {}).get("counts", []):
++                    diagnostic[m][k] += v
++                for k, v in event.get("diagnostic", {}).items():
++                    diagnostic[m][f"{k}={v}"] += 1
++            if reward == 0:
++                failures.append({"model": m, "task": key[2], "job": job, "reason": reason})
++        summary = {}
++        rates = {}
++        for m, data in models.items():
++            s = aggregate(data)
++            rates[m] = {r["task"]: r["rate"] for r in s["samples"] if r["valid"]}
++            valid = sum(reasons[m].values())
++            success = sum(sum(v) for v in data.values())
++            summary[m] = s | {
++                "attempted": valid + sum(excluded[m].values()),
++                "scored": valid,
++                "successful": success,
++                "pooled": success / valid if valid else None,
++                "excluded": dict(excluded[m]),
++                "outcomes": dict(reasons[m]),
++                "diagnostics": dict(diagnostic[m]),
++            }
++        usage = Counter()
++        physical = []
++        for status, response, latency in db.execute("SELECT status,response,latency FROM attempts"):
++            usage[status] += 1
++            physical.append(latency)
++            if response:
++                r = json.loads(response)
++                usage["inputs"] += r["inputs"]
++                usage["outputs"] += r["outputs"]
++            else:
++                usage["unknown_usage"] += 1
++        stats = [
++            json.loads(row[0]) for row in db.execute("SELECT stats FROM telemetry ORDER BY id")
++        ]
++        for s in stats:
++            s["finalized_per_s"] = s["finalized"] / s["elapsed_s"] if s["elapsed_s"] else None
++        return {
++            "protocol": protocol,
++            "requests": requests,
++            "accounted_nanodollars": spent,
++            "halted": halt,
++            "models": summary,
++            "usage": dict(usage),
++            "latency_s": timing(physical),
++            "rollout_s": timing(elapsed),
++            "verifier_s": timing(verification),
++            "runs": stats,
++            "pairs": [
++                {
++                    "left": a,
++                    "right": b,
++                    "task": paired(rates[a], rates[b]),
++                    "binary": paired(observed[a], observed[b]),
++                }
++                for a, b in combinations(models, 2)
++            ],
++            "generation": generation(catalog, protocol["manifest"]) if catalog else None,
++            "failure_candidates": failures,
++        }
++
++
++def publish(db, catalog, output):
++    data = report(db, catalog)
++    output.mkdir(exist_ok=False)
++    candidates = data.pop("failure_candidates")
++    for name, value in (
++        ("summary", data),
++        (
++            "selected_failures",
++            {
++                "selection": "observed scored zeros only, unconfirmed",
++                "manifest": data["protocol"]["manifest"],
++                "rows": candidates,
++            },
++        ),
++    ):
++        (output / (name + ".json")).write_text(json.dumps(value, indent=2, sort_keys=True), "utf8")
++    p = data["protocol"]
++    lines = [
++        f"# {p['stage']} | {p['experiment']} | {p['limits']['mode']}",
++        f"Manifest {p['manifest']}",
++        "",
++        "Task means weighted equally. Macro averages covered families. "
++        "Scripted observations support no iid interval or pass@k estimate. "
++        "Cells show structural settings only. Bars scale from 0 to 100%.",
++        "",
++        "| Model | Attempted | Scored | Success | Excluded | Micro | Macro |",
++        "|---|---:|---:|---:|---:|---:|---:|",
++    ]
++    for m, s in data["models"].items():
++        lines.append(
++            f"|{m}|{s['attempted']}|{s['scored']}|{s['successful']}|"
++            f"{sum(s['excluded'].values())}|{s['micro']}|{s['macro_family']}|"
++        )
++    lines += ["", "| Model | Cell | Tasks | Rate | Curve |", "|---|---|---:|---:|---|"]
++    for m, s in data["models"].items():
++        for cell, v in s["cells"].items():
++            n = round(20 * v["rate"])
++            lines.append(f"|{m}|{cell}|{v['n']}|{v['rate']:.1%}|" + "█" * n + "░" * (20 - n) + "|")
++    for pair in data["pairs"]:
++        lines += [
++            "",
++            f"{pair['left']} minus {pair['right']} across {pair['task']['n']} "
++            f"shared tasks gives {pair['task']['delta']}.",
++        ]
++    lines += [
++        "",
++        "See summary.json for protocol, exclusions, timing and usage. "
++        "selected_failures.json is a filtered diagnostic set only.",
++    ]
++    (output / "report.md").write_text("\n".join(lines) + "\n", "utf8")
+--- a/tests/test_reporting.py
++++ b/tests/test_reporting.py
+@@ -0,0 +1,62 @@
++import asyncio
++import json
++from pathlib import Path
++
++import pytest
++
++from capability_bench.analysis.metrics import (
++    aggregate,
++    paired,
++    pass_at_k,
++    probe_consistency,
++    wilson,
++)
++from capability_bench.analysis.reporting import publish, report, timing
++from capability_bench.evaluation.scheduler import Limits, Model, evaluate
++from capability_bench.generation import build, load
++
++
++def test_numbers():
++    assert pass_at_k(4, 2, 2) == pytest.approx(5 / 6)
++    assert pass_at_k(2, 1, 1) == 0.5
++    assert pass_at_k(3, 3, 2) == 1 and pass_at_k(3, 0, 2) == 0
++    assert pass_at_k(1, 1, 2) is None
++    assert wilson(0, 0) is None
++    assert wilson(10, 5) == pytest.approx((0.236593, 0.763407), abs=1e-6)
++    d = {
++        ("a", "1", "x"): [1, 1, 1],
++        ("a", "1", "y"): [1],
++        ("b", "2", "z"): [0],
++        ("c", "3", "q"): [],
++    }
++    assert aggregate(d)["pass_k"] is None
++    s = aggregate(d, iid=True)
++    assert s["micro"] == pytest.approx(2 / 3) and s["macro_family"] == 0.5
++    assert s["pass_k"] == 1 and s["k_coverage"] == 1
++    assert paired({"a": 1, "b": 0}, {"b": 1})["delta"] == -1
++    assert paired({}, {})["delta"] is None
++    inv = probe_consistency({"x": 1, "y": 1}, {"x": 0, "y": 1}, "INV")
++    assert inv["agreement"] == 0.5 and inv["both_pass"] == 1
++    assert timing(range(1, 101))["p95"] == 95
++    with pytest.raises(ValueError):
++        aggregate({("a", "b", "c"): [None]})
++
++
++def test_report(tmp_path):
++    catalog = tmp_path / "c"
++    build(load(Path("configs/screen.yaml")), catalog)
++    db = tmp_path / "demo"
++    models = (Model(name="mock-malformed"), Model(name="mock-empty"))
++    asyncio.run(evaluate(catalog, db, models, Limits()))
++    a = report(db, catalog)
++    assert a == report(db, catalog)
++    assert a["pairs"][0]["task"]["n"] == 15 and a["verifier_s"]["n"] == 30
++    assert a["generation"]["counts"]["variant"] == 12
++    publish(db, catalog, tmp_path / "out")
++    path = tmp_path / "out/summary.json"
++    assert "failure_candidates" not in json.loads(path.read_text())
++    assert "mock" in (tmp_path / "out/report.md").read_text("utf8")
++    next((tmp_path / "demo.artifacts").glob("*.json")).write_text("broken")
++    b = report(db, catalog)
++    assert sum(s["excluded"].get("corrupt", 0) for s in b["models"].values()) == 1
++    assert b["pairs"][0]["task"]["n"] == 14

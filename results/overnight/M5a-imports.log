@@ -1,0 +1,2 @@
+{"file":".venv/Scripts/ruff.exe","args":["check","--no-cache","--select","I","--fix","src/capability_bench/analysis/metrics.py","src/capability_bench/analysis/reporting.py","src/capability_bench/evaluation/scheduler.py","src/capability_bench/cli.py","tests/test_reporting.py"],"code":0}
+Found 2 errors (2 fixed, 0 remaining).

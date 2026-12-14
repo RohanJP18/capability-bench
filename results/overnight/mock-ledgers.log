@@ -1,0 +1,10 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-c","import sqlite3, json\nfrom pathlib import Path\nfrom contextlib import closing\nroot=Path(\"results/overnight\")\ntotal=[0,0,0]\nfor path in sorted(list(root.glob(\"M*.sqlite3\"))+list((root/\"load\").glob(\"run-*.sqlite3\"))):\n with closing(sqlite3.connect(path.resolve().as_uri()+\"?mode=ro\",uri=True)) as db:\n  row=db.execute(\"SELECT protocol,requests,spent FROM run\").fetchone()\n  assert json.loads(row[0])[\"stage\"]==\"mock\"\n  counts=[db.execute(\"select count(*) from \"+table).fetchone()[0] for table in (\"jobs\",\"results\",\"attempts\")]\n  assert row[1]==counts[2] and row[2]==0 and len(set(counts))==1\n  total=[x+y for x,y in zip(total,counts)]\n  print(path.name,counts)\nprint(\"non-test mock totals (jobs,results,physical)\",total)"],"code":0}
+run-tasks-1000-1-3.sqlite3 [3000, 3000, 3000]
+run-tasks-1000-10-3.sqlite3 [3000, 3000, 3000]
+run-tasks-1000-5-1.sqlite3 [1000, 1000, 1000]
+run-tasks-1000-5-3.sqlite3 [3000, 3000, 3000]
+run-tasks-10000-5-1.sqlite3 [10000, 10000, 10000]
+M4a.sqlite3 [30, 30, 30]
+M4c.sqlite3 [30, 30, 30]
+M5a.sqlite3 [30, 30, 30]
+non-test mock totals (jobs,results,physical) [20090, 20090, 20090]

@@ -1,0 +1,1 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-c","import sys;sys.path.insert(0,\"src\");from capability_bench.cli import main;main()","report","--db","results/overnight/M5a.sqlite3","--catalog","results/overnight/quality.sqlite3","--output","results/overnight/M5-repeat"],"code":0}

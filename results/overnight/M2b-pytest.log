@@ -1,0 +1,13 @@
+{"file":".venv/Scripts/python.exe","args":["-B","-m","pytest","-q","--tb=short","-p","no:cacheprovider","--basetemp","results/overnight/M2b-tmp"],"code":1}
+.................F.............................                          [100%]
+================================== FAILURES ===================================
+________________________________ test_catalog _________________________________
+tests\test_probes.py:34: in test_catalog
+    gen.inspect(a, tmp_path / "private", True)
+src\capability_bench\generation.py:208: in inspect
+    if item[k] is not None:
+       ^^^^^^^
+E   KeyError: 'answer'
+=========================== short test summary info ===========================
+FAILED tests/test_probes.py::test_catalog - KeyError: 'answer'
+1 failed, 46 passed in 1.57s

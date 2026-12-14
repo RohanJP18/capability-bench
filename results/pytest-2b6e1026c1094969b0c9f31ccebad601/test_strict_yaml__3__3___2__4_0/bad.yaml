@@ -1,0 +1,9 @@
+experiment_id: m1-mock-v1
+master_seed: 20261213
+cycles: [2, 4]
+anchor: [P1, B]
+mode: offline
+scenarios: [mock-valid, mock-invalid]
+attempts: 1
+max_requests: 2
+max_cost: 0
