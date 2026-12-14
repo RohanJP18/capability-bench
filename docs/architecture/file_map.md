@@ -73,3 +73,31 @@ capability-bench/
 | `datasets/`, `results/`, `reports/` | generated manifests/exports, local persistence, evidence/report | runtime artifacts, retention/ignore rules at M0 |
 
 Dependency direction: CLI → evaluation/analysis → research contracts; core never imports concrete provider or storage. Oracle/cache persistence via injected interface. Future Prime adapter belongs outside core and is not created now. Avoid cycles. Actual file paths and complexity must be reported with real diff after each approved change.
+
+## Overnight M1 audit
+
+cli.py local_head reads a loose branch or detached revision if Git fails. git_status unavailable forces conservative dirty=true. tests/test_provenance.py covers fallback and rejection.
+
+## Overnight M2
+
+configs/screen.yaml → cli.py generate → generation.load/Plan → candidates → registry (families/constraints.cycles, commitments.generate, state_tracking.generate) → transforms.rename → probes.Probe → oracles/cache.cached → direct verify → generation.build SQLite. inspect/export stream rows. oracles/state_interpreter.execute underlies explicit control construction. tests/test_probes.py covers the generation contract.
+
+## Overnight M3
+
+generation.build → evaluation/validation.quality → validation table. cli validate and generation.inspect → check_catalog → eligible (unique accepted records in a reader transaction). tests/test_quality.py and test_probes.py cover independent checks and projections.
+
+## Overnight M4
+
+cli.evaluate command → evaluation/scheduler.evaluate → stream (validated reader transaction) → Engine.run_one/request → rate_limiter.Window → adapters.Mock or Responses with injected async POST → Writer → ledger.Ledger. tests/test_ledger.py and tests/test_scheduler.py exercise failure boundaries.
+
+## Overnight M5
+
+cli report → analysis/reporting.reader (read transaction) → report (hash validation and score groups) → analysis/metrics.aggregate and paired → publish (summary, Markdown curves and separate selected_failures). evaluation/scheduler.py records verifier seconds for new runs. tests/test_reporting.py covers arithmetic and corrupt evidence.
+
+## Overnight M6
+
+performance/__init__.py and load_test.py main → catalog → generation.build → exercise → scheduler.evaluate → persisted checks. measure wraps the full async run. Delayed is a local Mock only. tests/test_load.py checks a five-job replay.
+
+## Overnight M7
+
+configs/confirmation.yaml → existing generation and validation → M7_SCREEN.json and M7_CONFIRM.json → set intersection → M7_DISCOVERY.md. Protocol and export digests in M7_FREEZE.json.

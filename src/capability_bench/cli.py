@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import hashlib
+import re
 import shutil
 import subprocess
 from contextlib import closing
@@ -35,12 +36,33 @@ def provenance(config: Path) -> dict:
     hashes = {
         p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
     }
+    try:
+        revision = {
+            "commit": read("rev-parse", "HEAD").decode(),
+            "dirty": bool(read("status", "--porcelain", "--untracked-files=all")),
+        }
+    except (OSError, subprocess.CalledProcessError):
+        # Fail closed for consumers that require a verified clean checkout.
+        revision = {"commit": local_head(), "dirty": True, "git_status": "unavailable"}
     return {
-        "commit": read("rev-parse", "HEAD").decode(),
-        "dirty": bool(read("status", "--porcelain", "--untracked-files=all")),
+        **revision,
         "fingerprint": digest(hashes),
         "files": hashes,
     }
+
+
+def local_head() -> str:
+    """Resolve a detached HEAD or a loose local branch without invoking Git."""
+    git_dir = ROOT / ".git"
+    head = (git_dir / "HEAD").read_text(encoding="ascii").strip()
+    if head.startswith("ref: "):
+        ref = head[5:]
+        if not re.fullmatch(r"refs/heads/[A-Za-z0-9_/-]+", ref):
+            raise ValueError("Unsupported branch reference")
+        head = (git_dir / ref).read_text(encoding="ascii").strip()
+    if not re.fullmatch("[0-9a-f]{40}", head):
+        raise ValueError("Invalid HEAD")
+    return head
 
 
 def demo(config_path: Path, path: Path):
@@ -92,7 +114,53 @@ def main():
     report = commands.add_parser("analyze")
     report.add_argument("--db", type=Path, required=True)
     report.add_argument("--experiment", required=True)
+    for name in ("generate", "inspect", "export", "validate"):
+        command = commands.add_parser(name)
+        command.add_argument("--db", type=Path, required=True)
+        if name == "generate":
+            command.add_argument("--config", type=Path, required=True)
+        if name == "export":
+            command.add_argument("--output", type=Path, required=True)
+            command.add_argument("--private", action="store_true")
+    evaluate = commands.add_parser("evaluate")
+    evaluate.add_argument("--catalog", type=Path, required=True)
+    evaluate.add_argument("--db", type=Path, required=True)
+    report = commands.add_parser("report")
+    for flag in ("--db", "--catalog", "--output"):
+        report.add_argument(flag, type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "report":
+        from .analysis.reporting import publish
+
+        publish(args.db, args.catalog, args.output)
+        return
+    if args.command == "evaluate":
+        from .evaluation.scheduler import Limits, Model, evaluate
+
+        source = provenance(ROOT / "configs/screen.yaml")
+        print(
+            asyncio.run(
+                evaluate(
+                    args.catalog,
+                    args.db,
+                    (Model(name="mock-empty"), Model(name="mock-malformed")),
+                    Limits(),
+                    source=source,
+                )
+            )
+        )
+        return
+    if args.command in ("generate", "inspect", "export", "validate"):
+        from . import generation
+
+        if args.command == "generate":
+            generation.build(generation.load(args.config), args.db)
+        print(
+            generation.inspect(
+                args.db, getattr(args, "output", None), getattr(args, "private", False)
+            )
+        )
+        return
     if args.command == "demo":
         demo(args.config, args.db)
     else:

@@ -10,7 +10,7 @@ RULES = (
 )
 
 
-def parse_assignment(text: str) -> dict[str, str]:
+def parse_object(text: str) -> dict:
     def unique(pairs):
         result = dict(pairs)
         if len(result) != len(pairs):
@@ -20,7 +20,14 @@ def parse_assignment(text: str) -> dict[str, str]:
     text = text.strip()
     fence = re.fullmatch(r"\x60{3}json[ \t]*\r?\n(.*?)\r?\n\x60{3}", text, re.S)
     data = json.loads(fence[1] if fence else text, object_pairs_hook=unique)
-    if not isinstance(data, dict) or any(not isinstance(v, str) for v in data.values()):
+    if not isinstance(data, dict):
+        raise ValueError("Expected object")
+    return data
+
+
+def parse_assignment(text: str) -> dict[str, str]:
+    data = parse_object(text)
+    if any(not isinstance(v, str) for v in data.values()):
         raise ValueError("expected a string map")
     return data
 
@@ -63,11 +70,14 @@ class AllocationFamily:
         )
 
     def verify(self, task: TaskSpec, outcome: str) -> VerificationResult:
+        return self.verify_payload(task.payload, outcome)
+
+    @staticmethod
+    def verify_payload(graph: AllocationPayload, outcome: str) -> VerificationResult:
         try:
             answer = parse_assignment(outcome)
         except (ValueError, RecursionError):
             return VerificationResult(format_valid=False, violations=("format",))
-        graph = task.payload
         projects = set(graph.projects)
         resources = set(graph.resources)
         eligible = sum(answer.get(p) in set(choices) for p, choices in graph.eligibility)
@@ -99,3 +109,28 @@ class AllocationFamily:
                 ("extra", extra),
             ),
         )
+
+
+def cycles(config, seed):
+    """Canonical names. Relabel only in presentation transforms."""
+    from ..probes import Graph
+
+    n = sum(config.cycles)
+    projects = tuple(f"P{i + 1}" for i in range(n))
+    resources = tuple(f"R{i + 1}" for i in range(n))
+    rows = []
+    start = 0
+    partition = random.Random(seed).choice((config.cycles, *config.partitions))
+    for size in partition:
+        for j in range(size):
+            i = start + j
+            rows.append((projects[i], (resources[i], resources[start + (j + 1) % size])))
+        start += size
+    return Graph(
+        graph=AllocationPayload(
+            projects=projects,
+            resources=resources,
+            eligibility=tuple(rows),
+            fixed=tuple((projects[i], rows[i][1][1]) for i in config.anchors),
+        )
+    )
