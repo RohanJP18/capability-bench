@@ -1,6 +1,24 @@
-# File map — proposed target tree, not implemented
+# File map — M1 implementation and proposed target
 
-Starter contains documentation and skill only. Create source paths only when their milestone is approved; no empty scaffolding for appearance. Each milestone updates actual path, public functions, callers/dependencies and status here. Add `__init__.py` files as needed for chosen package layout. All paths below are proposed except shipped Markdown.
+M0 tooling exists. The following M1 paths are implemented in the working tree. Source paths are relative to `src/capability_bench/`. Package markers are `__init__.py` in the root, families, oracles, evaluation and analysis.
+
+| Actual path | Responsibility and caller |
+|---|---|
+| `configs/m1_mock.yaml`, `config.py` | CLI calls load_config for the strict offline fixture |
+| `cli.py` | main, demo and analyze compose dependencies. provenance hashes source, config and tooling and reads Git state |
+| `schemas.py`, `randomness.py` | Shared immutable Pydantic records, canonical_json, digest and derive_seed |
+| `families/base.py`, `families/constraints.py` | Family protocol and AllocationFamily.generate, render, verify with parse_assignment |
+| `oracles/matching.py` | MatchingOracle.solve calls iterative maximum_matching without verifier access |
+| `evaluation/validation.py` | CLI calls validate before admitting the task |
+| `evaluation/clients.py`, `evaluation/runner.py` | ModelClient and MockModelClient.generate, make_job and StaticRunner.run with injected family, client and store |
+| `evaluation/result_store.py` | SQLiteResultStore.put_task, reserve_job, finalize_result, iter_scores and close. Inline evidence in ignored results/m1.sqlite3 |
+| `analysis/metrics.py` | analyze calls summarize on persisted score rows |
+| `tests/test_generation.py`, `tests/test_oracles.py`, `tests/test_verification.py` | Cross-process identity, graph cross-checks and assignment cases |
+| `tests/test_runner.py`, `tests/test_result_store.py`, `tests/test_metrics.py` | Injection, CLI replay, integrity, rollback and scoring |
+
+## Target tree
+
+The following design inventory includes deferred features. Only the M1 subset above is implemented.
 
 ```text
 capability-bench/

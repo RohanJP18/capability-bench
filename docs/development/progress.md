@@ -1,17 +1,23 @@
 # Progress tracker
 
-Last baseline: 2026-12-13. Status: documentation handoff prepared; no implementation, runtime dependency install, Git initialization, tests or live inference performed. User approved revised architecture/20 ADRs. Operational defaults are proposed for milestone review. No confirmed capability gap or endpoint.
+2026-12-13. M0 completed manually. Verified clean main at 6d465ccfe5cb05cd571b82eab098c74109fe0bdc before M1. Git 2.56.1.windows.2, CPython 3.12.16, SQLite 3.55.0, uv 0.13.15. Installed dependencies matched uv.lock.
 
 | Milestone | Status | Evidence / next action |
 |---|---|---|
-| M0 | Ready for preflight | Read-only inspection and scope proposal; wait for approval |
-| M1 | Pending | Vertical slice and early access smoke |
+| M0 | Complete | Owner setup verified, existing environment reused |
+| M1 | Implemented, awaiting acceptance | Owner approved offline slice and safeguards. See handoff and file map for commands and paths. No live endpoint authorized. |
 | M2 | Pending | Procedural generation |
 | M3 | Pending | Quality gates |
 | M4 | Pending | Scalable evaluation |
 | M5 | Pending | Analysis + observability |
 | M6 | Pending (stretch) | Mock scalability |
 | M7 | Pending | Live discovery / confirmation |
+
+## M1 evidence
+
+Uncommitted working tree on the M0 baseline. Added 24 files and updated this tracker, handoff and file map. No installation or architecture change. Offline pytest passed 39 tests in 1.30 s, Ruff lint and formatting passed, all exit 0. Earlier runs hit Windows temporary directory permissions and a missing results parent. A fresh ignored test directory resolved both.
+
+Experiment `m1-mock-v1` in `results/m1.sqlite3` produced one accepted allocation, two completed jobs, two request records and rewards 1 and 0. Replay skipped both IDs and preserved every table. Separate analysis returned 1/2 with zero exclusions. Mock engineering check only, $0. No empirical capability or scale claim. No live access, assessment use or commit. AC-01, AC-02 and allocation portion of AC-03 covered. AC-15 review awaits owner acceptance.
 
 ## Update per milestone
 Date, status, approval, exact paths, Git commit/diff, tests/exit codes, metrics/artifacts, complexity and limitations, blockers, next action. Never mark planned work complete. Keep mock and real experiment results distinct. No secrets.
