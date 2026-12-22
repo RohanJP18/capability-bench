@@ -159,21 +159,9 @@ src/capability_bench/design.py implements backward_slice, consequential_writes, 
 - tests/test_discovery_d5_continuation.py exercises disposable database copies with virtual rate time. Focused checks extend test_campaign.py, test_scheduler.py, test_transport.py and test_discovery_d5.py.
 - Local results/m7d5-recovery-v1 holds incident copies, source snapshots, the approved scope, implementation.diff, approval verification, Owner.ps1 and reports. Never publish. Future live results belong in results/m7a-v1/private/discovery-d5-v2 only.
 
-## S1 | Standalone cooperative recovery experiment
+## Repository boundary
 
-All source paths below are relative to experiments/swarm_recovery/. This independent package uses the standard library and does not import the production runner.
-
-| Path | Responsibility |
-|---|---|
-| __init__.py, generator.py | Package marker, frozen cases, canonical hashes and paired history generation |
-| environment.py | RecoveryEnv.reset, step and pure transition for local reports, optional clarification and shared reward |
-| verifier.py | Prefix reachability, pair invariants, hold checks and final decision |
-| policies.py | Four deterministic controllers with one local observation per call |
-| runner.py | Manifest freeze, version checks, isolated SQLite run and recorded joint actions |
-| analysis.py | Read-only replay, coverage, paired results, JSONL exports and interactive HTML comparison |
-| ../../tests/test_swarm_recovery.py | Hand fixtures, invariants, channel budgets, malformed actions, exclusions and replay checks |
-| ../../docs/research/swarm_recovery.md | Environment contract, architecture and measured development results |
-| ../../results/swarm-s1/ | Ignored evidence, fresh verification copy and allowlisted portable package |
+The independent [Swarm Recovery benchmark](https://github.com/RohanJP18/swarm-recovery) owns the multi-agent environment, tests, traces and slides. Capability Bench retains the coding pipeline and evaluation scheduler. Neither runtime imports the other.
 
 ## Coding RL release 1
 

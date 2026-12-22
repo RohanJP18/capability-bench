@@ -97,9 +97,9 @@ Main c816255 with earlier uncommitted changes. Preserve both the evaluated v1 tr
 
 Live campaign still halted uncertain at 97 calls, 744630000 nanodollars. Gate A only after explicit approval verifies backups, records the incomplete v1 resolution and registers discovery_d5_v2. Review the resulting 97-call receipt independently before requesting separate Gate B approval. Never relaunch v1 or replay an uncertain request. Use the independent watcher while active. Stop it before quiescent inspection. Only an independently reviewed, fully reconciled prefix may use resume-v2. Keep the original 631 tasks, report protocols separately and preserve the conditional funding stop. No recovery, metadata checks, paid continuation, commits or M8 performed for this offline milestone.
 
-## S1 | Independent offline exercise, separate from M7-D.5-R
+## Repository split · 2026-12-22
 
-At c816255 on main, original uncommitted M7 work retained. The S1 seed is 4619 and the development manifest SHA-256 is d643e1d280d0580b9f1dd9a1c1a0b0521aa02484a199b7ace0426e95c051d232. See docs/research/swarm_recovery.md for replay and fresh-run commands. Preserve results/swarm-s1/run and use a new output directory for reruns. Results are scripted. No provider, assessment or confirmation inputs. No runtime dependencies added. Package and checks are under results/swarm-s1. No changes to the campaign, recovery authorizations, source hashes or model budgets. No commit or live follow-up authorized by this exercise.
+Use [Swarm Recovery](https://github.com/RohanJP18/swarm-recovery) for the independent cooperative timeout experiment. Its standalone command is `python reproduce.py`. The V11 gateway remains in this repository. The [root guide](../../README.md) identifies the two examples that work with a public checkout. The private archive verifier still requires the original package.
 
 ## Coding RL release 1 | independent study
 

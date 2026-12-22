@@ -100,11 +100,9 @@ Discovery v1 stopped at P42000B on gpt-6.1-sol after 115.0166563 s. Three correc
 
 257 applicable tests passed, two confirmation constructors deselected. Clean and single-timeout simulations both finalized 1258 jobs. Maximum reservations stopped at 978 new jobs, 280 left untouched. The USD 50 ceiling protects 24 confirmation calls. Synthetic results establish execution behavior only. See results/m7d5-recovery-v1/M7D5_RECOVERY_POSTFLIGHT.md.
 
-## S1 | Offline swarm recovery, 2026-12-18
+## S1 · Moved to its own repository on 2026-12-22
 
-Separate synthetic research exercise. Generated 30 matched pairs across five cells. All 240 scripted rollouts scored. Correct on both variants in 0/30 pairs for conservative count messages and 30/30 each for an aligned mask, a one-byte distributed reference and a global controller. Counts caused 30 false halts. Every controller avoided unsafe releases. The paired histories deliberately force count collisions. These results describe protocol behavior only. No model calls, training or claim of a speed advantage.
-
-The packaged suite passed 32 tests. The applicable repository suite passed 289 with the two existing confirmation constructors deselected. Scoped Ruff checks passed. Fresh extraction and rerun reproduced six files byte for byte. See docs/research/swarm_recovery.md and results/swarm-s1/run/report.html. Original M7 status is unchanged.
+[Swarm Recovery](https://github.com/RohanJP18/swarm-recovery/tree/16324907d90bf9ac5f02f3a5f5ebe9d59eac33d2) preserves all 18 original tracked files, including the six recorded run outputs. The standalone checkout passed 35 tests, including three new replay checks. The fresh run reproduced all five portable exports. The V11 coding pipeline and its scientific results are unchanged.
 
 ## Coding RL release 1 | 2026-12-19
 

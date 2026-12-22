@@ -1,22 +1,68 @@
-# Capability Bench | Discovery starter v0.1
+# Capability Bench
 
-**Design handoff only · 2026-12-13 · Owner: Rohan**
+A research pipeline for building **executable program-repair tasks**, checking their graders and measuring whether a coding policy gets enough varied reward to learn.
 
-Build an independent, reusable benchmark and RL environment for capability-targeted reasoning. The portfolio project is the primary goal; a separately confirmed Sol failure subset may be useful for an assessment only if its rules allow reuse and AI assistance. Novel methodology is not required. The approved scope targets two days, with core correctness and empirical evidence before stretch features.
+[Latest report](results/full-application-rl/v11/report.md) · [V11 environment](experiments/full_application_rl/v11/) · [Architecture](specs/006-critique-remediation/README.md#actual-architecture) · [Tests](tests/full_application_rl/v11/)
 
-## Start here
-1. Read [CODEX_START.md](CODEX_START.md) for Windows setup and the first prompt.
-2. Read [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) for the full lifecycle.
-3. Codex must follow [AGENTS.md](AGENTS.md) and the project-local `research-engineering-copilot` skill. Read the skill manually if not discovered.
-4. Review [architecture decisions](docs/architecture/architecture_decisions.md), [milestones](docs/development/implementation_milestones.md) and the [protocol](docs/research/experiment_protocol.md).
+## The decision in V11
 
-## Document precedence
-- Explicit owner-approved changes and current `AGENTS.md` governance; then effective ADRs and protocol/probe specifications; then HLD, LLD, contracts and file map; then milestone instructions. If documents conflict, stop and propose a resolution, not a silent interpretation.
-- ADR-017 supersedes the JSONL-only storage decision in ADR-007. JSONL remains an export format. The discovery runner is custom; Prime Intellect is a later adapter decision (not an immediate dependency).
-- All twenty ADRs have owner approval in principle. Detailed numeric defaults and edge-case refinements supplied in this package are proposed operational choices; confirm them at the appropriate preflight before coding or paid execution.
+**Hold reinforcement learning on the current task pool.** The frozen Qwen3-1.7B adapter solved six of 192 open repair attempts. Five successes came from the same wallet-overflow bug. Only that task produced both a success and a failure in two independent four-draw windows. The protocol required that pattern on at least two different repair mechanisms.
 
-## Contents and status
-This archive contains Markdown specifications and the skill only. No benchmark code, data, runtime dependencies, credentials, paid requests or measured results exist in this package. No model capability gap has been established. The package has not been tested in a live Codex session or on the owner's machine.
+| Question | Measured result | Evidence |
+|---|---|---|
+| Were correct repairs left unsubmitted? | None of 397 unsubmitted workspaces passed the original tests. | [Historical replay](specs/006-critique-remediation/history.md) |
+| Could wrong programs pass the grader? | A parser defect survived both original panels on 14/36 programs. The revised grader accepted 108 valid controls and rejected 216 invalid ones. | [Grader controls](results/full-application-rl/v11/revision2/report.json) |
+| Did the policy get a repeatable learning signal? | One mechanism qualified across 24 development tasks. No Qwen RL update ran in V11. | [Follow-up protocol](specs/006-critique-remediation/replication.md) · [Results](results/full-application-rl/v11/replication/report.json) |
 
-## Scope
-The first implementation is a small vertical slice. Later load tests target 10,000 generated tasks and 20,000 mock rollouts. Target 100–500 validated real benchmark instances and up to four models subject to availability, cost and time. Do not equate mock throughput with live-model throughput. Keep the independent project separate from any assessment-specific endpoints, funds, files or restrictions.
+These measurements concern small synthetic applications and a specific policy. Twelve additional tasks were reserved from policy sampling. V11 has no held-out transfer result.
+
+## Try the environment
+
+Use Python 3.12 from the repository root. The public task projection needs no model, API key or Docker.
+
+```sh
+python -B -c "from experiments.full_application_rl.v11 import gateway as g; tasks = g.public_release(); print(g.VERSION, len(tasks)); print(tasks[0]['ticket'])"
+```
+
+This prints `repair.v2.1`, the count of 24 development tasks and the first public ticket. The caller provides a policy with the public observation and tools. The trusted host keeps reference implementations and private tests separate.
+
+For the live smoke test, start Docker with Linux containers. The runtime expects the pinned Python image in the local cache. Pull it once if needed.
+
+```sh
+docker pull python:3.12-slim@sha256:83a3d520b9b3bb2e3e81f8fec33f263e4f51c64f08673e16aba0830a2d4a5a4b
+python -E -B -S -m experiments.full_application_rl.v11.gateway
+```
+
+The command checks worker isolation, executes a scripted edit twice and grades both snapshots against 2,346 requests each. Expected rewards are `[1, 1]`. These are apparatus checks. The [reported Qwen results](results/full-application-rl/v11/report.md) come from separate sampled attempts.
+
+## How it works
+
+```mermaid
+flowchart LR
+    T["Generate a broken application"] --> Q["Test reference, alternatives and mutants"]
+    Q --> A["Expose the ticket and starter files"]
+    A --> P["Collect policy actions"]
+    P --> D["Grade the closed workspace in Docker"]
+    D --> L["Record rewards and failures in SQLite"]
+    L --> S{"Repeated mixed rewards on two mechanisms?"}
+    S -->|No| H["Hold training"]
+    S -->|Yes| R["Consider a fresh training study"]
+```
+
+| Stage | Source and evidence |
+|---|---|
+| Generate tasks and compute expected behavior | [Applications](experiments/full_application_rl/v11/tasks.py) · [Contracts](experiments/full_application_rl/v11/contracts.py) · [Diversity audit](specs/006-critique-remediation/tasks.md) |
+| Qualify graders and replay failures | [Qualification](experiments/full_application_rl/v11/qualify.py) · [Revised panel](experiments/full_application_rl/v11/revision.py) · [Historical audit](experiments/full_application_rl/v11/history.py) |
+| Run and evaluate policies | [Environment API](experiments/full_application_rl/v11/gateway.py) · [Sampling](experiments/full_application_rl/v11/calibrate.py) · [Analysis](experiments/full_application_rl/v11/analysis.py) |
+| Check training and recovery | [Trainer controls](specs/006-critique-remediation/trainer.md) · [Load tests and incident handling](specs/006-critique-remediation/reliability.md) |
+
+## Earlier experiments
+
+- [Localized repair](results/capability-training/report.md) compares supervised curricula when the faulty line is given.
+- [Full applications](results/full-application-rl/report.md) adds fault discovery, an editor and isolated execution.
+- [V9](results/full-application-rl/v9/report.md) measures interactive behavior and group-relative training eligibility.
+- [V10](results/full-application-rl/v10/report.md) compares clean demonstrations with recovery from injected mistakes. [Saved adapters](results/full-application-rl/v10/adapters/) accompany the study.
+
+This checkout includes the source, tests, selected run reports and adapters. The base model, private SQLite archives and protected assessment files stay outside the public release. Commands in archived study documents that require those files apply to the original private packages. The public examples above run directly from this checkout.
+
+For contributors, see the [project roadmap](PROJECT_ROADMAP.md), [architecture decisions](docs/architecture/architecture_decisions.md), [file map](docs/architecture/file_map.md) and [project instructions](AGENTS.md).
