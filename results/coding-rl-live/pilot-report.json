@@ -1,0 +1,170 @@
+{
+  "cells": {
+    "billing1": {
+      "bins": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "complete": 2,
+      "excluded": 0,
+      "mixed": 0.0,
+      "mixed_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass1": 0.0,
+      "pass1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_at_group": 0.0,
+      "tasks": 2
+    },
+    "billing2": {
+      "bins": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "complete": 2,
+      "excluded": 0,
+      "mixed": 0.0,
+      "mixed_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass1": 0.0,
+      "pass1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_at_group": 0.0,
+      "tasks": 2
+    },
+    "billing3": {
+      "bins": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "complete": 2,
+      "excluded": 0,
+      "mixed": 0.0,
+      "mixed_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass1": 0.0,
+      "pass1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_at_group": 0.0,
+      "tasks": 2
+    },
+    "rack1": {
+      "bins": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "complete": 2,
+      "excluded": 0,
+      "mixed": 0.0,
+      "mixed_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass1": 0.0,
+      "pass1_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass_at_group": 0.0,
+      "tasks": 2
+    },
+    "rack2": {
+      "bins": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "complete": 2,
+      "excluded": 0,
+      "mixed": 0.5,
+      "mixed_ci95": [
+        0.0,
+        1.0
+      ],
+      "pass1": 0.75,
+      "pass1_ci95": [
+        0.5,
+        1.0
+      ],
+      "pass_at_group": 1.0,
+      "tasks": 2
+    },
+    "rack3": {
+      "bins": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "complete": 2,
+      "excluded": 0,
+      "mixed": 0.0,
+      "mixed_ci95": [
+        0.0,
+        0.0
+      ],
+      "pass1": 1.0,
+      "pass1_ci95": [
+        1.0,
+        1.0
+      ],
+      "pass_at_group": 1.0,
+      "tasks": 2
+    }
+  },
+  "count": 48,
+  "exposure_nano": 470884400,
+  "group": 4,
+  "overall": {
+    "bins": [
+      8,
+      0,
+      1,
+      0,
+      3
+    ],
+    "complete": 12,
+    "excluded": 0,
+    "mixed": 0.08333333333333333,
+    "mixed_ci95": [
+      0.0,
+      0.25
+    ],
+    "pass1": 0.2916666666666667,
+    "pass1_ci95": [
+      0.08333333333333333,
+      0.5416666666666666
+    ],
+    "pass_at_group": 0.3333333333333333,
+    "tasks": 12
+  },
+  "phase": "pilot",
+  "spend_nano": 13931200
+}

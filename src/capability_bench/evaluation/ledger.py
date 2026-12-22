@@ -25,13 +25,20 @@ PRAGMA user_version=4;
 
 
 class Ledger:
-    def __init__(self, path: Path, protocol):
+    def __init__(self, path: Path, protocol, campaign=None):
+        self.campaign = campaign
         self.root = path.with_name(path.name + ".artifacts")
         self.root.mkdir(exist_ok=True)
-        self.lease = sqlite3.connect(str(path) + ".lease", timeout=0)
+        self.continuation = getattr(campaign, "continuation", None)
+        if self.continuation and (
+            path != campaign.experiment_path or not campaign.experiment_lock.in_transaction
+        ):
+            raise ValueError("Continuation requires original experiment lease")
+        self.lease = None if self.continuation else sqlite3.connect(str(path) + ".lease", timeout=0)
         self.db = None
         try:
-            self.lease.execute("BEGIN EXCLUSIVE")
+            if self.lease is not None:
+                self.lease.execute("BEGIN EXCLUSIVE")
             self.db = sqlite3.connect(path)
             db = self.db
             db.execute("PRAGMA foreign_keys=ON")
@@ -46,6 +53,8 @@ class Ledger:
                 db.commit()
             if db.execute("SELECT protocol FROM run").fetchone() != (encode(protocol),):
                 raise ValueError("Protocol conflict")
+            if self.continuation:
+                self.continuation.inspect(campaign.db, self.db, path)
             self.limit = protocol["limits"]
             self.recover()
         except BaseException:
@@ -55,9 +64,12 @@ class Ledger:
     def close(self):
         if self.db is not None:
             self.db.close()
-        self.lease.close()
+        if self.lease is not None:
+            self.lease.close()
 
     def recover(self):
+        if self.campaign:
+            self.campaign.recover()
         with self.db as db:
             db.execute(
                 """UPDATE attempts SET status='uncertain',ended=?
@@ -76,11 +88,28 @@ class Ledger:
                 if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != h:
                     db.execute("UPDATE jobs SET status='corrupt' WHERE id=?", (job,))
                     db.execute("UPDATE run SET halted='corrupt'")
-            if db.execute("SELECT 1 FROM jobs WHERE status='uncertain'").fetchone():
+            if (
+                db.execute("SELECT 1 FROM jobs WHERE status='uncertain'").fetchone()
+                and not self.only_acknowledged()
+            ):
                 db.execute("UPDATE run SET halted='uncertain'")
 
+    def only_acknowledged(self):
+        if not self.continuation and not getattr(self.campaign, "fault_tolerant", False):
+            return False
+        unknown = {r[0] for r in self.db.execute("SELECT id FROM jobs WHERE status='uncertain'")}
+        return unknown == set(self.campaign.excluded) and not self.campaign.state()[2]
+
+    def acknowledge_timeout(self, key):
+        # Called only after finish has committed the artifact hash and null result.
+        return self.campaign.isolate(self.db, self.root, key)
+
     def state(self):
-        return self.db.execute("SELECT requests,spent,halted FROM run").fetchone()
+        n, cost, halt = self.db.execute("SELECT requests,spent,halted FROM run").fetchone()
+        # Keep the original incident recorded. Only this leased session can project it.
+        if halt == "uncertain" and self.only_acknowledged():
+            halt = None
+        return n, cost, halt
 
     def reserve(self, key, descriptor):
         with self.db as db:
@@ -102,7 +131,7 @@ class Ledger:
                 )
             return True
 
-    def admit(self, identity, tokens, cost):
+    def admit(self, identity, tokens, cost, binding=None):
         with self.db as db:
             n, spent, stop = self.state()
             if stop:
@@ -117,6 +146,9 @@ class Ledger:
                 != ("running",)
             ):
                 raise ValueError("Invalid admission")
+            if self.campaign and not self.campaign.reserve(identity, tokens, cost, binding):
+                db.execute("UPDATE run SET halted='campaign'")
+                return False
             db.execute(
                 "INSERT INTO attempts VALUES(?,?,?,?,NULL,'pending',?,?,?,NULL,NULL)",
                 (*identity, now(), cost, cost, tokens),
@@ -133,7 +165,11 @@ class Ledger:
             ).fetchone()
             if not row:
                 raise ValueError("Missing reservation")
+            if self.campaign:
+                status = self.campaign.settle(identity, status, actual)
             cost = row[0] if actual is None else actual
+            if self.campaign and status != "ok":
+                cost = max(cost, row[0])
             if cost < 0:
                 raise ValueError("Negative spend")
             if cost > row[0]:
@@ -180,6 +216,8 @@ class Ledger:
             db.execute("INSERT INTO telemetry(stats) VALUES(?)", (encode(values),))
 
     def recent(self):
+        if self.campaign:
+            return self.campaign.recent()
         # A restart cannot reuse a previous process's monotonic clock.
         from datetime import UTC, datetime, timedelta
 

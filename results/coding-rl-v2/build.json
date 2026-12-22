@@ -1,0 +1,44 @@
+{
+  "audits_not_ok": 16,
+  "bytes_sqlite": 11898880,
+  "cohort": 271828,
+  "decisions": {
+    "duplicate": 3820,
+    "rejected": 3348,
+    "reserve": 1766,
+    "reserved": 1064,
+    "selected": 2
+  },
+  "evaluated": 10000,
+  "evaluation_s": 24.619811500015203,
+  "fingerprint": "9f87b34e13e7f24e4f8e426bad2bd1bd5b55b69a5a947cfe878788ec71bb5696",
+  "latency": {
+    "median_ms": 18.131849996279925,
+    "p95_ms": 31.822199991438538
+  },
+  "manifest": "39a76219db91f32b9d6fcc10bdcd3ee3451d6ea1dd7e2207faa30362d1287b47",
+  "n": 10000,
+  "new": 10000,
+  "new_per_s": 406.17695224814474,
+  "requests_compared": 190000,
+  "selected": [
+    0,
+    1
+  ],
+  "setup_s": 0.06422469997778535,
+  "splits": {
+    "confirmation": 1248,
+    "dev": 6256,
+    "test": 1248,
+    "validation": 1248
+  },
+  "unique": {
+    "composition": 132,
+    "program": 3903,
+    "public": 3903,
+    "semantic": 3903,
+    "version": 10000
+  },
+  "wall_s": 25.068772799975704,
+  "workers": 8
+}

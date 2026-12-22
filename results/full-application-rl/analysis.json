@@ -1,0 +1,3737 @@
+{
+  "controls": {
+    "admission": {
+      "controls": 3024,
+      "count": 1008,
+      "elapsed": 702.625,
+      "failures": [],
+      "hash": "ec37d75cd41d3db33c49c31c76285267305a3dbb686a7a3199971e654375b15b",
+      "issued": 1008,
+      "lock": "7b499871709991f5644bc7c52aedcc79d8487fd887ce237e646198edca20505b",
+      "partial_count": 6048,
+      "partial_public_pass": 1540,
+      "signatures": 62,
+      "variants_with_misleading_partial": 616
+    },
+    "bench": [
+      {
+        "max_batch": 0.9814646000158973,
+        "median_batch": 0.9406025499920361,
+        "rate": 8.457517515074395,
+        "selection": "01912bdbbcfaaea0c85b64788c125e6405b739d46d60990300db78be5e7e7d77",
+        "variants": 96,
+        "wall": 11.350848500034772,
+        "workers": 1
+      },
+      {
+        "max_batch": 1.0265404999954626,
+        "median_batch": 0.9825467500195373,
+        "rate": 16.2569808702281,
+        "selection": "01912bdbbcfaaea0c85b64788c125e6405b739d46d60990300db78be5e7e7d77",
+        "variants": 96,
+        "wall": 5.90515550004784,
+        "workers": 2
+      },
+      {
+        "max_batch": 1.1392406999948435,
+        "median_batch": 1.0314491500030272,
+        "rate": 30.37427177679343,
+        "selection": "01912bdbbcfaaea0c85b64788c125e6405b739d46d60990300db78be5e7e7d77",
+        "variants": 96,
+        "wall": 3.160569600004237,
+        "workers": 4
+      }
+    ],
+    "initial": {
+      "controls": 3024,
+      "failed": [],
+      "issued": 1008,
+      "mutants": {
+        "always accept": 1008,
+        "always reject": 1008,
+        "any case": 1008,
+        "count only": 1008,
+        "ignore first": 1008,
+        "ignore last": 1008,
+        "literal bytes": 1008,
+        "prefix": 1008,
+        "unordered": 1008
+      },
+      "probes": 10080,
+      "records": "8f53d69fdf0d1e90f8af3630fde77a9d9d3f93afae961146bf39aa3c4a695189",
+      "wall": 719.7189999999828
+    },
+    "invariants": {
+      "cache": {
+        "altered": 5040,
+        "checked": 5040,
+        "new_cases": 2016
+      },
+      "inventory": {
+        "altered": 1512,
+        "checked": 4032,
+        "new_cases": 1344
+      },
+      "pipeline": {
+        "altered": 4872,
+        "checked": 4872,
+        "new_cases": 2016
+      },
+      "reconciliation": {
+        "altered": 3024,
+        "checked": 3528,
+        "new_cases": 1680
+      },
+      "scheduling": {
+        "altered": 3360,
+        "checked": 3696,
+        "new_cases": 2016
+      },
+      "workflow": {
+        "altered": 4032,
+        "checked": 4200,
+        "new_cases": 2016
+      }
+    },
+    "second": {
+      "cases": 25368,
+      "commands": {
+        "bytes": {
+          "cases": [
+            0
+          ],
+          "elapsed": 0.8279999999795109,
+          "exit": 0,
+          "key": "d5529f1c6bc7942ab59f87d6687176a29c668e0979300257ca1c8fa3385a319c",
+          "reason": "mismatch",
+          "reward": 0
+        },
+        "duplicate": {
+          "cases": [
+            0
+          ],
+          "elapsed": 0.9370000000344589,
+          "exit": 0,
+          "key": "336c19433eee7c6c825988dcd202302289020a23d9e32776cf874d3b2e2953eb",
+          "reason": "mismatch",
+          "reward": 0
+        },
+        "exit": {
+          "elapsed": 0.8279999999795109,
+          "exit": 20,
+          "key": "5097711be2757758686e598f8d6085ad08770201017493dba62c0d660faf398c",
+          "reason": "candidate_exit",
+          "reward": 0
+        },
+        "extra": {
+          "cases": null,
+          "elapsed": 0.8130000000237487,
+          "exit": 0,
+          "key": "95248513414c3a6f9c97aada15e4b1cd1d65d0c415820555cccf050612ad6c90",
+          "reason": "mismatch",
+          "reward": 0
+        },
+        "identity": {
+          "cases": [
+            1
+          ],
+          "elapsed": 0.8279999999795109,
+          "exit": 0,
+          "key": "50198f7ac9b4d97ef1881881f83c295f7712ff73f6452d4d652adfdcdea20f48",
+          "reason": "pass",
+          "reward": 1
+        },
+        "nonfinite": {
+          "cases": [
+            0
+          ],
+          "elapsed": 0.8279999999795109,
+          "exit": 0,
+          "key": "2fc60aa9b4113e70c44f6f66ee4adb3def1cdaa7b01c8fc6774ae2ca9252fb9c",
+          "reason": "mismatch",
+          "reward": 0
+        },
+        "role": {
+          "cases": [
+            1
+          ],
+          "elapsed": 1.0,
+          "exit": 0,
+          "key": "c9fa4f95cb7f13ad54c88aa761bd5ee00b80df5d05895ff41bcadfe51923003b",
+          "reason": "pass",
+          "reward": 1
+        },
+        "syntax": {
+          "elapsed": 0.7970000000204891,
+          "exit": 20,
+          "key": "689d518f4e78bf9ee66cab31c4c14161cb9f30e992d142dbb714bc4c8921505f",
+          "reason": "candidate_exit",
+          "reward": 0
+        },
+        "wall": {
+          "elapsed": 7.797000000020489,
+          "exit": 21,
+          "key": "3a9889c9368bd61d7677ddcce424bf694dd1bc5558a6fdd181413ed589ee4728",
+          "reason": "deadline",
+          "reward": 0
+        }
+      },
+      "controls": 9072,
+      "elapsed": 81.15599999995902,
+      "manifest": "07d0ea8ac8a9989535015b4ddc7b55207b31e0e8b6ec79fba6d57504a2a7651c",
+      "seed": 781231,
+      "tasks": 1008,
+      "wire": {
+        "bad": [],
+        "detected": {
+          "byte equality": [
+            "ordering",
+            "unicode"
+          ],
+          "first answer": [
+            "blank",
+            "extra"
+          ],
+          "last duplicate key wins": [
+            "dup"
+          ],
+          "python coercion": [
+            "dup",
+            "boolean",
+            "decimal"
+          ],
+          "sorted rows": [
+            "order"
+          ]
+        },
+        "ok": true,
+        "probes": 11
+      }
+    },
+    "summary": {
+      "accepted": 1008,
+      "cases": 25368,
+      "controls": 9072,
+      "families": {
+        "cache": {
+          "cases": 5040,
+          "distinct_rules": 168,
+          "fixed_outputs": 168,
+          "profiles": 8,
+          "shared_cases": 12,
+          "split": "test",
+          "starters": 168,
+          "variants": 168
+        },
+        "inventory": {
+          "cases": 4032,
+          "distinct_rules": 168,
+          "fixed_outputs": 168,
+          "profiles": 8,
+          "shared_cases": 18,
+          "split": "dev",
+          "starters": 168,
+          "variants": 168
+        },
+        "pipeline": {
+          "cases": 4872,
+          "distinct_rules": 168,
+          "fixed_outputs": 168,
+          "profiles": 12,
+          "shared_cases": 28,
+          "split": "train",
+          "starters": 168,
+          "variants": 168
+        },
+        "reconciliation": {
+          "cases": 3528,
+          "distinct_rules": 168,
+          "fixed_outputs": 168,
+          "profiles": 18,
+          "shared_cases": 21,
+          "split": "train",
+          "starters": 168,
+          "variants": 168
+        },
+        "scheduling": {
+          "cases": 3696,
+          "distinct_rules": 168,
+          "fixed_outputs": 168,
+          "profiles": 8,
+          "shared_cases": 22,
+          "split": "train",
+          "starters": 168,
+          "variants": 168
+        },
+        "workflow": {
+          "cases": 4200,
+          "distinct_rules": 168,
+          "fixed_outputs": 168,
+          "profiles": 8,
+          "shared_cases": 22,
+          "split": "test",
+          "starters": 168,
+          "variants": 168
+        }
+      },
+      "lock": "64942ecc45fb61ad0480466ff7d94cefa9a79c7a421642bf0a806a3c9007400a",
+      "manifest": "6ed41fcffb000cf54c1711a4c1776537ea12559531698255a2f457dd4bcc95c0",
+      "rate": 28.510152592626955,
+      "wall": 35.35582619998604
+    }
+  },
+  "handoffs": {
+    "digest": "083dc47b8cfa1e45de726bf0de4d725e78d5a221f5c27c8b0ffd30f7d5fc9eab",
+    "original": 6,
+    "portable": 18,
+    "seconds": 361.578
+  },
+  "jobs": 3206,
+  "ledger": "a331a6bba2e3d54505d16094a4fc58f1f2a8417fb8a14227b7d6ea3a21596268",
+  "pilot": {
+    "all": {
+      "actions": 1560,
+      "all_targets_edited": 3,
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "case_transitions": {},
+      "changed": 33,
+      "commands": {
+        "candidate_exit": 4,
+        "edited": 119,
+        "executed": 1,
+        "invalid": 810,
+        "read": 195,
+        "searched": 431
+      },
+      "completion": 1.0,
+      "deadline_free_mixed": 0,
+      "distinct_reads": 127,
+      "edited": 33,
+      "exhausted": 130,
+      "generated": 37954,
+      "invalid_repeats": 446,
+      "issued": 130,
+      "median_tokens": 245.0,
+      "nulls": 0,
+      "outcomes": {
+        "turn_limit": 130
+      },
+      "panels": 0,
+      "pass1": 0.0,
+      "public_executed": 0,
+      "read": 81,
+      "repeated_invalid": 68,
+      "repeats": {
+        "complete": 26,
+        "groups": 26,
+        "mixed": 0,
+        "pass5": 0.0,
+        "solved": 0
+      },
+      "scored": 130,
+      "shell_executed": 1,
+      "solved": 0,
+      "submitted": 0,
+      "submitted_changed": 0,
+      "targeted_edits": 21,
+      "targeted_reads": 47,
+      "terminal": {
+        "turn_limit": 130
+      },
+      "tested": 0,
+      "tests": 0,
+      "truncated": 108
+    },
+    "by_family": {
+      "billing": {
+        "actions": 780,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 12,
+        "commands": {
+          "candidate_exit": 4,
+          "edited": 38,
+          "invalid": 357,
+          "read": 109,
+          "searched": 272
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 58,
+        "edited": 12,
+        "exhausted": 65,
+        "generated": 18812,
+        "invalid_repeats": 160,
+        "issued": 65,
+        "median_tokens": 272,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 65
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 45,
+        "repeated_invalid": 27,
+        "repeats": {
+          "complete": 13,
+          "groups": 13,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 65,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 1,
+        "targeted_reads": 12,
+        "terminal": {
+          "turn_limit": 65
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 67
+      },
+      "gateway": {
+        "actions": 780,
+        "all_targets_edited": 3,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 21,
+        "commands": {
+          "edited": 81,
+          "executed": 1,
+          "invalid": 453,
+          "read": 86,
+          "searched": 159
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 69,
+        "edited": 21,
+        "exhausted": 65,
+        "generated": 19142,
+        "invalid_repeats": 286,
+        "issued": 65,
+        "median_tokens": 243,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 65
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 36,
+        "repeated_invalid": 41,
+        "repeats": {
+          "complete": 13,
+          "groups": 13,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 65,
+        "shell_executed": 1,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 20,
+        "targeted_reads": 35,
+        "terminal": {
+          "turn_limit": 65
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 41
+      }
+    },
+    "by_policy": {
+      "adaptive-17": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 4,
+        "commands": {
+          "edited": 11,
+          "invalid": 61,
+          "read": 10,
+          "searched": 38
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 10,
+        "edited": 4,
+        "exhausted": 10,
+        "generated": 2085,
+        "invalid_repeats": 32,
+        "issued": 10,
+        "median_tokens": 231.5,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 5,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 3,
+        "targeted_reads": 4,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 5
+      },
+      "adaptive-29": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 1,
+        "commands": {
+          "edited": 4,
+          "invalid": 67,
+          "read": 10,
+          "searched": 39
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 9,
+        "edited": 1,
+        "exhausted": 10,
+        "generated": 3473,
+        "invalid_repeats": 43,
+        "issued": 10,
+        "median_tokens": 312.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 5,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 1,
+        "targeted_reads": 3,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 9
+      },
+      "adaptive-43": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 3,
+        "commands": {
+          "edited": 17,
+          "invalid": 67,
+          "read": 15,
+          "searched": 21
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 9,
+        "edited": 3,
+        "exhausted": 10,
+        "generated": 2735,
+        "invalid_repeats": 35,
+        "issued": 10,
+        "median_tokens": 263.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 6,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 2,
+        "targeted_reads": 4,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 6
+      },
+      "base-0": {
+        "actions": 120,
+        "all_targets_edited": 3,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 3,
+        "commands": {
+          "edited": 18,
+          "invalid": 86,
+          "read": 4,
+          "searched": 12
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 4,
+        "edited": 3,
+        "exhausted": 10,
+        "generated": 1844,
+        "invalid_repeats": 66,
+        "issued": 10,
+        "median_tokens": 131.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 4,
+        "repeated_invalid": 9,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 3,
+        "targeted_reads": 0,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 3
+      },
+      "ours-17": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 4,
+        "commands": {
+          "candidate_exit": 1,
+          "edited": 10,
+          "invalid": 71,
+          "read": 12,
+          "searched": 26
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 9,
+        "edited": 4,
+        "exhausted": 10,
+        "generated": 2968,
+        "invalid_repeats": 29,
+        "issued": 10,
+        "median_tokens": 261.5,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 6,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 2,
+        "targeted_reads": 3,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 7
+      },
+      "ours-29": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 2,
+        "commands": {
+          "edited": 7,
+          "invalid": 59,
+          "read": 15,
+          "searched": 39
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 13,
+        "edited": 2,
+        "exhausted": 10,
+        "generated": 3497,
+        "invalid_repeats": 35,
+        "issued": 10,
+        "median_tokens": 312.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 7,
+        "repeated_invalid": 5,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 2,
+        "targeted_reads": 6,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 9
+      },
+      "ours-43": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 5,
+        "commands": {
+          "edited": 22,
+          "invalid": 61,
+          "read": 12,
+          "searched": 25
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 8,
+        "edited": 5,
+        "exhausted": 10,
+        "generated": 2991,
+        "invalid_repeats": 33,
+        "issued": 10,
+        "median_tokens": 243.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 5,
+        "repeated_invalid": 5,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 2,
+        "targeted_reads": 3,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 7
+      },
+      "public-17": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 1,
+        "commands": {
+          "edited": 1,
+          "executed": 1,
+          "invalid": 32,
+          "read": 29,
+          "searched": 57
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 14,
+        "edited": 1,
+        "exhausted": 10,
+        "generated": 3362,
+        "invalid_repeats": 10,
+        "issued": 10,
+        "median_tokens": 297.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 9,
+        "repeated_invalid": 1,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 1,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 0,
+        "targeted_reads": 5,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 16
+      },
+      "public-29": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 0,
+        "commands": {
+          "invalid": 57,
+          "read": 32,
+          "searched": 31
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 10,
+        "edited": 0,
+        "exhausted": 10,
+        "generated": 4551,
+        "invalid_repeats": 24,
+        "issued": 10,
+        "median_tokens": 400.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 8,
+        "repeated_invalid": 4,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 0,
+        "targeted_reads": 3,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 19
+      },
+      "public-43": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 1,
+        "commands": {
+          "edited": 1,
+          "invalid": 63,
+          "read": 21,
+          "searched": 35
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 9,
+        "edited": 1,
+        "exhausted": 10,
+        "generated": 2679,
+        "invalid_repeats": 36,
+        "issued": 10,
+        "median_tokens": 214.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 5,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 0,
+        "targeted_reads": 3,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 8
+      },
+      "uniform-17": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 5,
+        "commands": {
+          "candidate_exit": 3,
+          "edited": 12,
+          "invalid": 65,
+          "read": 12,
+          "searched": 28
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 12,
+        "edited": 5,
+        "exhausted": 10,
+        "generated": 2067,
+        "invalid_repeats": 33,
+        "issued": 10,
+        "median_tokens": 231.5,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 7,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 3,
+        "targeted_reads": 5,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 5
+      },
+      "uniform-29": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 2,
+        "commands": {
+          "edited": 8,
+          "invalid": 51,
+          "read": 11,
+          "searched": 50
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 11,
+        "edited": 2,
+        "exhausted": 10,
+        "generated": 2864,
+        "invalid_repeats": 31,
+        "issued": 10,
+        "median_tokens": 235.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 4,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 1,
+        "targeted_reads": 5,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 7
+      },
+      "uniform-43": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 2,
+        "commands": {
+          "edited": 8,
+          "invalid": 70,
+          "read": 12,
+          "searched": 30
+        },
+        "completion": 1.0,
+        "deadline_free_mixed": 0,
+        "distinct_reads": 9,
+        "edited": 2,
+        "exhausted": 10,
+        "generated": 2838,
+        "invalid_repeats": 39,
+        "issued": 10,
+        "median_tokens": 276.0,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 6,
+        "repeated_invalid": 6,
+        "repeats": {
+          "complete": 2,
+          "groups": 2,
+          "mixed": 0,
+          "pass5": 0.0,
+          "solved": 0
+        },
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 2,
+        "targeted_reads": 3,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 7
+      }
+    },
+    "cells": {
+      "adaptive-17": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 1,
+            "invalid": 22,
+            "read": 4,
+            "searched": 33
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 4,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 862,
+          "invalid_repeats": 9,
+          "issued": 5,
+          "median_tokens": 209,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 1,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 1,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 2
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 3,
+          "commands": {
+            "edited": 10,
+            "invalid": 39,
+            "read": 6,
+            "searched": 5
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 3,
+          "exhausted": 5,
+          "generated": 1223,
+          "invalid_repeats": 23,
+          "issued": 5,
+          "median_tokens": 246,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 4,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 3,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      },
+      "adaptive-29": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 30,
+            "read": 4,
+            "searched": 26
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 3,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 1475,
+          "invalid_repeats": 17,
+          "issued": 5,
+          "median_tokens": 380,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 6
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 4,
+            "invalid": 37,
+            "read": 6,
+            "searched": 13
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1998,
+          "invalid_repeats": 26,
+          "issued": 5,
+          "median_tokens": 244,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 3,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 1,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      },
+      "adaptive-43": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 7,
+            "invalid": 25,
+            "read": 8,
+            "searched": 20
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1165,
+          "invalid_repeats": 8,
+          "issued": 5,
+          "median_tokens": 272,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 2,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 4
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 2,
+          "commands": {
+            "edited": 10,
+            "invalid": 42,
+            "read": 7,
+            "searched": 1
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 3,
+          "edited": 2,
+          "exhausted": 5,
+          "generated": 1570,
+          "invalid_repeats": 27,
+          "issued": 5,
+          "median_tokens": 254,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 2,
+          "repeated_invalid": 4,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 2,
+          "targeted_reads": 2,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 2
+        }
+      },
+      "base-0": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 55,
+            "read": 4,
+            "searched": 1
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 4,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 1306,
+          "invalid_repeats": 44,
+          "issued": 5,
+          "median_tokens": 223,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 5,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 3,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 3,
+          "commands": {
+            "edited": 18,
+            "invalid": 31,
+            "searched": 11
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 0,
+          "edited": 3,
+          "exhausted": 5,
+          "generated": 538,
+          "invalid_repeats": 22,
+          "issued": 5,
+          "median_tokens": 131,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 0,
+          "repeated_invalid": 4,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 3,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 0
+        }
+      },
+      "ours-17": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 2,
+          "commands": {
+            "candidate_exit": 1,
+            "edited": 2,
+            "invalid": 27,
+            "read": 6,
+            "searched": 24
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 3,
+          "edited": 2,
+          "exhausted": 5,
+          "generated": 1465,
+          "invalid_repeats": 5,
+          "issued": 5,
+          "median_tokens": 148,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 4
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 2,
+          "commands": {
+            "edited": 8,
+            "invalid": 44,
+            "read": 6,
+            "searched": 2
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 2,
+          "exhausted": 5,
+          "generated": 1503,
+          "invalid_repeats": 24,
+          "issued": 5,
+          "median_tokens": 267,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 4,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 2,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      },
+      "ours-29": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 3,
+            "invalid": 22,
+            "read": 9,
+            "searched": 26
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 7,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1499,
+          "invalid_repeats": 9,
+          "issued": 5,
+          "median_tokens": 380,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 1,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 6
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 4,
+            "invalid": 37,
+            "read": 6,
+            "searched": 13
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1998,
+          "invalid_repeats": 26,
+          "issued": 5,
+          "median_tokens": 244,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 3,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 1,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      },
+      "ours-43": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 3,
+          "commands": {
+            "edited": 17,
+            "invalid": 12,
+            "read": 8,
+            "searched": 23
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 4,
+          "edited": 3,
+          "exhausted": 5,
+          "generated": 1361,
+          "invalid_repeats": 0,
+          "issued": 5,
+          "median_tokens": 173,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 0,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 1,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 5
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 2,
+          "commands": {
+            "edited": 5,
+            "invalid": 49,
+            "read": 4,
+            "searched": 2
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 4,
+          "edited": 2,
+          "exhausted": 5,
+          "generated": 1630,
+          "invalid_repeats": 33,
+          "issued": 5,
+          "median_tokens": 269,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 2,
+          "repeated_invalid": 5,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 2,
+          "targeted_reads": 2,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 2
+        }
+      },
+      "public-17": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 22,
+            "read": 19,
+            "searched": 19
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 4,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 1858,
+          "invalid_repeats": 10,
+          "issued": 5,
+          "median_tokens": 380,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 1,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 9
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 1,
+            "executed": 1,
+            "invalid": 10,
+            "read": 10,
+            "searched": 38
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 10,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1504,
+          "invalid_repeats": 0,
+          "issued": 5,
+          "median_tokens": 214,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 5,
+          "repeated_invalid": 0,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 1,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 5,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 7
+        }
+      },
+      "public-29": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 37,
+            "read": 13,
+            "searched": 10
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 4,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 2844,
+          "invalid_repeats": 14,
+          "issued": 5,
+          "median_tokens": 420,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 3,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 13
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 20,
+            "read": 19,
+            "searched": 21
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 1707,
+          "invalid_repeats": 10,
+          "issued": 5,
+          "median_tokens": 335,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 1,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 6
+        }
+      },
+      "public-43": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 1,
+            "invalid": 36,
+            "read": 15,
+            "searched": 8
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 3,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1640,
+          "invalid_repeats": 18,
+          "issued": 5,
+          "median_tokens": 380,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 3,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 5
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 27,
+            "read": 6,
+            "searched": 27
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 1039,
+          "invalid_repeats": 18,
+          "issued": 5,
+          "median_tokens": 214,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      },
+      "uniform-17": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 2,
+          "commands": {
+            "candidate_exit": 3,
+            "edited": 3,
+            "invalid": 23,
+            "read": 6,
+            "searched": 25
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 2,
+          "exhausted": 5,
+          "generated": 802,
+          "invalid_repeats": 6,
+          "issued": 5,
+          "median_tokens": 182,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 2,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 2
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 3,
+          "commands": {
+            "edited": 9,
+            "invalid": 42,
+            "read": 6,
+            "searched": 3
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 3,
+          "exhausted": 5,
+          "generated": 1265,
+          "invalid_repeats": 27,
+          "issued": 5,
+          "median_tokens": 254,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 5,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 3,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      },
+      "uniform-29": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 4,
+            "invalid": 22,
+            "read": 5,
+            "searched": 29
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 5,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1097,
+          "invalid_repeats": 11,
+          "issued": 5,
+          "median_tokens": 228,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 2,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 4
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 1,
+          "commands": {
+            "edited": 4,
+            "invalid": 29,
+            "read": 6,
+            "searched": 21
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 6,
+          "edited": 1,
+          "exhausted": 5,
+          "generated": 1767,
+          "invalid_repeats": 20,
+          "issued": 5,
+          "median_tokens": 242,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 1,
+          "targeted_reads": 3,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      },
+      "uniform-43": {
+        "billing": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 24,
+            "read": 8,
+            "searched": 28
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 5,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 1438,
+          "invalid_repeats": 9,
+          "issued": 5,
+          "median_tokens": 296,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 2,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 1,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 4
+        },
+        "gateway": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 2,
+          "commands": {
+            "edited": 8,
+            "invalid": 46,
+            "read": 4,
+            "searched": 2
+          },
+          "completion": 1.0,
+          "deadline_free_mixed": 0,
+          "distinct_reads": 4,
+          "edited": 2,
+          "exhausted": 5,
+          "generated": 1400,
+          "invalid_repeats": 30,
+          "issued": 5,
+          "median_tokens": 261,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 2,
+          "repeated_invalid": 4,
+          "repeats": {
+            "complete": 1,
+            "groups": 1,
+            "mixed": 0,
+            "pass5": 0.0,
+            "solved": 0
+          },
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 2,
+          "targeted_reads": 2,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        }
+      }
+    },
+    "comparisons": {
+      "adaptive-17 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "adaptive-29 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "adaptive-43 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "ours-17 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "ours-29 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "ours-43 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "public-17 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "public-29 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "public-43 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "uniform-17 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "uniform-29 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "uniform-43 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "billing": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "gateway": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      }
+    },
+    "time": {
+      "batches": 26,
+      "max_batch": 232.96799999999348,
+      "median_batch": 82.30449999999837,
+      "peak_allocated": 4936488448,
+      "recorded_generation": 2565.510999999882,
+      "seconds": 2570.405000000028,
+      "tools": 4.109000000054948
+    }
+  },
+  "pilot_lock": "2cbb03f5c9eadcbce261a1d5a26e1eaef3ce18276513fab9f6ed2c99518d3648",
+  "training": {
+    "by_family": {
+      "pipeline": 40,
+      "reconciliation": 40,
+      "scheduling": 40
+    },
+    "labels": 8074,
+    "max_label": 24,
+    "max_prefix": 1597,
+    "profiles": 38,
+    "sha": "6b6becb7489fdd47eea40f12d23c415531b01d0f9bc1e3420685231620f166c9",
+    "source": "beb260968c86ef79fd20ec742c7359e214143c919fb3d5f378ce874913239c30",
+    "targets": 1200,
+    "trajectories": 120
+  },
+  "transfer": {
+    "all": {
+      "actions": 360,
+      "all_targets_edited": 0,
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "case_transitions": {},
+      "changed": 11,
+      "commands": {
+        "candidate_exit": 13,
+        "edited": 32,
+        "executed": 5,
+        "invalid": 275,
+        "read": 27,
+        "searched": 8
+      },
+      "completion": 1.0,
+      "distinct_reads": 16,
+      "edited": 11,
+      "exhausted": 30,
+      "generated": 15176,
+      "invalid_repeats": 189,
+      "issued": 30,
+      "median_tokens": 455.5,
+      "nulls": 0,
+      "outcomes": {
+        "turn_limit": 30
+      },
+      "panels": 0,
+      "pass1": 0.0,
+      "public_executed": 0,
+      "read": 12,
+      "repeated_invalid": 26,
+      "scored": 30,
+      "shell_executed": 5,
+      "solved": 0,
+      "submitted": 0,
+      "submitted_changed": 0,
+      "targeted_edits": 2,
+      "targeted_reads": 2,
+      "terminal": {
+        "turn_limit": 30
+      },
+      "tested": 0,
+      "tests": 0,
+      "truncated": 13
+    },
+    "by_family": {
+      "cache": {
+        "actions": 180,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 11,
+        "commands": {
+          "candidate_exit": 4,
+          "edited": 32,
+          "invalid": 109,
+          "read": 27,
+          "searched": 8
+        },
+        "completion": 1.0,
+        "distinct_reads": 16,
+        "edited": 11,
+        "exhausted": 15,
+        "generated": 5175,
+        "invalid_repeats": 55,
+        "issued": 15,
+        "median_tokens": 306,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 15
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 12,
+        "repeated_invalid": 11,
+        "scored": 15,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 2,
+        "targeted_reads": 2,
+        "terminal": {
+          "turn_limit": 15
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 12
+      },
+      "workflow": {
+        "actions": 180,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 0,
+        "commands": {
+          "candidate_exit": 9,
+          "executed": 5,
+          "invalid": 166
+        },
+        "completion": 1.0,
+        "distinct_reads": 0,
+        "edited": 0,
+        "exhausted": 15,
+        "generated": 10001,
+        "invalid_repeats": 134,
+        "issued": 15,
+        "median_tokens": 689,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 15
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 0,
+        "repeated_invalid": 15,
+        "scored": 15,
+        "shell_executed": 5,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 0,
+        "targeted_reads": 0,
+        "terminal": {
+          "turn_limit": 15
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 1
+      }
+    },
+    "by_policy": {
+      "base-0": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 5,
+        "commands": {
+          "edited": 20,
+          "invalid": 92,
+          "read": 5,
+          "searched": 3
+        },
+        "completion": 1.0,
+        "distinct_reads": 5,
+        "edited": 5,
+        "exhausted": 10,
+        "generated": 5337,
+        "invalid_repeats": 74,
+        "issued": 10,
+        "median_tokens": 487.5,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 5,
+        "repeated_invalid": 9,
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 1,
+        "targeted_reads": 1,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 3
+      },
+      "ours-17": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 4,
+        "commands": {
+          "edited": 10,
+          "invalid": 100,
+          "read": 8,
+          "searched": 2
+        },
+        "completion": 1.0,
+        "distinct_reads": 8,
+        "edited": 4,
+        "exhausted": 10,
+        "generated": 4850,
+        "invalid_repeats": 73,
+        "issued": 10,
+        "median_tokens": 542.5,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 4,
+        "repeated_invalid": 9,
+        "scored": 10,
+        "shell_executed": 0,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 1,
+        "targeted_reads": 1,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 4
+      },
+      "public-17": {
+        "actions": 120,
+        "all_targets_edited": 0,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "case_transitions": {},
+        "changed": 2,
+        "commands": {
+          "candidate_exit": 13,
+          "edited": 2,
+          "executed": 5,
+          "invalid": 83,
+          "read": 14,
+          "searched": 3
+        },
+        "completion": 1.0,
+        "distinct_reads": 3,
+        "edited": 2,
+        "exhausted": 10,
+        "generated": 4989,
+        "invalid_repeats": 42,
+        "issued": 10,
+        "median_tokens": 455.5,
+        "nulls": 0,
+        "outcomes": {
+          "turn_limit": 10
+        },
+        "panels": 0,
+        "pass1": 0.0,
+        "public_executed": 0,
+        "read": 3,
+        "repeated_invalid": 8,
+        "scored": 10,
+        "shell_executed": 5,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "targeted_edits": 0,
+        "targeted_reads": 0,
+        "terminal": {
+          "turn_limit": 10
+        },
+        "tested": 0,
+        "tests": 0,
+        "truncated": 6
+      }
+    },
+    "cells": {
+      "base-0": {
+        "cache": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 5,
+          "commands": {
+            "edited": 20,
+            "invalid": 32,
+            "read": 5,
+            "searched": 3
+          },
+          "completion": 1.0,
+          "distinct_reads": 5,
+          "edited": 5,
+          "exhausted": 5,
+          "generated": 1281,
+          "invalid_repeats": 23,
+          "issued": 5,
+          "median_tokens": 284,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 5,
+          "repeated_invalid": 4,
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 1,
+          "targeted_reads": 1,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 3
+        },
+        "workflow": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 60
+          },
+          "completion": 1.0,
+          "distinct_reads": 0,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 4056,
+          "invalid_repeats": 51,
+          "issued": 5,
+          "median_tokens": 808,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 0,
+          "repeated_invalid": 5,
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 0
+        }
+      },
+      "ours-17": {
+        "cache": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 4,
+          "commands": {
+            "edited": 10,
+            "invalid": 40,
+            "read": 8,
+            "searched": 2
+          },
+          "completion": 1.0,
+          "distinct_reads": 8,
+          "edited": 4,
+          "exhausted": 5,
+          "generated": 1378,
+          "invalid_repeats": 24,
+          "issued": 5,
+          "median_tokens": 322,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 4,
+          "repeated_invalid": 4,
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 1,
+          "targeted_reads": 1,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 4
+        },
+        "workflow": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "invalid": 60
+          },
+          "completion": 1.0,
+          "distinct_reads": 0,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 3472,
+          "invalid_repeats": 49,
+          "issued": 5,
+          "median_tokens": 689,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 0,
+          "repeated_invalid": 5,
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 0
+        }
+      },
+      "public-17": {
+        "cache": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 2,
+          "commands": {
+            "candidate_exit": 4,
+            "edited": 2,
+            "invalid": 37,
+            "read": 14,
+            "searched": 3
+          },
+          "completion": 1.0,
+          "distinct_reads": 3,
+          "edited": 2,
+          "exhausted": 5,
+          "generated": 2516,
+          "invalid_repeats": 8,
+          "issued": 5,
+          "median_tokens": 460,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 3,
+          "repeated_invalid": 3,
+          "scored": 5,
+          "shell_executed": 0,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 5
+        },
+        "workflow": {
+          "actions": 60,
+          "all_targets_edited": 0,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "case_transitions": {},
+          "changed": 0,
+          "commands": {
+            "candidate_exit": 9,
+            "executed": 5,
+            "invalid": 46
+          },
+          "completion": 1.0,
+          "distinct_reads": 0,
+          "edited": 0,
+          "exhausted": 5,
+          "generated": 2473,
+          "invalid_repeats": 34,
+          "issued": 5,
+          "median_tokens": 434,
+          "nulls": 0,
+          "outcomes": {
+            "turn_limit": 5
+          },
+          "panels": 0,
+          "pass1": 0.0,
+          "public_executed": 0,
+          "read": 0,
+          "repeated_invalid": 5,
+          "scored": 5,
+          "shell_executed": 5,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "targeted_edits": 0,
+          "targeted_reads": 0,
+          "terminal": {
+            "turn_limit": 5
+          },
+          "tested": 0,
+          "tests": 0,
+          "truncated": 1
+        }
+      }
+    },
+    "comparisons": {
+      "ours-17 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "cache": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "workflow": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "public-17 minus base-0": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "cache": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "workflow": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      },
+      "public-17 minus ours-17": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "by_family": {
+          "cache": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          },
+          "workflow": {
+            "bounds": [
+              0.0,
+              0.0
+            ],
+            "complete_pairs": 5,
+            "delta": 0.0,
+            "losses": 0,
+            "ties": 5,
+            "wins": 0
+          }
+        },
+        "complete_pairs": 10,
+        "delta": 0.0,
+        "losses": 0,
+        "pooled_delta": 0.0,
+        "ties": 10,
+        "wins": 0
+      }
+    },
+    "time": {
+      "batches": 6,
+      "max_batch": 78.31300000002375,
+      "median_batch": 61.1019999999844,
+      "peak_allocated": 2994632704,
+      "recorded_generation": 332.09299999981886,
+      "seconds": 341.3289999999688,
+      "tools": 9.064000000129454
+    }
+  },
+  "transfer_lock": "501a9f9ba17fb5e7aa585b210365b4e99c93d07d22ce0f0ac43227f6d07b7108"
+}

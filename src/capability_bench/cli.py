@@ -106,6 +106,13 @@ def analyze(path: Path, experiment: str):
 
 
 def main():
+    import sys
+
+    if sys.argv[1:2] == ["m7a"]:
+        from .readiness import main as readiness
+
+        readiness(sys.argv[2:])
+        return
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("demo")

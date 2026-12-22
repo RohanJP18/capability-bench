@@ -285,3 +285,21 @@ def test_envelope(paths, usage, reason):
         assert db.execute("SELECT DISTINCT reward FROM results").fetchall() == [
             (0 if usage else None,)
         ]
+
+
+def test_scoped_deadlines():
+    from capability_bench.evaluation.scheduler import ScopedDeadline
+    from discovery_d5.continuation import tail_limits
+
+    with pytest.raises(ValueError):
+        Limits(timeout=330)
+    limits = tail_limits()
+    assert (limits.timeout, limits.workers, limits.retries, limits.tpm, limits.rpm) == (
+        330,
+        1,
+        0,
+        10000,
+        1,
+    )
+    assert ScopedDeadline("scheduler_timeout").diagnostic == "scheduler_timeout"
+    assert ScopedDeadline("untrusted").diagnostic == "unknown_transport_failure"

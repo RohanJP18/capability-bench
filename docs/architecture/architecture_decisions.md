@@ -30,3 +30,64 @@ Owner approved all 20 design directions on 2026-12-13. Implementation not starte
 
 ## ADR amendment template
 ID, status, date, context, alternatives, chosen decision, rationale, complexity/scaling implications, migration/compatibility effects, research validity implications, acceptance test, affected files, approval evidence. Record rejected alternatives and superseded ADRs. Owner approval required before implementation.
+
+## ADR-021 | Audited incomplete closure and a separate planning stage
+
+2026-12-14. Owner approved the design, additive schema and disposable-copy rehearsal in the M7-D.2 readiness preflight. Actual application remains unapproved.
+
+An unresolved D.1 request has no known provider outcome. Retain the entire liability, original calls, fingerprints and done=0. A single resolutions event binds the exact call, D.1 hash, canonical historical records, maximum retained charge, decision, scope, authorized manifest and time. Update/delete triggers guard against accidental edits. This is local audit evidence, not a cryptographic signature. Only a separately authorized decision may allow a later stage. Never replace the ledger, infer success, reopen D.1 or subtract the hold.
+
+evaluation/recovery.py uses the existing exclusive lease and BEGIN IMMEDIATE. Its only writer accepts campaign.copy.sqlite3 and simulation scope. Existing campaigns have no implicit migration. evaluation/campaign.py checks the event against history at pilot admission and completion, seals earlier stages and bounds the new pilot to 12 single attempts and 556380000 nanodollars within global ceilings. AuthorizedPost rejects simulated copies. All subsequent unknowns halt again. A release affecting real history needs a separately approved owner-scoped transaction.
+
+Linear scans over at most 162 calls simplify independent verification and avoid maintaining another counter. SQLite serialization is appropriate for one local coordinator. Tests require concurrent exclusion, rollback, restart, drift rejection, financial boundaries and continued uncertainty protection. This extends ADR-017 without changing the authoritative backend or scoring missing observations.
+
+
+## ADR-022 | Explicit successor authorizations
+
+2026-12-14. Rohan approved the M7-D.3 offline engineering preflight and additive stage_authorizations schema. Applying it to the original campaign and paying for execution each require a separate decision.
+
+Historical clarification for ADR-021. Its original owner transaction was subsequently approved and completed. The D.1 stage stays incomplete with one unknown outcome fully reserved. The separate D.2 pilot finished. Its authorization cannot authorize a new stage.
+
+A new row binds a unique stage to its predecessor, sorted history, manifest, source, scheduler protocol, policy, physical and monetary limits, scope, approval and creation time. An exclusive execution lease and BEGIN IMMEDIATE cover explicit registration. Validate the prefix before DDL and again after insertion. Update/delete triggers protect authorization records. Readiness opens only a quiescent read-only snapshot. Launch requires a distinct paid digest. No implicit migration, recovery or retry. No new service or dependencies.
+
+Every predecessor digest covers all previous policy, resolution, stage and call records and any earlier authorizations. Reject unrecognized partitions. Project the original ADR-021 evidence over the sealed three stages, accounting separately for the pilot and validated successors. Check an open successor against the expected ordered job prefix, bodies and full original reservations before further admission. Require all approved calls settled and all logical results scored for normal CLI completion. Validity remains binary regardless of plan length.
+
+This avoids another recovery exception per experiment. Each new experimental design still needs a reviewed compiler and limits. Current dispatch supports one static attempt per model in alternating order. Hashing prior prefixes costs O(A(N+A)) per check for A successor rows and N historical calls, acceptable under 162 total calls. Hashes and triggers aid local audit and cannot authenticate a malicious database administrator. Test rollback, restart, drift, concurrency, hard ceilings, interruptions and a hypothetical later successor on disposable copies. See results/m7d3-readiness-v1/ADR022_VALIDATION.md.
+
+
+## ADR-023 | Job-level uncertainty and restricted continuation
+Rohan approved offline implementation, additive schema and disposable rehearsals. ADR-022 registration had already occurred in production. Four D.3 calls include three successes and an unscored Q2b timeout. No original migration or inference is authorized here.
+
+Keep the physical call, unknown outcome, null reward and entire liability. Require both exclusive leases, exact ordered history, backed-up databases, verified artifacts and explicit incident approval. Append one immutable uncertainty_resolutions row per call and release only the matched campaign uncertainty halt in that transaction. Keep the original experiment halt as historical data. A leased continuation projects it away only for exactly the acknowledged jobs and no new campaign halt. Every later incident stops execution and requires a new approval. No campaign reset or generic skip flag.
+
+Bind the original scientific source and protocol separately from the continuation software. Reconstruct the original descriptors only after verifying the archived source and unchanged scientific files. Use domain-separated recovery and execution approvals. Stage done=2 means sealed with exclusions. Normal fully observed completion remains done=1 and incomplete remains 0. Future successors must bind prior sealed decisions into the predecessor history. SQLite is authoritative, with no claim of exactly-once provider execution. Partial cross-file writes fail closed. For N calls, J jobs and U incidents, bounded scans and repeated prefix hashing cost about O(U(N+J)) plus prior chain checks, sorting and artifact I/O. Avoid new services at 162 calls.
+
+Affected paths and acceptance evidence are in results/m7d3-recovery-v1/M7D3_RECOVERY_POSTFLIGHT.md. Tests cover lock exclusion, rollback, duplicate rejection, exact ordered requests, full financial boundaries, repeated uncertainty, restart and original evidence retention. This is an audited exception for a verified serial protocol. No blanket resumption of uncertain jobs.
+
+## ADR-024 | M7-D.4 state interference and quiescent inspection
+
+Approved for offline integration under the D.4-B scope. This narrows the compatibility rule in ADR-023 and reuses ADR-022. No schema, authorization, scoring or budget change. The new experiment state-interference-d4-v1 uses stage state_interference_d4_v1, design state_interference_v1, four byte-pinned public programs, eight single-attempt jobs and a 430110000 nanodollar envelope. Require the sealed planning_calibration_d3_v1 predecessor and its exact historical prefix, including exclusions. Leave at least 24 physical requests for independent confirmation. Diagnostic controls are offline only.
+
+The scheduler recompiles stored tasks. Add this importer to design.py so admission and restoration share the same scientific checks. D.3 replay admits only the reviewed design.py transition from efd61c9a5d9524d4403596a3309ace773aa85f3bfaa6e4bb3b60e15eb017dfe6 to 35c1bc41a6b8a19c0208e32309f2259f1da4d50c3f43ba5aec6bf5569111c437 in addition to exact equality. Retain the archive, file set, remaining scientific hashes, original manifest, protocol and distinct continuation source. Future compiler hashes require explicit review.
+
+For successor inspection require the existing exclusive lease, stable nonredirected single-link files, no journal or nonempty WAL, immutable main DB read, integrity and foreign key checks and unchanged identities through inspection. A stable empty WAL and SHM can remain. On Windows also hold a share-read-only main file handle to exclude other writable opens. Other platforms require cooperative writers. Never clear sidecars. Final transactional admission remains authoritative. D.4 exposes incident review only. Unknown attempts remain excluded with maximum liability, and require separate owner review. A generic design exemption or a writable readiness open would weaken provenance or alter evidence. See results/m7d4b-v1/M7D4B_POSTFLIGHT.md.
+
+
+## ADR-025 | Conditional full discovery inventory and policy epoch
+
+Offline implementation authorized by the M7-D.5 instruction. Application to the real campaign and paid execution remain separate owner decisions. No changes to earlier stage scopes, original policy records, prior liabilities, receipts or observations. The exact six-table prefix after D.4 registration but before any D.4 calls hashes to 8d43a2eb8909acfb8224f105fb4c2f87d2c63c6626af4ff34e3ed4202f45a55c. No generic source compatibility exemption. Bind all Python sources in both packages, canonical manifest, plan, model settings, pricing and both approvals.
+
+A single exclusive lease, guarded snapshot, verified fresh backup and BEGIN IMMEDIATE transaction add one sealed policy_epochs record plus the successor authorization and stage. Supersede the unstarted D.4 authority, retaining its row. Legacy admission refuses epoch ledgers. A new approved lifetime ceiling of 1403 and 50000000000 nanodollars would supersede the historical ceiling only through this path. At most 1262 static jobs with no retries. Hold back 24 confirmation calls and 1337280000 nanodollars, plus 24 unallocated reproduction slots without a promised cash amount. Cap D.5 admission at 48002082500 nanodollars. The sum of maximum individual reservations, 61607380000, describes the inventory and conveys no authority to spend that amount.
+
+Give all 359 core prompts priority, then order 136 reconstructed suffix pairs by total bytes and lineage. Require funding for the remaining core or the next whole four-dispatch group. Check before creating the next job and recheck inside the serialized reservation transaction. Reconcile settled usage at approved upper rates. Any uncertain liability remains charged conservatively and halts the run. No automatic evolution of a stopped stage. Stop for review if the next group cannot fit. Keep full intended inventory and unexecuted jobs in coverage reports. Higher throughput requires actual quota evidence and a revised protocol. No service dependency, scoring change to historical runs or authorization to start independent confirmation.
+
+
+## ADR-026 | Restricted D.5 successor and terminal worker timeout isolation
+
+Owner approved offline implementation. Production recovery (A) and paid continuation (B) require distinct explicit grants. This amends ADR-025 only for discovery_d5_v2 on the exact four-call D.5 incident. Retain the 97 historical calls, 744630000 nanodollars and three unknown outcomes. Close v1 incomplete by an owner uncertainty resolution. Keep its stage row and results unchanged. Bind v2 to the archived source, both incident table digests, ordered 1258-job suffix and new protocol. Verify both backups before the campaign transaction under exclusive leases. No schema migration. Never reuse a prior grant.
+
+Preserve strict static scoring, models, exact request bytes, serial execution, 1 RPM, 10000 TPM, no retries and all funding checks. Keep 24 confirmation calls and 1337280000 nanodollars protected inside 1403 calls and USD 50. The summed per-job bounds exceed available funding. Test affordability for the entire remaining core and then each four-call group. Stop before the first unfunded group.
+
+Only the v2 inference POST uses 300/315/330 second transport/wrapper/scheduler deadlines. Preserve the pinned legacy adapter and metadata transport. A returned local worker with a bound send, headers or body timeout may permit a different job after full liability, null result, artifact and campaign event are durable. Never assume remote cancellation. Keep every other uncertain or critical failure halted. A three-consecutive or four-in-a-full-twenty breaker includes the four v1 observations and survives restart via ordered immutable evidence. A breaker requires owner review. Store completion as 1 for clean or 2 for terminal with acknowledged exclusions. Pending calls, cross-store gaps or inconsistent evidence fail closed. A second ledger, manual halt edit or automatic retry could lose liabilities or repeat inference.
+
+Report both protocols separately. Exclude uncertain attempts from capability denominators and retain exposure, order and timing. Combined analysis is descriptive only. Deadline censoring and sequential selection complicate comparison.

@@ -1,0 +1,10 @@
+{
+  "verified": false,
+  "source": "",
+  "rpm": 1,
+  "tpm": 10000,
+  "models": [
+    {"name": "gpt-6.1-sol", "input_price": 0, "output_price": 0},
+    {"name": "gpt-6.2-sol", "input_price": 0, "output_price": 0}
+  ]
+}

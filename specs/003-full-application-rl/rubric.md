@@ -1,0 +1,19 @@
+# V8 admission and new application protocol
+
+## Admission
+
+A variant must have an immutable ticket, at least ten imported Python modules, exactly three different altered files, at least twelve distinct requests and a broken public example. Require a reference, an alternative, a counterexample to every nonempty residual defect mask and a case isolating each individual fault. For at least one request a combined mask must differ from every singleton and the reference. That last condition is a joint-output distinction. Independent effects on different output fields can also satisfy it.
+
+The public ticket and example are visible. Private outputs, case panel, defect locations and alternate solutions are withheld. At the family level compare independent oracle signatures on the intersection of identical requests across all 168 variants and report the number of distinct repair profiles. Reject duplicate rule settings or public hashes. Require zero unexplained control failures in the exact student runtime. On a second deterministic fixture seed compare all nine authored controls again. Verify the bundled judge with independent wire-format checks.
+
+## Fixed splits
+
+- Train only on scheduling, reconciliation and pipeline. Inventory is development. Workflow and cache hold out both code and ticket families. Local Qwen calibration on those two families is confirmatory only within this V8 task distribution. Do not tune to the confirmation outcome.
+- For the matched comparison use the base, public-17 and ours-17. Seed 17 is the first pre-existing training seed in the V7 configuration. Do not select checkpoints by pilot success. This small single-seed test is a feasibility diagnostic. It has no significance criterion.
+- For each held-out family use five predetermined, spread-out policy settings numbered 8, 40, 83, 121 and 159. Batch one fresh episode per setting per policy, with a common seed schedule starting at 904100 for workflow and 904200 for cache. Ten distinct application variants, 30 episodes total. No extra draws to replace failures. No pass@5 on this cohort because these are distinct issues. Report pass@1 per family and the equally weighted paired difference, completion, and worst-case bounds for nulls. Describe the two families separately.
+- Use the same observations, Docker tools, generation limits and 300-second batch budget as the development pilot. Unlike the two original applications, new submissions are graded against a complete private JSONL panel in an isolated Docker invocation using `sandbox.grade`. Validate the exact same path on all catalog controls. A correct final program earns one. A failed command can be recovered within budget. A final wrong answer, bad program exit, program deadline or failure to submit earns zero. A lost handoff or runner failure is unscored. Do not assume that either held-out family or these numeric settings represent real user repositories.
+- Separately record public execution success, distinct file reads, correct-file edits, regressions to originally passing behavior, repeated invalid commands and budget exhaustion. Compute localization only after episodes are sealed. Never expose target names to the policy. The study has no external comparison arm.
+
+## Decision rules
+
+A harness is usable when controls, reset, private separation and end-to-end receipts pass. Task difficulty remains policy-specific. Distinguish structural validity, fresh action coverage, ability to submit a changed program and full solution rates. A group supplies GRPO signal only when the same prompt and policy has at least one success and one failure among completed draws. Counts across different tasks cannot establish this. A dead reward signal should trigger work on scaffolding or a separate training-only curriculum. No test task may be relabeled or promoted to training.

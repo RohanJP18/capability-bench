@@ -106,7 +106,33 @@ def quality(task, witness):
         d = task.data
         state = isinstance(d, State)
         public = task.render()
-        if state:
+        if d.kind == "planning":
+            from ..families.planning import prompt
+            from ..oracles.planning import solve as search
+
+            result = search(d.public())
+            gates["projection"] = public == prompt(d.public())
+            gates["reference"] = bool(
+                result
+                and witness
+                and witness["plan"] == result["optimal"]
+                and verify(d, canonical_json(witness["plan"]).decode()).reward
+            )
+            gates["alternatives"] = bool(
+                result
+                and all(verify(d, canonical_json(p).decode()).reward for p in result["sample"])
+            )
+            gates["negative"] = all(
+                not verify(d, bad).reward for bad in ("[]", "{}", '["missing"]', "[")
+            )
+            if result:
+                p = result["optimal"]
+                gates["deletion"] = all(
+                    not verify(d, canonical_json(p[:i] + p[i + 1 :]).decode()).reward
+                    for i in range(len(p))
+                )
+            return _report(task, gates)
+        elif state:
             from ..probes import STATE_RULES
 
             gates["projection"] = canonical_json(public) == canonical_json(
@@ -216,6 +242,10 @@ def quality(task, witness):
                     gates["transition"] = s.terminal == "success" and reset == Episode()
     except Exception as exc:
         gates["exception_" + type(exc).__name__] = False
+    return _report(task, gates)
+
+
+def _report(task, gates):
     ok = bool(gates) and all(gates.values())
     return ValidationReport(
         task_hash=task.task_hash,
@@ -270,7 +300,17 @@ def check_catalog(db):
             raise ValueError("Task mismatch")
         cache = db.execute(
             "SELECT answer FROM oracle_cache WHERE key=?",
-            (digest([t.task_hash, "matching-1/interpreter-1", {"capacity": 1, "range": 99}]),),
+            (
+                digest(
+                    [
+                        t.task_hash,
+                        "planning-mask-1"
+                        if t.data.kind == "planning"
+                        else "matching-1/interpreter-1",
+                        {"capacity": 1, "range": 99},
+                    ]
+                ),
+            ),
         ).fetchone()
         answer = dict(json.loads(cache[0])) if cache else None
         report = quality(t, answer)

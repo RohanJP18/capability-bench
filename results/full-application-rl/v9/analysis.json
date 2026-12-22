@@ -1,0 +1,5721 @@
+{
+  "batch_times": [
+    {
+      "job": "eval-000",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2269549056,
+      "phase": "dev",
+      "seconds": 23.95299999997951
+    },
+    {
+      "job": "eval-001",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2504722944,
+      "phase": "dev",
+      "seconds": 68.90600000001723
+    },
+    {
+      "job": "eval-002",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3252703744,
+      "phase": "dev",
+      "seconds": 113.625
+    },
+    {
+      "job": "eval-003",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3164169728,
+      "phase": "dev",
+      "seconds": 135.89100000000326
+    },
+    {
+      "job": "eval-004",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2585831424,
+      "phase": "dev",
+      "seconds": 41.875
+    },
+    {
+      "job": "eval-005",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3166191104,
+      "phase": "dev",
+      "seconds": 148.48399999999674
+    },
+    {
+      "job": "eval-006",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2476390912,
+      "phase": "dev",
+      "seconds": 46.51600000000326
+    },
+    {
+      "job": "eval-007",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2494582784,
+      "phase": "dev",
+      "seconds": 62.92099999997299
+    },
+    {
+      "job": "eval-008",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3352348672,
+      "phase": "dev",
+      "seconds": 49.51600000000326
+    },
+    {
+      "job": "eval-009",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3119559168,
+      "phase": "dev",
+      "seconds": 54.76500000001397
+    },
+    {
+      "job": "eval-010",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3238801408,
+      "phase": "dev",
+      "seconds": 48.60899999999674
+    },
+    {
+      "job": "eval-011",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3358469120,
+      "phase": "dev",
+      "seconds": 53.06199999997625
+    },
+    {
+      "job": "eval-012",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2699040256,
+      "phase": "dev",
+      "seconds": 26.79699999996228
+    },
+    {
+      "job": "eval-013",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2593393664,
+      "phase": "dev",
+      "seconds": 18.31200000003446
+    },
+    {
+      "job": "eval-014",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2699040256,
+      "phase": "dev",
+      "seconds": 26.81199999997625
+    },
+    {
+      "job": "eval-015",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2593393664,
+      "phase": "dev",
+      "seconds": 18.23399999999674
+    },
+    {
+      "job": "eval-016",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3190804480,
+      "phase": "dev",
+      "seconds": 57.04699999996228
+    },
+    {
+      "job": "eval-017",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3204496384,
+      "phase": "dev",
+      "seconds": 64.70299999997951
+    },
+    {
+      "job": "eval-018",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2716636160,
+      "phase": "dev",
+      "seconds": 20.125
+    },
+    {
+      "job": "eval-019",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2709081600,
+      "phase": "dev",
+      "seconds": 25.639999999955762
+    },
+    {
+      "job": "eval-020",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2716636160,
+      "phase": "dev",
+      "seconds": 20.15600000001723
+    },
+    {
+      "job": "eval-021",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2709081600,
+      "phase": "dev",
+      "seconds": 25.59399999998277
+    },
+    {
+      "job": "eval-022",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3597819904,
+      "phase": "dev",
+      "seconds": 65.39000000001397
+    },
+    {
+      "job": "eval-023",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3218075648,
+      "phase": "dev",
+      "seconds": 62.09299999999348
+    },
+    {
+      "job": "eval-024",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2754655232,
+      "phase": "dev",
+      "seconds": 23.18699999997625
+    },
+    {
+      "job": "eval-025",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2757182464,
+      "phase": "dev",
+      "seconds": 26.57799999997951
+    },
+    {
+      "job": "eval-026",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2754655232,
+      "phase": "dev",
+      "seconds": 23.17200000002049
+    },
+    {
+      "job": "eval-027",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2757182464,
+      "phase": "dev",
+      "seconds": 26.51600000000326
+    },
+    {
+      "job": "eval-028",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3364738560,
+      "phase": "dev",
+      "seconds": 66.625
+    },
+    {
+      "job": "eval-029",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3310422016,
+      "phase": "dev",
+      "seconds": 58.45299999997951
+    },
+    {
+      "job": "eval-030",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3651681280,
+      "phase": "dev",
+      "seconds": 77.26600000000326
+    },
+    {
+      "job": "eval-031",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3310422016,
+      "phase": "dev",
+      "seconds": 61.45300000003772
+    },
+    {
+      "job": "eval-032",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3991202304,
+      "phase": "clock",
+      "seconds": 58.92099999997299
+    },
+    {
+      "job": "eval-033",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3991202304,
+      "phase": "clock",
+      "seconds": 57.32800000003772
+    },
+    {
+      "job": "eval-034",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3991202304,
+      "phase": "clock",
+      "seconds": 57.48399999999674
+    },
+    {
+      "job": "eval-035",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3382257664,
+      "phase": "clock",
+      "seconds": 24.375
+    },
+    {
+      "job": "eval-036",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3382257664,
+      "phase": "clock",
+      "seconds": 24.405999999959022
+    },
+    {
+      "job": "eval-037",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 3382257664,
+      "phase": "clock",
+      "seconds": 24.32900000002701
+    },
+    {
+      "job": "eval-038",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2539865600,
+      "phase": "clock",
+      "seconds": 19.03100000001723
+    },
+    {
+      "job": "eval-039",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2539865600,
+      "phase": "clock",
+      "seconds": 18.985000000044238
+    },
+    {
+      "job": "eval-040",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2539865600,
+      "phase": "clock",
+      "seconds": 19.09399999998277
+    },
+    {
+      "job": "eval-041",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2684609536,
+      "phase": "test",
+      "seconds": 67.38999999995576
+    },
+    {
+      "job": "eval-042",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2129103360,
+      "phase": "test",
+      "seconds": 30.54700000002049
+    },
+    {
+      "job": "eval-043",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2488023552,
+      "phase": "test",
+      "seconds": 24.07799999997951
+    },
+    {
+      "job": "eval-044",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2584467456,
+      "phase": "test",
+      "seconds": 22.56199999997625
+    },
+    {
+      "job": "eval-045",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2695056384,
+      "phase": "test",
+      "seconds": 34.54700000002049
+    },
+    {
+      "job": "eval-046",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2533463552,
+      "phase": "test",
+      "seconds": 20.01600000000326
+    },
+    {
+      "job": "eval-047",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2625519104,
+      "phase": "test",
+      "seconds": 29.46899999998277
+    },
+    {
+      "job": "eval-048",
+      "late": 0,
+      "late_caps": 0,
+      "late_tokens": 0,
+      "peak": 2505391104,
+      "phase": "test",
+      "seconds": 23.5
+    }
+  ],
+  "elapsed": 6507.940124988556,
+  "inputs": {
+    "commands": 960,
+    "demos": 96,
+    "labels": "dad1e1b8156223670f358e90e4175a4c2552d8643167de434df2f2710428dbb4",
+    "longest": 1603,
+    "profiles": 26,
+    "scripts": 18,
+    "split": "b1ff012cb9978786490f80d502538ca8e27c126b261360a9c6baaee33de2c167",
+    "tokens": 6570
+  },
+  "jobs": 1072,
+  "ledger": "dcebdc45c2e5229f8a3ca425ccdcbb26cb6e41f54d93ed752ecd29ed9dd71bb1",
+  "rechecks": {
+    "disagreements": [],
+    "matches": 53,
+    "seal": "4efe2599b46a6346a6cab95216a8b5b2e4b46013f42de325b4ef57acc57a5610",
+    "unique": 33,
+    "unscored": []
+  },
+  "study": {
+    "cells": {
+      "clock 1200": {
+        "actions": 64,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 18,
+          "edited": 15,
+          "executed": 3,
+          "invalid": 10,
+          "read": 16,
+          "submitted": 2
+        },
+        "edited": 3,
+        "first_valid": 3,
+        "invalid": 10,
+        "invalid_share": 0.15625,
+        "issued": 3,
+        "median_turns": 21,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 3,
+        "read": 3,
+        "recovered_episodes": 0,
+        "recoveries": 0,
+        "recovery_opportunities": 9,
+        "results": {
+          "candidate_exit": 2,
+          "turn_limit": 1
+        },
+        "scored": 3,
+        "solved": 0,
+        "submitted": 2,
+        "submitted_changed": 2,
+        "submitted_changed_scored": 2,
+        "targeted": 3,
+        "terminal": {
+          "submitted": 2,
+          "turn_limit": 1
+        },
+        "tokens": 571
+      },
+      "clock 300": {
+        "actions": 64,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 18,
+          "edited": 15,
+          "executed": 3,
+          "invalid": 10,
+          "read": 16,
+          "submitted": 2
+        },
+        "edited": 3,
+        "first_valid": 3,
+        "invalid": 10,
+        "invalid_share": 0.15625,
+        "issued": 3,
+        "median_turns": 21,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 3,
+        "read": 3,
+        "recovered_episodes": 0,
+        "recoveries": 0,
+        "recovery_opportunities": 9,
+        "results": {
+          "candidate_exit": 2,
+          "turn_limit": 1
+        },
+        "scored": 3,
+        "solved": 0,
+        "submitted": 2,
+        "submitted_changed": 2,
+        "submitted_changed_scored": 2,
+        "targeted": 3,
+        "terminal": {
+          "submitted": 2,
+          "turn_limit": 1
+        },
+        "tokens": 571
+      },
+      "clock 600": {
+        "actions": 64,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 18,
+          "edited": 15,
+          "executed": 3,
+          "invalid": 10,
+          "read": 16,
+          "submitted": 2
+        },
+        "edited": 3,
+        "first_valid": 3,
+        "invalid": 10,
+        "invalid_share": 0.15625,
+        "issued": 3,
+        "median_turns": 21,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 3,
+        "read": 3,
+        "recovered_episodes": 0,
+        "recoveries": 0,
+        "recovery_opportunities": 9,
+        "results": {
+          "candidate_exit": 2,
+          "turn_limit": 1
+        },
+        "scored": 3,
+        "solved": 0,
+        "submitted": 2,
+        "submitted_changed": 2,
+        "submitted_changed_scored": 2,
+        "targeted": 3,
+        "terminal": {
+          "submitted": 2,
+          "turn_limit": 1
+        },
+        "tokens": 571
+      },
+      "dev base 12 free": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 2,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 4,
+          "edited": 44,
+          "invalid": 38,
+          "read": 8,
+          "searched": 2
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 38,
+        "invalid_share": 0.3958333333333333,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 0,
+        "read": 6,
+        "recovered_episodes": 7,
+        "recoveries": 12,
+        "recovery_opportunities": 35,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 0,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 2228
+      },
+      "dev base 12 masked": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 2,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 10,
+          "edited": 59,
+          "invalid": 13,
+          "read": 8,
+          "searched": 6
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 13,
+        "invalid_share": 0.13541666666666666,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 0,
+        "read": 5,
+        "recovered_episodes": 4,
+        "recoveries": 6,
+        "recovery_opportunities": 11,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 0,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 2501
+      },
+      "dev base 24 free": {
+        "actions": 192,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 3,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 16,
+          "edited": 44,
+          "invalid": 121,
+          "read": 9,
+          "searched": 2
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 121,
+        "invalid_share": 0.6302083333333334,
+        "issued": 8,
+        "median_turns": 24.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 0,
+        "read": 6,
+        "recovered_episodes": 7,
+        "recoveries": 13,
+        "recovery_opportunities": 114,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 0,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 3838
+      },
+      "dev base 24 masked": {
+        "actions": 192,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 1,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 17,
+          "edited": 84,
+          "invalid": 79,
+          "read": 9,
+          "searched": 3
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 79,
+        "invalid_share": 0.4114583333333333,
+        "issued": 8,
+        "median_turns": 24.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 0,
+        "read": 5,
+        "recovered_episodes": 3,
+        "recoveries": 3,
+        "recovery_opportunities": 72,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 0,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 5377
+      },
+      "dev sft-17 12 free": {
+        "actions": 92,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 2,
+          "regressions": 2,
+          "repairs": 1,
+          "unresolved": 19
+        },
+        "commands": {
+          "candidate_exit": 7,
+          "edited": 20,
+          "executed": 9,
+          "invalid": 26,
+          "read": 28,
+          "submitted": 2
+        },
+        "edited": 6,
+        "first_valid": 8,
+        "invalid": 26,
+        "invalid_share": 0.2826086956521739,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 3,
+        "recoveries": 3,
+        "recovery_opportunities": 22,
+        "results": {
+          "candidate_exit": 1,
+          "mismatch": 1,
+          "turn_limit": 6
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 2,
+        "submitted_changed": 2,
+        "submitted_changed_scored": 2,
+        "targeted": 6,
+        "terminal": {
+          "submitted": 2,
+          "turn_limit": 6
+        },
+        "tokens": 818
+      },
+      "dev sft-17 12 masked": {
+        "actions": 92,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 2,
+          "regressions": 2,
+          "repairs": 1,
+          "unresolved": 19
+        },
+        "commands": {
+          "candidate_exit": 7,
+          "edited": 20,
+          "executed": 9,
+          "invalid": 26,
+          "read": 28,
+          "submitted": 2
+        },
+        "edited": 6,
+        "first_valid": 8,
+        "invalid": 26,
+        "invalid_share": 0.2826086956521739,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 3,
+        "recoveries": 3,
+        "recovery_opportunities": 22,
+        "results": {
+          "candidate_exit": 1,
+          "mismatch": 1,
+          "turn_limit": 6
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 2,
+        "submitted_changed": 2,
+        "submitted_changed_scored": 2,
+        "targeted": 6,
+        "terminal": {
+          "submitted": 2,
+          "turn_limit": 6
+        },
+        "tokens": 818
+      },
+      "dev sft-17 24 free": {
+        "actions": 170,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 4,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 20
+        },
+        "commands": {
+          "candidate_exit": 23,
+          "edited": 25,
+          "executed": 9,
+          "invalid": 75,
+          "read": 32,
+          "submitted": 6
+        },
+        "edited": 5,
+        "first_valid": 8,
+        "invalid": 75,
+        "invalid_share": 0.4411764705882353,
+        "issued": 8,
+        "median_turns": 21.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 5,
+        "recoveries": 5,
+        "recovery_opportunities": 73,
+        "results": {
+          "candidate_exit": 5,
+          "mismatch": 1,
+          "turn_limit": 2
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 6,
+        "submitted_changed": 5,
+        "submitted_changed_scored": 5,
+        "targeted": 5,
+        "terminal": {
+          "submitted": 6,
+          "turn_limit": 2
+        },
+        "tokens": 1439
+      },
+      "dev sft-17 24 masked": {
+        "actions": 162,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 40,
+          "edited": 38,
+          "executed": 8,
+          "invalid": 34,
+          "read": 37,
+          "submitted": 5
+        },
+        "edited": 7,
+        "first_valid": 8,
+        "invalid": 34,
+        "invalid_share": 0.20987654320987653,
+        "issued": 8,
+        "median_turns": 18.5,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 3,
+        "recoveries": 3,
+        "recovery_opportunities": 33,
+        "results": {
+          "candidate_exit": 5,
+          "turn_limit": 3
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 5,
+        "submitted_changed": 5,
+        "submitted_changed_scored": 5,
+        "targeted": 7,
+        "terminal": {
+          "submitted": 5,
+          "turn_limit": 3
+        },
+        "tokens": 1210
+      },
+      "dev sft-29 12 free": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 9,
+          "edited": 23,
+          "executed": 8,
+          "invalid": 28,
+          "read": 28
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 28,
+        "invalid_share": 0.2916666666666667,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 0,
+        "recoveries": 0,
+        "recovery_opportunities": 22,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 6,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 798
+      },
+      "dev sft-29 12 masked": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 10,
+          "edited": 24,
+          "executed": 9,
+          "invalid": 25,
+          "read": 28
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 25,
+        "invalid_share": 0.2604166666666667,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 1,
+        "recoveries": 1,
+        "recovery_opportunities": 19,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 6,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 775
+      },
+      "dev sft-29 24 free": {
+        "actions": 190,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 2,
+          "regressions": 3,
+          "repairs": 1,
+          "unresolved": 18
+        },
+        "commands": {
+          "candidate_exit": 12,
+          "edited": 30,
+          "executed": 11,
+          "invalid": 101,
+          "read": 35,
+          "submitted": 1
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 101,
+        "invalid_share": 0.531578947368421,
+        "issued": 8,
+        "median_turns": 24.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 4,
+        "recoveries": 5,
+        "recovery_opportunities": 96,
+        "results": {
+          "mismatch": 1,
+          "turn_limit": 7
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 1,
+        "submitted_changed": 1,
+        "submitted_changed_scored": 1,
+        "targeted": 8,
+        "terminal": {
+          "submitted": 1,
+          "turn_limit": 7
+        },
+        "tokens": 2043
+      },
+      "dev sft-29 24 masked": {
+        "actions": 190,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 2,
+          "regressions": 3,
+          "repairs": 1,
+          "unresolved": 18
+        },
+        "commands": {
+          "candidate_exit": 20,
+          "edited": 36,
+          "executed": 11,
+          "invalid": 84,
+          "read": 37,
+          "submitted": 2
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 84,
+        "invalid_share": 0.4421052631578947,
+        "issued": 8,
+        "median_turns": 24.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 4,
+        "recoveries": 5,
+        "recovery_opportunities": 80,
+        "results": {
+          "candidate_exit": 1,
+          "mismatch": 1,
+          "turn_limit": 6
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 2,
+        "submitted_changed": 2,
+        "submitted_changed_scored": 2,
+        "targeted": 8,
+        "terminal": {
+          "submitted": 2,
+          "turn_limit": 6
+        },
+        "tokens": 1942
+      },
+      "dev sft-43 12 free": {
+        "actions": 95,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 3,
+          "regressions": 1,
+          "repairs": 1,
+          "unresolved": 19
+        },
+        "commands": {
+          "candidate_exit": 11,
+          "edited": 30,
+          "executed": 9,
+          "invalid": 10,
+          "read": 34,
+          "submitted": 1
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 10,
+        "invalid_share": 0.10526315789473684,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 2,
+        "recoveries": 2,
+        "recovery_opportunities": 6,
+        "results": {
+          "mismatch": 1,
+          "turn_limit": 7
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 1,
+        "submitted_changed": 1,
+        "submitted_changed_scored": 1,
+        "targeted": 5,
+        "terminal": {
+          "submitted": 1,
+          "turn_limit": 7
+        },
+        "tokens": 917
+      },
+      "dev sft-43 12 masked": {
+        "actions": 95,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 3,
+          "regressions": 1,
+          "repairs": 1,
+          "unresolved": 19
+        },
+        "commands": {
+          "candidate_exit": 11,
+          "edited": 30,
+          "executed": 9,
+          "invalid": 10,
+          "read": 34,
+          "submitted": 1
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 10,
+        "invalid_share": 0.10526315789473684,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 2,
+        "recoveries": 2,
+        "recovery_opportunities": 6,
+        "results": {
+          "mismatch": 1,
+          "turn_limit": 7
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 1,
+        "submitted_changed": 1,
+        "submitted_changed_scored": 1,
+        "targeted": 5,
+        "terminal": {
+          "submitted": 1,
+          "turn_limit": 7
+        },
+        "tokens": 917
+      },
+      "dev sft-43 24 free": {
+        "actions": 188,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 1,
+        "cases": {
+          "intact": 3,
+          "regressions": 1,
+          "repairs": 1,
+          "unresolved": 19
+        },
+        "commands": {
+          "candidate_exit": 13,
+          "edited": 47,
+          "executed": 17,
+          "invalid": 53,
+          "read": 57,
+          "submitted": 1
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 53,
+        "invalid_share": 0.28191489361702127,
+        "issued": 8,
+        "median_turns": 24.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 7,
+        "recoveries": 14,
+        "recovery_opportunities": 49,
+        "results": {
+          "mismatch": 1,
+          "turn_limit": 7
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 1,
+        "submitted_changed": 1,
+        "submitted_changed_scored": 1,
+        "targeted": 5,
+        "terminal": {
+          "submitted": 1,
+          "turn_limit": 7
+        },
+        "tokens": 2022
+      },
+      "dev sft-43 24 masked": {
+        "actions": 185,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 3,
+          "regressions": 1,
+          "repairs": 1,
+          "unresolved": 19
+        },
+        "commands": {
+          "candidate_exit": 22,
+          "edited": 46,
+          "executed": 17,
+          "invalid": 47,
+          "read": 51,
+          "submitted": 2
+        },
+        "edited": 8,
+        "first_valid": 8,
+        "invalid": 47,
+        "invalid_share": 0.25405405405405407,
+        "issued": 8,
+        "median_turns": 24.0,
+        "nulls": 0,
+        "panels": 1,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 4,
+        "recoveries": 8,
+        "recovery_opportunities": 45,
+        "results": {
+          "candidate_exit": 1,
+          "mismatch": 1,
+          "turn_limit": 6
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 2,
+        "submitted_changed": 2,
+        "submitted_changed_scored": 2,
+        "targeted": 5,
+        "terminal": {
+          "submitted": 2,
+          "turn_limit": 6
+        },
+        "tokens": 1759
+      },
+      "test base": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 2,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 1,
+          "diff": 1,
+          "edited": 19,
+          "invalid": 68,
+          "read": 4,
+          "searched": 2,
+          "submitted": 1
+        },
+        "edited": 4,
+        "first_valid": 2,
+        "invalid": 68,
+        "invalid_share": 0.7083333333333334,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 0,
+        "read": 4,
+        "recovered_episodes": 3,
+        "recoveries": 5,
+        "recovery_opportunities": 62,
+        "results": {
+          "candidate_exit": 1,
+          "turn_limit": 7
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 1,
+        "submitted_changed": 1,
+        "submitted_changed_scored": 1,
+        "targeted": 1,
+        "terminal": {
+          "submitted": 1,
+          "turn_limit": 7
+        },
+        "tokens": 4006
+      },
+      "test sft-17": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 10,
+          "edited": 24,
+          "executed": 8,
+          "invalid": 26,
+          "read": 28
+        },
+        "edited": 7,
+        "first_valid": 8,
+        "invalid": 26,
+        "invalid_share": 0.2708333333333333,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 2,
+        "recoveries": 4,
+        "recovery_opportunities": 22,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 4,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 975
+      },
+      "test sft-29": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 8,
+          "edited": 23,
+          "executed": 8,
+          "invalid": 28,
+          "read": 29
+        },
+        "edited": 7,
+        "first_valid": 8,
+        "invalid": 28,
+        "invalid_share": 0.2916666666666667,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 3,
+        "recoveries": 4,
+        "recovery_opportunities": 20,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 4,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 1128
+      },
+      "test sft-43": {
+        "actions": 96,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 7,
+          "edited": 21,
+          "executed": 8,
+          "invalid": 32,
+          "read": 28
+        },
+        "edited": 7,
+        "first_valid": 8,
+        "invalid": 32,
+        "invalid_share": 0.3333333333333333,
+        "issued": 8,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 8,
+        "read": 8,
+        "recovered_episodes": 5,
+        "recoveries": 6,
+        "recovery_opportunities": 26,
+        "results": {
+          "turn_limit": 8
+        },
+        "scored": 8,
+        "solved": 0,
+        "submitted": 0,
+        "submitted_changed": 0,
+        "submitted_changed_scored": 0,
+        "targeted": 6,
+        "terminal": {
+          "turn_limit": 8
+        },
+        "tokens": 1204
+      }
+    },
+    "episodes": 169,
+    "paired": {
+      "clock 1200 minus 300": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        }
+      },
+      "clock 600 minus 300": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 3,
+              "ties": 3,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 3,
+          "ties": 3,
+          "wins": 0
+        }
+      },
+      "grammar base 12": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            -0.375,
+            -0.375
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                -0.375,
+                -0.375
+              ],
+              "delta": -0.375,
+              "losses": 3,
+              "n": 8,
+              "ties": 5,
+              "wins": 0
+            }
+          },
+          "delta": -0.375,
+          "losses": 3,
+          "n": 8,
+          "ties": 5,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "grammar base 24": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            -0.5,
+            -0.5
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                -0.5,
+                -0.5
+              ],
+              "delta": -0.5,
+              "losses": 4,
+              "n": 8,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": -0.5,
+          "losses": 4,
+          "n": 8,
+          "ties": 4,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "grammar sft-17 12": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "grammar sft-17 24": {
+        "edited": {
+          "bounds": [
+            0.25,
+            0.25
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 0,
+              "n": 8,
+              "ties": 6,
+              "wins": 2
+            }
+          },
+          "delta": 0.25,
+          "losses": 0,
+          "n": 8,
+          "ties": 6,
+          "wins": 2
+        },
+        "ever_recovered": {
+          "bounds": [
+            -0.25,
+            -0.25
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                -0.25,
+                -0.25
+              ],
+              "delta": -0.25,
+              "losses": 2,
+              "n": 8,
+              "ties": 6,
+              "wins": 0
+            }
+          },
+          "delta": -0.25,
+          "losses": 2,
+          "n": 8,
+          "ties": 6,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                -0.125,
+                -0.125
+              ],
+              "delta": -0.125,
+              "losses": 2,
+              "n": 8,
+              "ties": 5,
+              "wins": 1
+            }
+          },
+          "delta": -0.125,
+          "losses": 2,
+          "n": 8,
+          "ties": 5,
+          "wins": 1
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 2,
+              "n": 8,
+              "ties": 4,
+              "wins": 2
+            }
+          },
+          "delta": 0,
+          "losses": 2,
+          "n": 8,
+          "ties": 4,
+          "wins": 2
+        }
+      },
+      "grammar sft-29 12": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "grammar sft-29 24": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        },
+        "submitted_changed": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        }
+      },
+      "grammar sft-43 12": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "grammar sft-43 24": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            -0.375,
+            -0.375
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                -0.375,
+                -0.375
+              ],
+              "delta": -0.375,
+              "losses": 3,
+              "n": 8,
+              "ties": 5,
+              "wins": 0
+            }
+          },
+          "delta": -0.375,
+          "losses": 3,
+          "n": 8,
+          "ties": 5,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        },
+        "submitted_changed": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        }
+      },
+      "horizon base free": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "horizon base masked": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                -0.125,
+                -0.125
+              ],
+              "delta": -0.125,
+              "losses": 1,
+              "n": 8,
+              "ties": 7,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        }
+      },
+      "horizon sft-17 free": {
+        "edited": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                -0.125,
+                -0.125
+              ],
+              "delta": -0.125,
+              "losses": 1,
+              "n": 8,
+              "ties": 7,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.25,
+            0.25
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 1,
+              "n": 8,
+              "ties": 4,
+              "wins": 3
+            }
+          },
+          "delta": 0.25,
+          "losses": 1,
+          "n": 8,
+          "ties": 4,
+          "wins": 3
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0.5,
+            0.5
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.5,
+                0.5
+              ],
+              "delta": 0.5,
+              "losses": 0,
+              "n": 8,
+              "ties": 4,
+              "wins": 4
+            }
+          },
+          "delta": 0.5,
+          "losses": 0,
+          "n": 8,
+          "ties": 4,
+          "wins": 4
+        },
+        "submitted_changed": {
+          "bounds": [
+            0.375,
+            0.375
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.375,
+                0.375
+              ],
+              "delta": 0.375,
+              "losses": 0,
+              "n": 8,
+              "ties": 5,
+              "wins": 3
+            }
+          },
+          "delta": 0.375,
+          "losses": 0,
+          "n": 8,
+          "ties": 5,
+          "wins": 3
+        }
+      },
+      "horizon sft-17 masked": {
+        "edited": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        },
+        "ever_recovered": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 2,
+              "n": 8,
+              "ties": 4,
+              "wins": 2
+            }
+          },
+          "delta": 0,
+          "losses": 2,
+          "n": 8,
+          "ties": 4,
+          "wins": 2
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0.375,
+            0.375
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.375,
+                0.375
+              ],
+              "delta": 0.375,
+              "losses": 1,
+              "n": 8,
+              "ties": 3,
+              "wins": 4
+            }
+          },
+          "delta": 0.375,
+          "losses": 1,
+          "n": 8,
+          "ties": 3,
+          "wins": 4
+        },
+        "submitted_changed": {
+          "bounds": [
+            0.375,
+            0.375
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.375,
+                0.375
+              ],
+              "delta": 0.375,
+              "losses": 1,
+              "n": 8,
+              "ties": 3,
+              "wins": 4
+            }
+          },
+          "delta": 0.375,
+          "losses": 1,
+          "n": 8,
+          "ties": 3,
+          "wins": 4
+        }
+      },
+      "horizon sft-29 free": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.5,
+            0.5
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.5,
+                0.5
+              ],
+              "delta": 0.5,
+              "losses": 0,
+              "n": 8,
+              "ties": 4,
+              "wins": 4
+            }
+          },
+          "delta": 0.5,
+          "losses": 0,
+          "n": 8,
+          "ties": 4,
+          "wins": 4
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        },
+        "submitted_changed": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 0,
+              "n": 8,
+              "ties": 7,
+              "wins": 1
+            }
+          },
+          "delta": 0.125,
+          "losses": 0,
+          "n": 8,
+          "ties": 7,
+          "wins": 1
+        }
+      },
+      "horizon sft-29 masked": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.375,
+            0.375
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.375,
+                0.375
+              ],
+              "delta": 0.375,
+              "losses": 0,
+              "n": 8,
+              "ties": 5,
+              "wins": 3
+            }
+          },
+          "delta": 0.375,
+          "losses": 0,
+          "n": 8,
+          "ties": 5,
+          "wins": 3
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0.25,
+            0.25
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 0,
+              "n": 8,
+              "ties": 6,
+              "wins": 2
+            }
+          },
+          "delta": 0.25,
+          "losses": 0,
+          "n": 8,
+          "ties": 6,
+          "wins": 2
+        },
+        "submitted_changed": {
+          "bounds": [
+            0.25,
+            0.25
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 0,
+              "n": 8,
+              "ties": 6,
+              "wins": 2
+            }
+          },
+          "delta": 0.25,
+          "losses": 0,
+          "n": 8,
+          "ties": 6,
+          "wins": 2
+        }
+      },
+      "horizon sft-43 free": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.625,
+            0.625
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.625,
+                0.625
+              ],
+              "delta": 0.625,
+              "losses": 1,
+              "n": 8,
+              "ties": 1,
+              "wins": 6
+            }
+          },
+          "delta": 0.625,
+          "losses": 1,
+          "n": 8,
+          "ties": 1,
+          "wins": 6
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 1,
+              "n": 8,
+              "ties": 6,
+              "wins": 1
+            }
+          },
+          "delta": 0,
+          "losses": 1,
+          "n": 8,
+          "ties": 6,
+          "wins": 1
+        },
+        "submitted_changed": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 1,
+              "n": 8,
+              "ties": 6,
+              "wins": 1
+            }
+          },
+          "delta": 0,
+          "losses": 1,
+          "n": 8,
+          "ties": 6,
+          "wins": 1
+        }
+      },
+      "horizon sft-43 masked": {
+        "edited": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.25,
+            0.25
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 1,
+              "n": 8,
+              "ties": 4,
+              "wins": 3
+            }
+          },
+          "delta": 0.25,
+          "losses": 1,
+          "n": 8,
+          "ties": 4,
+          "wins": 3
+        },
+        "first_valid": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 8,
+              "ties": 8,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 1,
+              "n": 8,
+              "ties": 5,
+              "wins": 2
+            }
+          },
+          "delta": 0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 5,
+          "wins": 2
+        },
+        "submitted_changed": {
+          "bounds": [
+            0.125,
+            0.125
+          ],
+          "by_family": {
+            "inventory": {
+              "bounds": [
+                0.125,
+                0.125
+              ],
+              "delta": 0.125,
+              "losses": 1,
+              "n": 8,
+              "ties": 5,
+              "wins": 2
+            }
+          },
+          "delta": 0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 5,
+          "wins": 2
+        }
+      },
+      "test sft-17 minus base": {
+        "edited": {
+          "bounds": [
+            0.375,
+            0.375
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0.75,
+                0.75
+              ],
+              "delta": 0.75,
+              "losses": 0,
+              "n": 4,
+              "ties": 1,
+              "wins": 3
+            }
+          },
+          "delta": 0.375,
+          "losses": 0,
+          "n": 8,
+          "ties": 5,
+          "wins": 3
+        },
+        "ever_recovered": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.5,
+                -0.5
+              ],
+              "delta": -0.5,
+              "losses": 2,
+              "n": 4,
+              "ties": 2,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 0,
+              "n": 4,
+              "ties": 3,
+              "wins": 1
+            }
+          },
+          "delta": -0.125,
+          "losses": 2,
+          "n": 8,
+          "ties": 5,
+          "wins": 1
+        },
+        "first_valid": {
+          "bounds": [
+            0.75,
+            0.75
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0.5,
+                0.5
+              ],
+              "delta": 0.5,
+              "losses": 0,
+              "n": 4,
+              "ties": 2,
+              "wins": 2
+            },
+            "workflow": {
+              "bounds": [
+                1,
+                1
+              ],
+              "delta": 1,
+              "losses": 0,
+              "n": 4,
+              "ties": 0,
+              "wins": 4
+            }
+          },
+          "delta": 0.75,
+          "losses": 0,
+          "n": 8,
+          "ties": 2,
+          "wins": 6
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.25,
+                -0.25
+              ],
+              "delta": -0.25,
+              "losses": 1,
+              "n": 4,
+              "ties": 3,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.25,
+                -0.25
+              ],
+              "delta": -0.25,
+              "losses": 1,
+              "n": 4,
+              "ties": 3,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        }
+      },
+      "test sft-29 minus base": {
+        "edited": {
+          "bounds": [
+            0.375,
+            0.375
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0.75,
+                0.75
+              ],
+              "delta": 0.75,
+              "losses": 0,
+              "n": 4,
+              "ties": 1,
+              "wins": 3
+            }
+          },
+          "delta": 0.375,
+          "losses": 0,
+          "n": 8,
+          "ties": 5,
+          "wins": 3
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.5,
+                -0.5
+              ],
+              "delta": -0.5,
+              "losses": 2,
+              "n": 4,
+              "ties": 2,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0.5,
+                0.5
+              ],
+              "delta": 0.5,
+              "losses": 0,
+              "n": 4,
+              "ties": 2,
+              "wins": 2
+            }
+          },
+          "delta": 0.0,
+          "losses": 2,
+          "n": 8,
+          "ties": 4,
+          "wins": 2
+        },
+        "first_valid": {
+          "bounds": [
+            0.75,
+            0.75
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0.5,
+                0.5
+              ],
+              "delta": 0.5,
+              "losses": 0,
+              "n": 4,
+              "ties": 2,
+              "wins": 2
+            },
+            "workflow": {
+              "bounds": [
+                1,
+                1
+              ],
+              "delta": 1,
+              "losses": 0,
+              "n": 4,
+              "ties": 0,
+              "wins": 4
+            }
+          },
+          "delta": 0.75,
+          "losses": 0,
+          "n": 8,
+          "ties": 2,
+          "wins": 6
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.25,
+                -0.25
+              ],
+              "delta": -0.25,
+              "losses": 1,
+              "n": 4,
+              "ties": 3,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.25,
+                -0.25
+              ],
+              "delta": -0.25,
+              "losses": 1,
+              "n": 4,
+              "ties": 3,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        }
+      },
+      "test sft-43 minus base": {
+        "edited": {
+          "bounds": [
+            0.375,
+            0.375
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0.75,
+                0.75
+              ],
+              "delta": 0.75,
+              "losses": 0,
+              "n": 4,
+              "ties": 1,
+              "wins": 3
+            }
+          },
+          "delta": 0.375,
+          "losses": 0,
+          "n": 8,
+          "ties": 5,
+          "wins": 3
+        },
+        "ever_recovered": {
+          "bounds": [
+            0.25,
+            0.25
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 0,
+              "n": 4,
+              "ties": 3,
+              "wins": 1
+            },
+            "workflow": {
+              "bounds": [
+                0.25,
+                0.25
+              ],
+              "delta": 0.25,
+              "losses": 0,
+              "n": 4,
+              "ties": 3,
+              "wins": 1
+            }
+          },
+          "delta": 0.25,
+          "losses": 0,
+          "n": 8,
+          "ties": 6,
+          "wins": 2
+        },
+        "first_valid": {
+          "bounds": [
+            0.75,
+            0.75
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0.5,
+                0.5
+              ],
+              "delta": 0.5,
+              "losses": 0,
+              "n": 4,
+              "ties": 2,
+              "wins": 2
+            },
+            "workflow": {
+              "bounds": [
+                1,
+                1
+              ],
+              "delta": 1,
+              "losses": 0,
+              "n": 4,
+              "ties": 0,
+              "wins": 4
+            }
+          },
+          "delta": 0.75,
+          "losses": 0,
+          "n": 8,
+          "ties": 2,
+          "wins": 6
+        },
+        "reward": {
+          "bounds": [
+            0,
+            0
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": 0,
+          "losses": 0,
+          "n": 8,
+          "ties": 8,
+          "wins": 0
+        },
+        "submitted": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.25,
+                -0.25
+              ],
+              "delta": -0.25,
+              "losses": 1,
+              "n": 4,
+              "ties": 3,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        },
+        "submitted_changed": {
+          "bounds": [
+            -0.125,
+            -0.125
+          ],
+          "by_family": {
+            "cache": {
+              "bounds": [
+                -0.25,
+                -0.25
+              ],
+              "delta": -0.25,
+              "losses": 1,
+              "n": 4,
+              "ties": 3,
+              "wins": 0
+            },
+            "workflow": {
+              "bounds": [
+                0,
+                0
+              ],
+              "delta": 0,
+              "losses": 0,
+              "n": 4,
+              "ties": 4,
+              "wins": 0
+            }
+          },
+          "delta": -0.125,
+          "losses": 1,
+          "n": 8,
+          "ties": 7,
+          "wins": 0
+        }
+      }
+    },
+    "seed_variation": {
+      "edited": {
+        "deltas": [
+          0.375,
+          0.375,
+          0.375
+        ],
+        "high": 0.375,
+        "low": 0.375,
+        "mean": 0.375
+      },
+      "reward": {
+        "deltas": [
+          0,
+          0,
+          0
+        ],
+        "high": 0,
+        "low": 0,
+        "mean": 0
+      },
+      "submitted_changed": {
+        "deltas": [
+          -0.125,
+          -0.125,
+          -0.125
+        ],
+        "high": -0.125,
+        "low": -0.125,
+        "mean": -0.125
+      }
+    },
+    "summary": {
+      "clock": {
+        "actions": 192,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 0,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 54,
+          "edited": 45,
+          "executed": 9,
+          "invalid": 30,
+          "read": 48,
+          "submitted": 6
+        },
+        "edited": 9,
+        "first_valid": 9,
+        "invalid": 30,
+        "invalid_share": 0.15625,
+        "issued": 9,
+        "median_turns": 21,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 9,
+        "read": 9,
+        "recovered_episodes": 0,
+        "recoveries": 0,
+        "recovery_opportunities": 27,
+        "results": {
+          "candidate_exit": 6,
+          "turn_limit": 3
+        },
+        "scored": 9,
+        "solved": 0,
+        "submitted": 6,
+        "submitted_changed": 6,
+        "submitted_changed_scored": 6,
+        "targeted": 9,
+        "terminal": {
+          "submitted": 6,
+          "turn_limit": 3
+        },
+        "tokens": 1713
+      },
+      "dev": {
+        "actions": 2227,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 9,
+        "cases": {
+          "intact": 24,
+          "regressions": 14,
+          "repairs": 8,
+          "unresolved": 170
+        },
+        "commands": {
+          "candidate_exit": 232,
+          "edited": 600,
+          "executed": 126,
+          "invalid": 770,
+          "read": 463,
+          "searched": 13,
+          "submitted": 23
+        },
+        "edited": 120,
+        "first_valid": 128,
+        "invalid": 770,
+        "invalid_share": 0.345756623259991,
+        "issued": 128,
+        "median_turns": 14.5,
+        "nulls": 0,
+        "panels": 9,
+        "pass1": 0.0,
+        "public_test": 96,
+        "read": 118,
+        "recovered_episodes": 59,
+        "recoveries": 85,
+        "recovery_opportunities": 705,
+        "results": {
+          "candidate_exit": 14,
+          "mismatch": 9,
+          "turn_limit": 105
+        },
+        "scored": 128,
+        "solved": 0,
+        "submitted": 23,
+        "submitted_changed": 22,
+        "submitted_changed_scored": 22,
+        "targeted": 72,
+        "terminal": {
+          "submitted": 23,
+          "turn_limit": 105
+        },
+        "tokens": 29402
+      },
+      "test": {
+        "actions": 384,
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "caps": 2,
+        "cases": {
+          "intact": 0,
+          "regressions": 0,
+          "repairs": 0,
+          "unresolved": 0
+        },
+        "commands": {
+          "candidate_exit": 26,
+          "diff": 1,
+          "edited": 87,
+          "executed": 24,
+          "invalid": 154,
+          "read": 89,
+          "searched": 2,
+          "submitted": 1
+        },
+        "edited": 25,
+        "first_valid": 26,
+        "invalid": 154,
+        "invalid_share": 0.4010416666666667,
+        "issued": 32,
+        "median_turns": 12.0,
+        "nulls": 0,
+        "panels": 0,
+        "pass1": 0.0,
+        "public_test": 24,
+        "read": 28,
+        "recovered_episodes": 13,
+        "recoveries": 19,
+        "recovery_opportunities": 130,
+        "results": {
+          "candidate_exit": 1,
+          "turn_limit": 31
+        },
+        "scored": 32,
+        "solved": 0,
+        "submitted": 1,
+        "submitted_changed": 1,
+        "submitted_changed_scored": 1,
+        "targeted": 15,
+        "terminal": {
+          "submitted": 1,
+          "turn_limit": 31
+        },
+        "tokens": 7313
+      }
+    },
+    "test_families": {
+      "test base": {
+        "cache": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 2,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "candidate_exit": 1,
+            "diff": 1,
+            "edited": 19,
+            "invalid": 20,
+            "read": 4,
+            "searched": 2,
+            "submitted": 1
+          },
+          "edited": 4,
+          "first_valid": 2,
+          "invalid": 20,
+          "invalid_share": 0.4166666666666667,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 0,
+          "read": 4,
+          "recovered_episodes": 3,
+          "recoveries": 5,
+          "recovery_opportunities": 18,
+          "results": {
+            "candidate_exit": 1,
+            "turn_limit": 3
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 1,
+          "submitted_changed": 1,
+          "submitted_changed_scored": 1,
+          "targeted": 1,
+          "terminal": {
+            "submitted": 1,
+            "turn_limit": 3
+          },
+          "tokens": 958
+        },
+        "workflow": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 0,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "invalid": 48
+          },
+          "edited": 0,
+          "first_valid": 0,
+          "invalid": 48,
+          "invalid_share": 1.0,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 0,
+          "read": 0,
+          "recovered_episodes": 0,
+          "recoveries": 0,
+          "recovery_opportunities": 44,
+          "results": {
+            "turn_limit": 4
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "submitted_changed_scored": 0,
+          "targeted": 0,
+          "terminal": {
+            "turn_limit": 4
+          },
+          "tokens": 3048
+        }
+      },
+      "test sft-17": {
+        "cache": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 0,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "candidate_exit": 8,
+            "edited": 17,
+            "executed": 4,
+            "invalid": 3,
+            "read": 16
+          },
+          "edited": 4,
+          "first_valid": 4,
+          "invalid": 3,
+          "invalid_share": 0.0625,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 4,
+          "read": 4,
+          "recovered_episodes": 1,
+          "recoveries": 2,
+          "recovery_opportunities": 2,
+          "results": {
+            "turn_limit": 4
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "submitted_changed_scored": 0,
+          "targeted": 3,
+          "terminal": {
+            "turn_limit": 4
+          },
+          "tokens": 411
+        },
+        "workflow": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 0,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "candidate_exit": 2,
+            "edited": 7,
+            "executed": 4,
+            "invalid": 23,
+            "read": 12
+          },
+          "edited": 3,
+          "first_valid": 4,
+          "invalid": 23,
+          "invalid_share": 0.4791666666666667,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 4,
+          "read": 4,
+          "recovered_episodes": 1,
+          "recoveries": 2,
+          "recovery_opportunities": 20,
+          "results": {
+            "turn_limit": 4
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "submitted_changed_scored": 0,
+          "targeted": 1,
+          "terminal": {
+            "turn_limit": 4
+          },
+          "tokens": 564
+        }
+      },
+      "test sft-29": {
+        "cache": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 0,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "candidate_exit": 5,
+            "edited": 13,
+            "executed": 4,
+            "invalid": 10,
+            "read": 16
+          },
+          "edited": 4,
+          "first_valid": 4,
+          "invalid": 10,
+          "invalid_share": 0.20833333333333334,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 4,
+          "read": 4,
+          "recovered_episodes": 1,
+          "recoveries": 2,
+          "recovery_opportunities": 6,
+          "results": {
+            "turn_limit": 4
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "submitted_changed_scored": 0,
+          "targeted": 3,
+          "terminal": {
+            "turn_limit": 4
+          },
+          "tokens": 410
+        },
+        "workflow": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 0,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "candidate_exit": 3,
+            "edited": 10,
+            "executed": 4,
+            "invalid": 18,
+            "read": 13
+          },
+          "edited": 3,
+          "first_valid": 4,
+          "invalid": 18,
+          "invalid_share": 0.375,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 4,
+          "read": 4,
+          "recovered_episodes": 2,
+          "recoveries": 2,
+          "recovery_opportunities": 14,
+          "results": {
+            "turn_limit": 4
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "submitted_changed_scored": 0,
+          "targeted": 1,
+          "terminal": {
+            "turn_limit": 4
+          },
+          "tokens": 718
+        }
+      },
+      "test sft-43": {
+        "cache": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 0,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "candidate_exit": 3,
+            "edited": 10,
+            "executed": 4,
+            "invalid": 17,
+            "read": 14
+          },
+          "edited": 4,
+          "first_valid": 4,
+          "invalid": 17,
+          "invalid_share": 0.3541666666666667,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 4,
+          "read": 4,
+          "recovered_episodes": 4,
+          "recoveries": 5,
+          "recovery_opportunities": 14,
+          "results": {
+            "turn_limit": 4
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "submitted_changed_scored": 0,
+          "targeted": 3,
+          "terminal": {
+            "turn_limit": 4
+          },
+          "tokens": 531
+        },
+        "workflow": {
+          "actions": 48,
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "caps": 0,
+          "cases": {
+            "intact": 0,
+            "regressions": 0,
+            "repairs": 0,
+            "unresolved": 0
+          },
+          "commands": {
+            "candidate_exit": 4,
+            "edited": 11,
+            "executed": 4,
+            "invalid": 15,
+            "read": 14
+          },
+          "edited": 3,
+          "first_valid": 4,
+          "invalid": 15,
+          "invalid_share": 0.3125,
+          "issued": 4,
+          "median_turns": 12.0,
+          "nulls": 0,
+          "panels": 0,
+          "pass1": 0.0,
+          "public_test": 4,
+          "read": 4,
+          "recovered_episodes": 1,
+          "recoveries": 1,
+          "recovery_opportunities": 12,
+          "results": {
+            "turn_limit": 4
+          },
+          "scored": 4,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "submitted_changed_scored": 0,
+          "targeted": 3,
+          "terminal": {
+            "turn_limit": 4
+          },
+          "tokens": 673
+        }
+      }
+    }
+  },
+  "ticks": 864,
+  "training": [
+    {
+      "eligible": [],
+      "groups": [
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 4
+          },
+          "seconds": 20.14100000000326,
+          "solved": 0,
+          "submitted": 4,
+          "submitted_changed": 4,
+          "task": "scheduling-123"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 1,
+            "turn_limit": 3
+          },
+          "seconds": 26.29599999997299,
+          "solved": 0,
+          "submitted": 1,
+          "submitted_changed": 1,
+          "task": "scheduling-030"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 1,
+            "turn_limit": 3
+          },
+          "seconds": 20.79700000002049,
+          "solved": 0,
+          "submitted": 1,
+          "submitted_changed": 1,
+          "task": "reconciliation-108"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "turn_limit": 4
+          },
+          "seconds": 22.92200000002049,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "reconciliation-013"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 2,
+            "turn_limit": 2
+          },
+          "seconds": 19.60999999998603,
+          "solved": 0,
+          "submitted": 2,
+          "submitted_changed": 2,
+          "task": "pipeline-096"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 4
+          },
+          "seconds": 15.25,
+          "solved": 1,
+          "submitted": 4,
+          "submitted_changed": 4,
+          "task": "pipeline-112"
+        }
+      ],
+      "loss_first12": 1.9623688956101735,
+      "loss_last12": 0.056372208947626255,
+      "mixed": [
+        5
+      ],
+      "peak": 2406984704,
+      "seconds": 671.0939999999828,
+      "seed": 17,
+      "sft": "e6b9f2fc8c5b13631a33a32986b35b0d13983723c541bbba0ada2f765614f83c",
+      "tokens": 6570
+    },
+    {
+      "eligible": [],
+      "groups": [
+        {
+          "missing": 0,
+          "reason": {
+            "turn_limit": 4
+          },
+          "seconds": 23.17200000002049,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "scheduling-123"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 1,
+            "turn_limit": 3
+          },
+          "seconds": 23.405999999959022,
+          "solved": 0,
+          "submitted": 1,
+          "submitted_changed": 1,
+          "task": "scheduling-030"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "turn_limit": 4
+          },
+          "seconds": 45.43800000002375,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "reconciliation-108"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 1,
+            "turn_limit": 3
+          },
+          "seconds": 21.06199999997625,
+          "solved": 0,
+          "submitted": 1,
+          "submitted_changed": 1,
+          "task": "reconciliation-013"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 1,
+            "turn_limit": 3
+          },
+          "seconds": 33.93800000002375,
+          "solved": 0,
+          "submitted": 1,
+          "submitted_changed": 1,
+          "task": "pipeline-096"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 4
+          },
+          "seconds": 15.98499999998603,
+          "solved": 0,
+          "submitted": 4,
+          "submitted_changed": 4,
+          "task": "pipeline-112"
+        }
+      ],
+      "loss_first12": 1.8569420824448268,
+      "loss_last12": 0.06111603203074386,
+      "mixed": [],
+      "peak": 2409014272,
+      "seconds": 676.5470000000205,
+      "seed": 29,
+      "sft": "e1b04c429c475d5e001efad532e41b4889b3285cf9afbdb7566ce3db679057ea",
+      "tokens": 6570
+    },
+    {
+      "eligible": [],
+      "groups": [
+        {
+          "missing": 0,
+          "reason": {
+            "submitted": 4
+          },
+          "seconds": 97.51600000000326,
+          "solved": 0,
+          "submitted": 4,
+          "submitted_changed": 4,
+          "task": "scheduling-123"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "agent_deadline": 4
+          },
+          "seconds": 441.7179999999935,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "scheduling-030"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "agent_deadline": 4
+          },
+          "seconds": 345.6720000000205,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "reconciliation-108"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "agent_deadline": 4
+          },
+          "seconds": 353.6719999999623,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "reconciliation-013"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "agent_deadline": 4
+          },
+          "seconds": 340.6720000000205,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "pipeline-096"
+        },
+        {
+          "missing": 0,
+          "reason": {
+            "agent_deadline": 4
+          },
+          "seconds": 326.2969999999623,
+          "solved": 0,
+          "submitted": 0,
+          "submitted_changed": 0,
+          "task": "pipeline-112"
+        }
+      ],
+      "loss_first12": 2.05776509642601,
+      "loss_last12": 0.08361689644516446,
+      "mixed": [],
+      "peak": 2409014272,
+      "seconds": 677.3589999999967,
+      "seed": 43,
+      "sft": "01031140f05c348b73519a9929d6f1d456678bdc13e61a4efe797661f78ea087",
+      "tokens": 6570
+    }
+  ]
+}

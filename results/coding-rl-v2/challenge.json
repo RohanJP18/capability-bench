@@ -1,0 +1,14 @@
+{
+  "billing_quotes": 1536,
+  "discrepancies": 0,
+  "gateway_transactions": 1280,
+  "invalid_certificate_trials": 19130,
+  "n_per_family": 128,
+  "seed": 990413,
+  "valid_certificate_trials": 2630,
+  "versions": [
+    "1238b0068105b245451d13ab22d390b01a0dfd49795cc47c79742602d521ee52",
+    "a5cd1b4568ad63f046b621e8f178b0dda7cef78b4ff60ee1ca4aa830db513ac9"
+  ],
+  "workloads": "4d29a4d38e971fe1c45f205e01c78dadd741b0f903f3f31f309a1b3447479102"
+}

@@ -1,0 +1,58 @@
+{
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "torch": "2.9.1+cu128",
+  "python": "3.12.16",
+  "transformers": "4.57.3",
+  "threads": 1,
+  "grammar_sha256": "677210fa4ee478789aff462d4046d09379406d4c225c5bacab2d0c6f22330074",
+  "vocabulary": 151669,
+  "verified": {
+    "masks": 240,
+    "width": 151936,
+    "max_logp_error": 0.0,
+    "line_counts": [
+      1,
+      12,
+      1
+    ],
+    "seconds": 4.467817900003865
+  },
+  "warm_cpu": {
+    "early": {
+      "incremental": {
+        "n": 40,
+        "median_ms": 1.6051,
+        "p95_ms": 3.3868
+      },
+      "replay": {
+        "n": 40,
+        "median_ms": 1.4123999999999999,
+        "p95_ms": 5.1225
+      }
+    },
+    "late": {
+      "incremental": {
+        "n": 40,
+        "median_ms": 1.29765,
+        "p95_ms": 3.4746
+      },
+      "replay": {
+        "n": 40,
+        "median_ms": 3.8909,
+        "p95_ms": 8.9074
+      }
+    },
+    "build": {
+      "n": 5,
+      "median_ms": 0.2249,
+      "p95_ms": 184.0868
+    },
+    "tables_and_first_mask": {
+      "n": 5,
+      "median_ms": 2.6183,
+      "p95_ms": 3.5815
+    },
+    "positions": 160,
+    "table_bytes": 1241722
+  }
+}

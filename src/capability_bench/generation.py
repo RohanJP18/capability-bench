@@ -8,12 +8,13 @@ from pathlib import Path
 
 import yaml
 
-from .families import commitments, constraints, state_tracking, transforms
+from .families import commitments, constraints, planning, state_tracking, transforms
 from .oracles.cache import cached
 from .probes import Ordered, Plan, Probe, State
 from .randomness import canonical_json, derive_seed, digest
 
 REGISTRY = {
+    "planning": planning.generate,
     "allocation": constraints.cycles,
     "commitment": commitments.generate,
     "state": state_tracking.generate,
@@ -40,6 +41,8 @@ def encode(value):
 
 
 def describe(d):
+    if d.kind == "planning":
+        return dict(recipes=len(d.recipes), budget=d.budget, goals=len(d.goals))
     if isinstance(d, State):
         gaps = state_tracking.distances(d)
         return {"refs": len(gaps), "fraction": len(gaps) / len(d.operations), "distances": gaps}
@@ -84,6 +87,8 @@ def describe(d):
 
 
 def structure(d):
+    if d.kind == "planning":
+        return planning.structure(d.public())
     if isinstance(d, Ordered):
         return digest([d.kind, len(d.graph.projects), describe(d)["distance"], d.reversible])
     if isinstance(d, State):
@@ -140,7 +145,11 @@ def candidates(plan: Plan, cap=64):
                     yield key, str(exc), None
                     continue
                 group = structure(base)
-                d, _, _ = transforms.rename(base, derive_seed(seed, "presentation"))
+                d = (
+                    base
+                    if base.kind == "planning"
+                    else transforms.rename(base, derive_seed(seed, "presentation"))[0]
+                )
                 yield key, "candidate", Probe(config=c, seed=seed, lineage_id=group, data=d)
                 break
 

@@ -1,0 +1,18 @@
+{
+  "scope": "Specific Labs coding RL V2 local run only",
+  "cohort": 271828,
+  "date": "2026-12-19",
+  "provider_calls": 0,
+  "training_updates": 0,
+  "modal_jobs": 0,
+  "openrouter_usd": 0,
+  "modal_usd": 0,
+  "other_model_api_usd": 0,
+  "paid_external_total_usd": 0,
+  "local_finalist_harbor_trials": 6,
+  "local_finalist_retry_count": 0,
+  "local_finalist_cli_seconds": 144.407,
+  "excluded_from_pricing": ["developer workstation", "electricity", "authoring time", "local harness development probes", "prior V1 work"],
+  "live_budget_authorized_for_this_release_usd": 0,
+  "next_gate": "Obtain a distinct authorization, valid access, exact model route and enforceable budget before remote execution."
+}

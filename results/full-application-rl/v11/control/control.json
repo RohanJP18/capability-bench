@@ -1,0 +1,251 @@
+{
+  "scope": "synthetic CPU control",
+  "torch": "2.9.1+cu128",
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "python": "3.12.16",
+  "synthetic": {
+    "seed": 43,
+    "temperature": 0.8,
+    "support": [
+      [
+        true,
+        true,
+        false
+      ],
+      [
+        false,
+        false,
+        true
+      ]
+    ],
+    "target": 0,
+    "draws": [
+      {
+        "task": "left",
+        "slot": 0,
+        "labels": [
+          1,
+          2
+        ],
+        "reward": 0,
+        "logp": -0.6931471805599453
+      },
+      {
+        "task": "left",
+        "slot": 1,
+        "labels": [
+          0,
+          2
+        ],
+        "reward": 1,
+        "logp": -0.6931471805599453
+      },
+      {
+        "task": "left",
+        "slot": 2,
+        "labels": [
+          0,
+          2
+        ],
+        "reward": 1,
+        "logp": -0.6931471805599453
+      },
+      {
+        "task": "left",
+        "slot": 3,
+        "labels": [
+          1,
+          2
+        ],
+        "reward": 0,
+        "logp": -0.6931471805599453
+      },
+      {
+        "task": "right",
+        "slot": 0,
+        "labels": [
+          1,
+          2
+        ],
+        "reward": 0,
+        "logp": -0.6931471805599453
+      },
+      {
+        "task": "right",
+        "slot": 1,
+        "labels": [
+          1,
+          2
+        ],
+        "reward": 0,
+        "logp": -0.6931471805599453
+      },
+      {
+        "task": "right",
+        "slot": 2,
+        "labels": [
+          0,
+          2
+        ],
+        "reward": 1,
+        "logp": -0.6931471805599453
+      },
+      {
+        "task": "right",
+        "slot": 3,
+        "labels": [
+          0,
+          2
+        ],
+        "reward": 1,
+        "logp": -0.6931471805599453
+      }
+    ],
+    "positive": {
+      "updated": true,
+      "before": {
+        "loss": 0.0,
+        "reward_probability": 0.5,
+        "ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "entropy": 0.6931471805599453,
+        "kl": 0.0,
+        "clip_fraction": 0.0
+      },
+      "after": {
+        "loss": -0.19999999999999996,
+        "reward_probability": 0.6513548646660542,
+        "ratios": [
+          0.6972902706678915,
+          1.3027097293321084,
+          1.3027097293321084,
+          0.6972902706678915,
+          0.6972902706678915,
+          0.6972902706678915,
+          1.3027097293321084,
+          1.3027097293321084
+        ],
+        "entropy": 0.6466038878602347,
+        "kl": 0.04654329269971055,
+        "clip_fraction": 1.0
+      },
+      "advantages": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "grad_norm": 0.8838834764831844,
+      "policy_before": "d020a413b1edfd82d0c0bd6a5ff3ebd0077ee9f380d4f23485609c8b3ac10d4c",
+      "policy_after": "5f698f99fe7f07192e0c38a606281f1264038367e7ca16063ae9ca2cf239a7ca",
+      "adapter_delta_norm": 0.3535533905932738,
+      "base_delta_norm": 0.0
+    },
+    "negative": {
+      "constant_zero": {
+        "updated": false,
+        "reason": "need two complete mixed groups"
+      },
+      "constant_one": {
+        "updated": false,
+        "reason": "need two complete mixed groups"
+      },
+      "missing": {
+        "updated": false,
+        "reason": "need two complete mixed groups"
+      },
+      "short": {
+        "updated": false,
+        "reason": "incomplete or duplicate slots"
+      },
+      "deadline": {
+        "updated": false,
+        "reason": "identity, status or behavior drift"
+      },
+      "stale": {
+        "updated": false,
+        "reason": "identity, status or behavior drift"
+      }
+    }
+  },
+  "control_seconds": 3.8688783000106923,
+  "frozen": {
+    "v9": {
+      "arms": {
+        "sft": {
+          "steps": 288,
+          "labels": 6570,
+          "eos": 960,
+          "min_labels": 55,
+          "max_labels": 80,
+          "prefix_tokens": 966378,
+          "mean_eos_weight": 0.1478084938415307,
+          "edits": 288,
+          "distinct_payloads": 19,
+          "payload_tokens": 2503,
+          "mean_payload_weight": 0.375739750507006
+        }
+      },
+      "training_lock": "bf9cd8d64c56ab6fd6e55a00d588102e970b3fb839f121281e2cb946b7003bbf",
+      "deadline_groups": 5,
+      "rewarded": 1,
+      "tokens": 5447,
+      "actions": 640,
+      "invalid": 150,
+      "reply_caps": 1,
+      "reinforcement_steps": 0,
+      "mixed_by_seed": [
+        1,
+        0,
+        0
+      ],
+      "mixed_length_range": [
+        63,
+        83
+      ]
+    },
+    "v10": {
+      "arms": {
+        "clean": {
+          "steps": 288,
+          "labels": 6532,
+          "eos": 960,
+          "min_labels": 55,
+          "max_labels": 80,
+          "prefix_tokens": 1062889,
+          "mean_eos_weight": 0.14848973466889534,
+          "edits": 288,
+          "distinct_payloads": 20,
+          "payload_tokens": 2484,
+          "mean_payload_weight": 0.37547931796789724
+        },
+        "recovery": {
+          "steps": 288,
+          "labels": 6532,
+          "eos": 960,
+          "min_labels": 55,
+          "max_labels": 80,
+          "prefix_tokens": 1037858,
+          "mean_eos_weight": 0.14848973466889534,
+          "edits": 288,
+          "distinct_payloads": 20,
+          "payload_tokens": 2484,
+          "mean_payload_weight": 0.37547931796789724
+        }
+      },
+      "training_lock": "b01bea22927b690adcabe31aa8bee14ebf62719fecac830839b7368133170ce6"
+    }
+  }
+}

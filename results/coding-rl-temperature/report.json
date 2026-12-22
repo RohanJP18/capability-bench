@@ -1,0 +1,66 @@
+{
+  "overall": {
+    "bins": [
+      32,
+      3,
+      4,
+      0,
+      1,
+      1,
+      19
+    ],
+    "complete": 60,
+    "edit_sizes": [
+      7,
+      64,
+      103,
+      154,
+      32
+    ],
+    "excluded": 0,
+    "incomplete_scored": 0,
+    "malformed": 0,
+    "mixed": 0.15,
+    "mixed_ci95": [
+      0.06666666666666667,
+      0.25
+    ],
+    "mixed_tasks": 9,
+    "mixed_wilson95": [
+      0.08097440580167876,
+      0.26114589069778193
+    ],
+    "observed_passes": 134,
+    "pass1": 0.3722222222222222,
+    "pass1_ci95": [
+      0.2611111111111111,
+      0.4861111111111111
+    ],
+    "pass_at_group": 0.4666666666666667,
+    "primary_passes": 134,
+    "primary_trials": 360,
+    "records": 360,
+    "scored": 360,
+    "tasks": 60
+  },
+  "paired": {
+    "base_mixed": 8,
+    "base_pass": 0.37570621468926557,
+    "gained": 4,
+    "lost": 3,
+    "mixed_delta": 0.01694915254237288,
+    "mixed_delta_ci": [
+      -0.06779661016949153,
+      0.1016949152542373
+    ],
+    "pairs": 59,
+    "pass_delta": -0.014124293785310736,
+    "pass_delta_ci": [
+      -0.03954802259887006,
+      0.011299435028248586
+    ],
+    "test_mixed": 9,
+    "test_pass": 0.3615819209039548
+  },
+  "spend_nano": 104160800
+}

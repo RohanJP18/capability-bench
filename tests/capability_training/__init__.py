@@ -1,0 +1,1 @@
+"""Isolated study tests."""

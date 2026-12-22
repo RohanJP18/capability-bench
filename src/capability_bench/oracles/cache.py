@@ -8,6 +8,11 @@ from .state_interpreter import execute
 
 
 def solve(data):
+    if data.kind == "planning":
+        from .planning import solve as search
+
+        result = search(data.public())
+        return {"plan": result["optimal"]} if result else None
     if isinstance(data, State):
         return execute(data)
     g = data.graph
@@ -18,6 +23,8 @@ def solve(data):
 
 
 def cached(db, task, version="matching-1/interpreter-1"):
+    if task.data.kind == "planning":
+        version = "planning-mask-1"
     settings = {"capacity": 1, "range": 99}
     key = digest([task.task_hash, version, settings])
     row = db.execute("SELECT answer FROM oracle_cache WHERE key=?", (key,)).fetchone()

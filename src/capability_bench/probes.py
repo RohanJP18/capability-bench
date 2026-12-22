@@ -62,7 +62,71 @@ class Tracking(Cell):
         return self
 
 
-Config = Annotated[Cycles | Horizon | Tracking, Field(discriminator="family")]
+class PlanningCell(Cell):
+    family: Literal["planning"] = "planning"
+    level: Literal["P1", "P2", "P3", "Q1", "Q2", "Q3"]
+
+
+CALIBRATION_LEVELS = {
+    "KLMNOP": ("Q1", "ABCDEF", 24, 13),
+    "KLMNOPQR": ("Q2", "ABCDEFG", 32, 17),
+    "KLMNOPQRST": ("Q3", "ABCDEFGH", 40, 20),
+}
+
+
+class Planning(Record):
+    kind: Literal["planning"] = "planning"
+    goals: str
+    stock: str
+    budget: int
+    recipes: dict[str, tuple[str, str, str, str]]
+
+    @model_validator(mode="after")
+    def grammar(self) -> Self:
+        from collections import Counter
+
+        g = self.goals
+        q = CALIBRATION_LEVELS.get(g)
+        alphabet = self.stock
+        if q:
+            _, alphabet, n, budget = q
+            if (
+                (self.stock, len(self.recipes), self.budget) != ("ABC", n, budget)
+                or len(set(self.recipes.values())) != n
+                or set(self.recipes) != {f"r{i:02}" for i in range(1, n + 1)}
+            ):
+                raise ValueError("Invalid calibration configuration")
+        elif (
+            not g
+            or len(set(g)) != len(g)
+            or not set(g) <= set("XYZW")
+            or self.stock != "ABCD"
+            or not 0 < self.budget <= len(self.recipes) <= 20
+            or len(set(self.recipes.values())) != len(self.recipes)
+        ):
+            raise ValueError("Invalid planning task")
+        for key, (a, b, c, d) in self.recipes.items():
+            if (
+                not key
+                or not 1 <= len(a) <= 2
+                or not 1 <= len(b) <= 2
+                or not set(a + b) <= set(alphabet)
+                or (q and (len(a) != 2 or len(b) != 2))
+                or a != "".join(sorted(a))
+                or b != "".join(sorted(b))
+                or c not in ("", *g)
+                or d not in ("", *g)
+                or (c and c == d)
+                or (not d and Counter(b) <= Counter(a))
+            ):
+                raise ValueError("Invalid recipe")
+        return self
+
+    def public(self):
+        return self.model_dump(exclude={"kind"})
+
+
+Config = Annotated[Cycles | Horizon | Tracking | PlanningCell, Field(discriminator="family")]
 
 
 class Plan(Record):
@@ -122,7 +186,7 @@ class Ordered(Record):
         return self
 
 
-Problem = Annotated[Graph | Ordered | State, Field(discriminator="kind")]
+Problem = Annotated[Graph | Ordered | State | Planning, Field(discriminator="kind")]
 STATE_RULES = (
     "Start with the listed integer pairs. Apply operations in order. ADD adds to "
     "target, SET replaces it. CONST is literal, REF reads the named register immediately "
@@ -145,6 +209,12 @@ class Probe(Record):
     def family(self) -> Self:
         if self.data.kind != self.config.family:
             raise ValueError("Family mismatch")
+        if isinstance(self.data, Planning):
+            level = CALIBRATION_LEVELS.get(self.data.goals)
+            if (level and self.config.level != level[0]) or (
+                not level and self.config.level.startswith("Q")
+            ):
+                raise ValueError("Planning level mismatch")
         return self
 
     @property
@@ -158,6 +228,8 @@ class Probe(Record):
     def semantic(self):
         # Label-sensitive content. Discard presentation order except in sequential tasks.
         d = self.data
+        if isinstance(d, Planning):
+            return self.render()
         if isinstance(d, State):
             return [STATE_RULES, sorted(d.initial), d.operations]
         g = d.graph
@@ -169,8 +241,18 @@ class Probe(Record):
             (ORDER, g.projects, d.reversible) if isinstance(d, Ordered) else None,
         ]
 
+    def prompt_bytes(self):
+        from .randomness import canonical_json
+
+        value = self.render()
+        return value.encode() if isinstance(self.data, Planning) else canonical_json(value)
+
     def render(self):
         d = self.data
+        if isinstance(d, Planning):
+            from .families.planning import prompt
+
+            return prompt(d.public())
         if isinstance(d, State):
             return {"instructions": STATE_RULES, "initial": d.initial, "operations": d.operations}
         return PublicTask(
@@ -183,6 +265,10 @@ class Probe(Record):
 
 
 def verify(data: Problem, text: str) -> VerificationResult:
+    if isinstance(data, Planning):
+        from .families.planning import verify as grade
+
+        return grade(data, text)
     if isinstance(data, Graph):
         return AllocationFamily().verify_payload(data.graph, text)
     try:

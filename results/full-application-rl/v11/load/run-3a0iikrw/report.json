@@ -1,0 +1,219 @@
+{
+  "synthetic_service": true,
+  "paid_calls": 0,
+  "started": "2026-12-20T07:43:45.063303+00:00",
+  "finished": "2026-12-20T07:45:04.711030+00:00",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "os": "Windows-11-10.0.26300-SP0",
+  "arch": "AMD64",
+  "logical_cpus": 10,
+  "python_traced_peak_bytes": 1452008,
+  "load": [
+    {
+      "workers": 1,
+      "peak_pending": 2,
+      "peak_active": 1,
+      "backpressure": 6748,
+      "committed": 6750,
+      "attempts": 6750,
+      "synthetic_committed_by_seed": {
+        "17": 2250,
+        "29": 2250,
+        "43": 2250
+      },
+      "seconds": 35.20123930001864,
+      "cpu_seconds": 10.78125,
+      "db_bytes": 4661248,
+      "jobs_per_second": 191.75461245753428,
+      "ms": {
+        "queue": {
+          "p50": 5.364499986171722,
+          "p95": 10.857599962037057,
+          "p99": 44.68339995946735
+        },
+        "service": {
+          "p50": 1.242400030605495,
+          "p95": 6.352500000502914,
+          "p99": 40.3097000089474
+        },
+        "writer_wait": {
+          "p50": 0.12550002429634333,
+          "p95": 0.20640000002458692,
+          "p99": 0.40360004641115665
+        },
+        "grade": {
+          "p50": 0.5150999641045928,
+          "p95": 0.8061000262387097,
+          "p99": 1.192099996842444
+        },
+        "commit": {
+          "p50": 0.42699999175965786,
+          "p95": 0.609499984420836,
+          "p99": 0.9294000337831676
+        },
+        "total": {
+          "p50": 7.89700000314042,
+          "p95": 15.452799969352782,
+          "p99": 47.73529997328296
+        }
+      }
+    },
+    {
+      "workers": 2,
+      "peak_pending": 4,
+      "peak_active": 2,
+      "backpressure": 6721,
+      "committed": 6750,
+      "attempts": 6750,
+      "synthetic_committed_by_seed": {
+        "17": 2250,
+        "29": 2250,
+        "43": 2250
+      },
+      "seconds": 21.441756099986378,
+      "cpu_seconds": 11.015625,
+      "db_bytes": 5079040,
+      "jobs_per_second": 314.8063045080663,
+      "ms": {
+        "queue": {
+          "p50": 10.645200032740831,
+          "p95": 15.534900012426078,
+          "p99": 18.344399984925985
+        },
+        "service": {
+          "p50": 1.3165000127628446,
+          "p95": 6.403799983672798,
+          "p99": 40.392199996858835
+        },
+        "writer_wait": {
+          "p50": 1.0618000524118543,
+          "p95": 2.098799974191934,
+          "p99": 5.023600009735674
+        },
+        "grade": {
+          "p50": 0.5348999984562397,
+          "p95": 0.7863000500947237,
+          "p99": 1.1113000218756497
+        },
+        "commit": {
+          "p50": 0.44729997171089053,
+          "p95": 0.6567999953404069,
+          "p99": 0.9336000075563788
+        },
+        "total": {
+          "p50": 14.6324000088498,
+          "p95": 21.678399993106723,
+          "p99": 51.822700013872236
+        }
+      }
+    },
+    {
+      "workers": 4,
+      "peak_pending": 8,
+      "peak_active": 4,
+      "backpressure": 3590,
+      "committed": 6750,
+      "attempts": 6750,
+      "synthetic_committed_by_seed": {
+        "17": 2250,
+        "29": 2250,
+        "43": 2250
+      },
+      "seconds": 18.81903270003386,
+      "cpu_seconds": 11.40625,
+      "db_bytes": 4661248,
+      "jobs_per_second": 358.6794341447664,
+      "ms": {
+        "queue": {
+          "p50": 19.035000004805624,
+          "p95": 24.78149998933077,
+          "p99": 27.612200006842613
+        },
+        "service": {
+          "p50": 1.34529999922961,
+          "p95": 6.4093999681063,
+          "p99": 40.40769999846816
+        },
+        "writer_wait": {
+          "p50": 4.065199987962842,
+          "p95": 7.58440000936389,
+          "p99": 10.602099995594472
+        },
+        "grade": {
+          "p50": 0.5205999477766454,
+          "p95": 0.7852999842725694,
+          "p99": 1.0985999833792448
+        },
+        "commit": {
+          "p50": 0.4552999744191766,
+          "p95": 0.6647999980486929,
+          "p99": 0.8716000011190772
+        },
+        "total": {
+          "p50": 26.115700020454824,
+          "p95": 34.42779998295009,
+          "p99": 64.18220000341535
+        }
+      }
+    }
+  ],
+  "faults": {
+    "on_restart": {
+      "queue": "queued",
+      "take": "retryable",
+      "start": "retryable",
+      "beat": "retryable",
+      "grade": "committed",
+      "commit": "committed",
+      "fail": "retryable",
+      "reap": "dead",
+      "partial": "retryable"
+    },
+    "claim_winners": 1,
+    "storage_error": "SQLITE_FULL",
+    "outages": {
+      "drop": {
+        "error": "EOFError",
+        "elapsed_ms": 3.545899991877377,
+        "timeout_ms": 3000,
+        "alive_after": false
+      },
+      "hang": {
+        "error": "TimeoutError",
+        "elapsed_ms": 107.82999999355525,
+        "timeout_ms": 100.0,
+        "alive_after": false
+      }
+    },
+    "jobs": {
+      "committed": 10,
+      "dead": 3
+    },
+    "errors": {
+      "EOFError": 1,
+      "TimeoutError": 1,
+      "lease_expired": 5,
+      "synthetic_service_error": 1
+    },
+    "attempts": 18
+  },
+  "slo": {
+    "zero_lost_or_duplicate": true,
+    "commit_p99_under_100ms": true,
+    "total_p99_under_1s": true,
+    "hang_returned_under_4100ms": true,
+    "no_surviving_workers": true
+  },
+  "sha256": {
+    "loadcheck.py": "eb524286f674096406b26110690e4a7ead66821338cea9193a68fde1e120aee1",
+    "journal.py": "a4daed7e894991851234eb8353b977045a4277af43483a70d79c0ea706796cd6",
+    "faults.sqlite": "56254207bce4412d8e056255d7d646a1feb18d11a044e3878dfbe6d4b767d56e",
+    "w1.jsonl": "ca71f69983ea093ea5b59bb96590588130c33d6ab8a731d9542e17380652332b",
+    "w1.sqlite": "845c09c93f21ae2684d248c84de4396957fa2bb0aba7d371dae549b2b04188e0",
+    "w2.jsonl": "de2a1d12e3683f93bc1e3ced1f2b2848fc1b039a1e30bedbc5343a2134cc8f78",
+    "w2.sqlite": "5e4ea4cb5920b254ae946b05771818ebb43bf7aa98a2a333ca1eb45348ce074b",
+    "w4.jsonl": "87a0ad5123d071822edab53051d57a5830587db9952fe6359c32c4d5edce215d",
+    "w4.sqlite": "97d14fe82138348ede3bb4dd84f3573d8ec245d66952a438327b5b32b0284718"
+  }
+}

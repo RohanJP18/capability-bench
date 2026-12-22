@@ -1,0 +1,12 @@
+{
+  "version": "repair.v2.1",
+  "grader": "repair.grade.2",
+  "public_tasks": 24,
+  "issued": 2,
+  "reward": [
+    1,
+    1
+  ],
+  "cases": 2346,
+  "hashes": "0493c6175f159c0e985c3a7217f5fe3da62ab58c66bacfa3d9cde8c2b19472af"
+}
