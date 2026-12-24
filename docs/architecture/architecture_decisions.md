@@ -91,3 +91,19 @@ Preserve strict static scoring, models, exact request bytes, serial execution, 1
 Only the v2 inference POST uses 300/315/330 second transport/wrapper/scheduler deadlines. Preserve the pinned legacy adapter and metadata transport. A returned local worker with a bound send, headers or body timeout may permit a different job after full liability, null result, artifact and campaign event are durable. Never assume remote cancellation. Keep every other uncertain or critical failure halted. A three-consecutive or four-in-a-full-twenty breaker includes the four v1 observations and survives restart via ordered immutable evidence. A breaker requires owner review. Store completion as 1 for clean or 2 for terminal with acknowledged exclusions. Pending calls, cross-store gaps or inconsistent evidence fail closed. A second ledger, manual halt edit or automatic retry could lose liabilities or repeat inference.
 
 Report both protocols separately. Exclude uncertain attempts from capability denominators and retain exposure, order and timing. Combined analysis is descriptive only. Deadline censoring and sequential selection complicate comparison.
+
+## ADR-027 | Local V12 repository-repair discovery
+
+2026-12-22. Rohan authorized the seven-phase local V12 scope. This record concerns repository repair and supervised data discovery only. V11, M7 and separate campaign controls remain unchanged.
+
+Use immutable Python and license projections, linked parent/fix revisions and explicitly authored behavioral contracts. Generate single-site changes and combine measured defects only if each has a separate observed witness. Keep expectations and native tests outside the public search workspace. Reject duplicate normalized edits after assigning repository groups. Qualify the grader with no-change, correct, alternate and negative controls. Only a complete behavioral and native pass can supply positive training supervision.
+
+Persist observations and provenance in SQLite with one writer. Keep scripted demonstrations separate from any future human or model contribution. The local Docker BuildKit route is confined to pinned sources and reviewed scripts. A fresh interactive Docker worker is required for arbitrary shell sessions. Its start timed out on this machine. No fallback executes candidate Python on the host.
+
+The [V12 review](../../specs/007-repository-sft-v12/review.md) records the workload, costs, alternatives and unresolved gates. A single scripted rollout supplies no evidence of target-policy dispersion. Moving to training, public distribution or paid model evaluation needs separate scope.
+
+## ADR-028 | Local multi-statement repair evidence
+
+2026-12-23. Rohan approved the LG2 local successor, including source, experiment and observation changes in [the preflight](../development/handoff.md#lg1-handoff-decision-and-scope-of-a-possible-successor). [Reviewed R5](../../specs/008-production-repair/local-generation-v2/contracts.md) retains ADR-017 storage, ADR-027 trusted offline execution, all original release floors and the strict LG1 proof. Keep earlier freezes immutable.
+
+The earlier direct-comparison screen found no eligible terminal on its sample. Allow a second, restricted proof over deterministic local computations. Require actual native activation, explicit typed operand and position evidence, all repair subsets, a separate preservation case and same-site interventions including crossover with the observed operand from the other file's rollback. Require interaction before recoding and in the same registered endpoint field. Extra runs cost 60 builds for the studied two-file path. This catches independent faults that change separate parts of one result. A passing exposed example supports a path under the registered conditions only. Missing grading roles, ambiguous traces, unknown challenges and incomplete controls withhold qualification. No change to paid authorization, training or live-agent execution.

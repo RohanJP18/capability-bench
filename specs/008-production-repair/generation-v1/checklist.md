@@ -1,0 +1,18 @@
+# Generation v1 · preregistered gates
+
+Frozen before code, outcome inspection or selection. The [parent checklist](../checklist.md) governs designs. The **implementation** gate below is separate. Three new independent reviewers inspect the same five-phase implementation snapshot, tests, protocol, raw run manifest and exports. Do not show prior votes or assign specializations. Each independently scores the same ten binary points. Missing observation, contradictory or unverifiable evidence scores zero for that point. Require each reviewer to award 10/10. Preserve all failures, unresolved findings, commands, receipt IDs and scope limits. Any change to reviewed bytes or evidence restarts the entire set with new reviewers. No average, optional waiver, post hoc quota change or replacement of a reviewer for their verdict. The append-only review log and reviews themselves stay outside the hashed input. Full runs never rely on fixture labels. Never push or send the completion email before all acceptance and verification conditions clear.
+
+| Point | Required evidence, conjunctive within each row |
+| --- | --- |
+| 1 | Ten eligible independent families, actual archive, parent, license and runtime locks. Three or more previously unsupported families onboard through a generic path with executable evidence, two reproducible clean baselines and compliant isolation. |
+| 2 | A reproducible source plus executed behavior graph with grounded test-to-operation provenance and at least ten demonstrated capabilities. A static call site alone cannot attest execution. |
+| 3 | Historical reconstruction, behavior mutation and dependency generation independently work. At least 500 distinct starters, 150 qualified representatives, exact 45/45/60 origins, 90/30/30 roles and parent per-family cells. Every incomplete dependency repair fails the same endpoint and a preservation witness survives. |
+| 4 | At least 30 qualified stateful tasks with replayable reduced failure sequences and independent invariants, and 15 verified feature tasks isolated from linked history with retained regression coverage. |
+| 5 | Independent oracle and verification evidence per parent C05 including both positive repairs, all mandatory negative witnesses, native and public cases, repeated grades. At least 95% held-out mutant rejection before retirement. No accepted survivor. |
+| 6 | At least 30 reviewed mechanisms, five new on new families and inverse Simpson effective count ≥20. Zero known split leakage, complete duplicate attack suite, no blind localization hints. Leave-lineage-out lookup ≤5% before filtering and zero known solves admitted. |
+| 7 | Matched development-only generation arms, fixed cost accounting, complete per-task policy calibration with exact original budgets, localization line precision/recall and whole-file comparison. No use of sealed results. |
+| 8 | Real expert trajectories and recovery denominators, ≥50 selected and ≥15 natural recoveries, all C08–09 floors and caps. Deterministic optimal tie selection for 60 choose 50. Cross-check with exhaustive small instances. |
+| 9 | Reconstructed observations and receipts, raw attrition, memory, costs, cold/warm timing, backpressure and fault tests. Original live resource and speed gates still apply. Local measurements are separately labeled. |
+| 10 | End-to-end reproducibility, role protection, tests and negative evidence, no secret or rights violations, no false success under missing upstream evidence. Three reviewers must each be able to trace the workflow from immutable inputs. |
+
+Checkpoints, SFT and RL training remain separate downstream studies. This rubric concerns generation through verified selection. No checkpoint advantage follows from these gates.
