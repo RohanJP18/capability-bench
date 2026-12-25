@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import Hold, key, need, require, valid_id
 
-MAX_E2E_CANDIDATES_PER_SOURCE = 24
+MAX_E2E_CANDIDATES_PER_SOURCE = 48
 SOURCE_TEST_TIMEOUT_SECONDS = 60
 
 
@@ -401,7 +401,7 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
         )
         advanced_candidates = [pair for pair in candidates if _may_be_advanced(pair[1])]
         core_candidates = [pair for pair in candidates if pair not in advanced_candidates]
-        scan = advanced_candidates[:16] + core_candidates[:8]
+        scan = advanced_candidates[:16] + core_candidates[:32]
         tier_admissions = {}
         for lead, metric in scan[:MAX_E2E_CANDIDATES_PER_SOURCE]:
             try:
