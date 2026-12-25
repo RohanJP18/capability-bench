@@ -12,6 +12,36 @@ MAX_E2E_CANDIDATES_PER_SOURCE = 24
 SOURCE_TEST_TIMEOUT_SECONDS = 60
 
 
+class SourceCohortHold(Hold):
+    """Carry bounded admission outcomes when a required source seat cannot fill."""
+
+    def __init__(self, reason, attempts):
+        super().__init__(reason)
+        self.attempts = attempts
+
+
+def _candidate_outcome_summary(attempts, origin):
+    rows = [row for row in attempts if row["origin"] == origin]
+    counts = {}
+    for row in rows:
+        decision = row.get("decision", "unknown")
+        counts[decision] = counts.get(decision, 0) + 1
+    details = []
+    for row in rows[-4:]:
+        reference = row.get("reference", {})
+        starter = row.get("starter", {})
+        detail = (
+            f"{row['fix_commit'][:12]} ref={reference.get('state', 'not_run')} "
+            f"failed={len(reference.get('failed', []))} "
+            f"starter={starter.get('state', 'not_run')}"
+        )
+        output = reference.get("output", "").strip().splitlines()
+        if output:
+            detail += f" detail={output[-1][:160]}"
+        details.append(detail)
+    return f"attempts={counts}; recent={'; '.join(details)}"
+
+
 def _tree_modes(git_dir, revision):
     from ..history import _git
     from ..local_generation.sources import safe
@@ -394,7 +424,12 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
                 break
             if task["source"]["complexity_tier"] == "core" and not advanced_candidates:
                 break
-        need(tier_admissions, f"no test-reproducing source repair: {row['origin']}")
+        if not tier_admissions:
+            raise SourceCohortHold(
+                f"no test-reproducing source repair: {row['origin']}; "
+                f"{_candidate_outcome_summary(attempts, row['origin'])}",
+                attempts,
+            )
         admitted.append({"origin": row["origin"], "tiers": tier_admissions})
 
     advanced_rows = sorted(

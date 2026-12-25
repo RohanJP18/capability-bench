@@ -10,6 +10,7 @@ from experiments.full_application_rl.v13.local_generation_v3.agent_runner import
     run_source_codex_diagnostic,
 )
 from experiments.full_application_rl.v13.local_generation_v3.source_tasks import (
+    SourceCohortHold,
     build_history_task,
     build_source_task_cohort,
     run_source_project_tests,
@@ -78,7 +79,15 @@ def run(output_root, *, run_agents=True):
     if root.exists():
         raise SystemExit(f"evidence destination already exists: {root}")
     root.mkdir(parents=True)
-    cohort = build_source_task_cohort()
+    try:
+        cohort = build_source_task_cohort()
+    except SourceCohortHold as exc:
+        _dump(
+            root / "generation_hold.json",
+            {"reason": str(exc), "attempt_count": len(exc.attempts)},
+        )
+        print(json.dumps({"state": "held", "reason": str(exc)}, sort_keys=True))
+        raise SystemExit(str(exc)) from exc
     _dump(
         root / "cohort.json",
         {
