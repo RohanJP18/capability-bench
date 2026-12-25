@@ -12,15 +12,15 @@ from experiments.full_application_rl.v13.local_generation_v3.source_tasks import
     build_history_task,
 )
 
-MAX_CANDIDATES_PER_SOURCE = 100
-SCALES = (10, 50, 100)
+MAX_CANDIDATES_PER_SOURCE = 5000
+SCALES = (10, 50, 100, 250, 500, 1000, 10000)
 
 
 def _candidate_rows():
     by_source = []
     for spec in sources.OPEN[:10]:
         source = sources._read(spec)
-        leads = generators.history_leads(source)["leads"]
+        leads = generators.history_leads(source, max_production_files=8)["leads"]
         restored = generators.restore(source, leads)
         restored_by_fix = {row["fix"]: row for row in restored}
         candidates = [
@@ -57,6 +57,8 @@ def _materialize(candidate_rows):
                 "production_path_set": tuple(task["source"]["production_paths"]),
                 "test_paths": task["source"]["test_paths"],
                 "production_paths": task["source"]["production_paths"],
+                "production_file_count": task["source"]["production_file_count"],
+                "changed_test_file_count": len(task["source"]["test_paths"]),
                 "test_cases": task["source"]["changed_test_case_count"],
                 "test_assertions": task["source"]["changed_test_assertion_count"],
                 "production_bytes": task["source"]["production_edit_bytes"],
@@ -85,6 +87,14 @@ def _summarize(size, results):
         for left in range(len(rows))
         for right in range(left + 1, len(rows))
     )
+    large_change_rows = [
+        row
+        for row in rows
+        if row["production_file_count"] >= 4
+        and row["changed_test_file_count"] >= 2
+        and row["test_cases"] >= 10
+        and row["production_bytes"] >= 8192
+    ]
     return {
         "requested_candidate_count": size,
         "built_task_count": len(rows),
@@ -105,6 +115,15 @@ def _summarize(size, results):
             "median": median(row["test_cases"] for row in rows) if rows else 0,
             "max": max((row["test_cases"] for row in rows), default=0),
         },
+        "production_file_counts": {
+            "min": min((row["production_file_count"] for row in rows), default=0),
+            "median": median(row["production_file_count"] for row in rows) if rows else 0,
+            "max": max((row["production_file_count"] for row in rows), default=0),
+        },
+        "multi_file_large_change_candidates": len(large_change_rows),
+        "large_change_candidates_by_source": dict(
+            sorted(Counter(row["origin"] for row in large_change_rows).items())
+        ),
         "prompt_character_counts": {
             "min": min((row["prompt_chars"] for row in rows), default=0),
             "median": median(row["prompt_chars"] for row in rows) if rows else 0,
@@ -121,8 +140,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scales", nargs="+", type=int, default=SCALES)
     args = parser.parse_args()
-    if any(size <= 0 for size in args.scales) or max(args.scales) > 10 * MAX_CANDIDATES_PER_SOURCE:
-        parser.error("scales must be between 1 and the ten-source 100-candidate cap")
+    if any(size <= 0 for size in args.scales) or max(args.scales) > 10000:
+        parser.error("scales must be between 1 and 10,000")
     candidates = _candidate_rows()
     results = _materialize(candidates)
     result = {

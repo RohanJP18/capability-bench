@@ -11,7 +11,7 @@ Generate coding tasks from the real checked-in source, tests, and historical rep
 ## Functional requirements
 
 1. Select only an approved source record with a pinned repository, revision, license, production roots, and test suite.
-2. Derive candidate repairs from real single-parent Git commits that changed one to three production Python files and at least one test file. Preserve the actual parent, fix commit, production diff, and test diff as provenance.
+2. Derive candidate repairs from real single-parent Git commits that changed one to eight production Python files and at least one test file. Preserve the actual parent, fix commit, production diff, and test diff as provenance.
 3. Construct the task starter from the fix commit tree, then restore the production files to their exact parent blobs. Keep the real tests introduced or changed by the fix. Prove that applying the recorded repair reconstructs the fix tree byte for byte.
 4. Build the agent workspace and test command from the source project files. The task request must be grounded in the real upstream change and its tests. A generic wrapper may explain how to submit a repair, but it cannot supply the task's behavior or invent parameter variants.
 5. Before an agent run, establish that the clean fix passes the selected project tests and the defective starter fails at least one relevant test. Preserve test files unchanged during the agent attempt and grade the submitted source with the source project's test suite plus independent hidden checks.

@@ -67,6 +67,9 @@ def test_independent_origins():
     src = load_source()
     out = g.history_leads(src)
     assert out["visited"] == len(src.ancestry) > 200 and out["leads"]
+    assert g.history_leads(src, max_production_files=3)["leads"] == out["leads"]
+    with pytest.raises(ValueError):
+        g.history_leads(src, max_production_files=9)
     assert all(not h["qualified"] for h in out["leads"])
     p = "src/tomli/_parser.py"
     e = g.sites(p, src.files[p])[0]

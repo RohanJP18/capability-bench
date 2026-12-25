@@ -234,7 +234,7 @@ def build_history_task(source, lead, restored):
         if edit["before"].strip("0") and edit["after"].strip("0")
     )
     advanced = _meets_advanced_complexity(
-        len(production_paths), len(set(changed_tests)), test_shape.cases
+        len(production_paths), len(set(changed_tests)), test_shape.cases, production_bytes
     )
     tier = "advanced" if advanced else "core"
     prompt = (
@@ -271,7 +271,7 @@ def build_history_task(source, lead, restored):
         "changed_test_file_count": len(set(changed_tests)),
         "changed_test_case_count": test_shape.cases,
         "changed_test_assertion_count": test_shape.assertions,
-        "complexity_rule": "multi_file_and_multi_case_v2",
+        "complexity_rule": "multi_file_large_change_v3",
         "complexity_tier": tier,
         "limits": {
             "actions": 32,
@@ -315,9 +315,11 @@ def _lead_metrics(lead, restored):
     }
 
 
-def _meets_advanced_complexity(production_paths, test_paths, test_cases):
-    """Require broad code and test changes before assigning the longer budget."""
-    return production_paths >= 2 and test_paths >= 2 and test_cases >= 2
+def _meets_advanced_complexity(production_paths, test_paths, test_cases, production_bytes):
+    """Require a large real code change and broad tests for the longer budget."""
+    return (
+        production_paths >= 4 and test_paths >= 2 and test_cases >= 10 and production_bytes >= 8192
+    )
 
 
 def _select_advanced_origins(admitted, advanced_count):
@@ -331,8 +333,9 @@ def _select_advanced_origins(admitted, advanced_count):
     ranked = sorted(
         (row for row in advanced_rows if row["origin"] not in forced),
         key=lambda row: (
-            row["tiers"]["advanced"][0]["source"]["production_file_count"]
-            + row["tiers"]["advanced"][0]["source"]["changed_test_file_count"],
+            row["tiers"]["advanced"][0]["source"]["production_edit_bytes"],
+            row["tiers"]["advanced"][0]["source"]["changed_test_case_count"],
+            row["tiers"]["advanced"][0]["source"]["production_file_count"],
             row["origin"],
         ),
         reverse=True,
@@ -357,7 +360,9 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
     rows = []
     for spec in source_specs:
         source = sources._read(spec)
-        history = generators.history_leads(source)
+        # H admits larger real upstream changes than the inherited single-task
+        # discovery path, so advanced work is not capped at three production files.
+        history = generators.history_leads(source, max_production_files=8)
         restored = generators.restore(source, history["leads"])
         eligible = [
             (lead, _lead_metrics(lead, restored))

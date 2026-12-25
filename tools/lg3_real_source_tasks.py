@@ -25,6 +25,28 @@ def _dump(path, value):
 
 def _read_workspace(task, workspace):
     expected = {**task["starter_files"], **task.get("test_support_files", {})}
+    # Local agent test commands sometimes create dependency/build outputs in
+    # the project root. Remove only well-known generated paths that were not
+    # part of the immutable starter; metadata and source edits still fail closed.
+    expected_paths = set(expected)
+    for path in list(workspace.rglob("*")):
+        relative = path.relative_to(workspace).as_posix()
+        if relative in expected_paths or path.is_symlink():
+            continue
+        generated = (
+            path.name in {".pytest_cache", ".mypy_cache", ".ruff_cache", "__pycache__", ".venv"}
+            or relative == "uv.lock"
+            or path.suffix in {".pyc", ".pyo"}
+            or path.name.endswith(".egg-info")
+        )
+        if not generated:
+            continue
+        if path.is_dir():
+            import shutil
+
+            shutil.rmtree(path)
+        elif path.is_file():
+            path.unlink()
     actual = {}
     for path in workspace.rglob("*"):
         if path.is_symlink():

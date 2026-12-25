@@ -192,11 +192,17 @@ def masks(n, rows):
     )
 
 
-def history_leads(src):
-    """Inspect whole topological windows. A test filename or issue mention is never approval."""
+def history_leads(src, *, max_production_files=3):
+    """Inspect whole topological windows with a caller-selected source edit bound.
+
+    The inherited discovery path keeps its three-file default. H source tasks can
+    request up to eight changed production files to admit broader real repairs.
+    A test filename or issue mention is never approval.
+    """
     from ..history import _LINK, _edits, _objects
     from .sources import repo
 
+    require(type(max_production_files) is int and 1 <= max_production_files <= 8)
     p = repo(src.record["plan"]["origin"])
     commits = list(src.ancestry)[:5000]
     skipped = Counter()
@@ -226,7 +232,7 @@ def history_leads(src):
                     tests.append(edit)
                 elif production(name, src.record["plan"]["roots"]):
                     prods.append(edit)
-            if not 1 <= len(prods) <= 3:
+            if not 1 <= len(prods) <= max_production_files:
                 skipped["scope"] += 1
                 continue
             if not tests:

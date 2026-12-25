@@ -40,7 +40,7 @@ jobs:
       - name: Measure H generation scale
         run: >-
           python tools/lg3_h_scale_probe.py
-          --scales 10 50 100 250 510
+          --scales 10 50 100 250 500 1000 10000
           > "$RUNNER_TEMP/lg3-h-scale-report.json"
 
       - name: Prepare the isolated source test runner

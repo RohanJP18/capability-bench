@@ -7,6 +7,7 @@ from experiments.full_application_rl.v13.local_generation_v3.source_tasks import
     source_task_diversity_report,
     write_source_tree,
 )
+from tools.lg3_real_source_tasks import _read_workspace
 
 
 def test_source_tree_writer_materializes_exact_bytes_and_modes(tmp_path):
@@ -20,6 +21,41 @@ def test_source_tree_writer_materializes_exact_bytes_and_modes(tmp_path):
     assert (destination / "tests/test_example.py").stat().st_mode & 0o777 == 0o644
     with pytest.raises(ValueError, match="fresh"):
         write_source_tree(files, modes, destination)
+
+
+def test_agent_submission_discards_known_generated_build_outputs(tmp_path):
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    (workspace / "src").mkdir()
+    (workspace / "src/app.py").write_bytes(b"fixed = True\n")
+    (workspace / "tests").mkdir()
+    (workspace / "tests/test_app.py").write_bytes(b"def test_app(): pass\n")
+    (workspace / "uv.lock").write_text("generated lock\n")
+    (workspace / "src/app.egg-info").mkdir()
+    (workspace / "src/app.egg-info/PKG-INFO").write_text("generated metadata\n")
+    (workspace / "README.md").write_text("unrelated agent output\n")
+    task = {
+        "starter_files": {
+            "src/app.py": b"fixed = False\n",
+            "tests/test_app.py": b"def test_app(): pass\n",
+        },
+        "source": {"production_paths": ["src/app.py"]},
+    }
+
+    files, rejection = _read_workspace(task, workspace)
+
+    assert rejection == "agent_added_or_removed_files"
+    assert files is None
+    assert not (workspace / "uv.lock").exists()
+    assert not (workspace / "src/app.egg-info").exists()
+    assert (workspace / "README.md").exists()
+    (workspace / "README.md").unlink()
+    files, rejection = _read_workspace(task, workspace)
+    assert rejection is None
+    assert files == {
+        "src/app.py": b"fixed = True\n",
+        "tests/test_app.py": b"def test_app(): pass\n",
+    }
 
 
 def test_diversity_report_counts_source_and_behavioral_dimensions():
@@ -61,11 +97,12 @@ def test_diversity_report_counts_source_and_behavioral_dimensions():
     ]
 
 
-def test_advanced_complexity_requires_multiple_code_and_test_cases():
-    assert _meets_advanced_complexity(2, 2, 2)
-    assert not _meets_advanced_complexity(2, 2, 1)
-    assert not _meets_advanced_complexity(2, 1, 4)
-    assert not _meets_advanced_complexity(1, 4, 10)
+def test_advanced_complexity_requires_large_code_and_test_changes():
+    assert _meets_advanced_complexity(4, 2, 10, 8192)
+    assert not _meets_advanced_complexity(3, 2, 10, 8192)
+    assert not _meets_advanced_complexity(4, 1, 10, 8192)
+    assert not _meets_advanced_complexity(4, 2, 9, 8192)
+    assert not _meets_advanced_complexity(4, 2, 10, 8191)
 
 
 def test_tier_selection_reserves_advanced_for_sources_without_core():
@@ -74,6 +111,8 @@ def test_tier_selection_reserves_advanced_for_sources_without_core():
             "source": {
                 "production_file_count": code,
                 "changed_test_file_count": tests,
+                "production_edit_bytes": code * 8192,
+                "changed_test_case_count": tests * 5,
             }
         }
 
