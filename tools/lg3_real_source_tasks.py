@@ -114,7 +114,7 @@ def run(output_root, *, run_agents=True):
     task_root.mkdir()
     for task in cohort["tasks"]:
         directory = task_root / task["task_id"]
-        write_source_task(task, directory)
+        write_source_task(task, directory / "starter")
         _dump(
             directory / "task.json",
             {
