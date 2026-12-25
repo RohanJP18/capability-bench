@@ -262,3 +262,264 @@ Two independent returning reviewers confirmed same blockers. Vectors for lg3_fin
 lg3_pass2_10: source 1011111110 8, execution 1111111111 10, generation 1101111110 8, semantic 1111111111 10, oracle 1111111111 10, verification 1111111111 10, diversity 1111111111 10, shortcuts 1001000100 3, scaling 1111110100 7, integration 1001000100 3.
 
 F3a major: actual intake._place accepts only exact anchor records. Need separate wrapper that verifies all outcome rows and cross-snapshot ancestry before inherited anchor placement. F3b major: actual interventions.limits uses separate site and substitution hashes; design's edit-ranked sites don't reproduce it. F4a major: individual donor repairs and six aggregate predictions are different populations. 7b also needs exact treatment of 7a quarantine. F4b major: prospective grader payload cannot contain future outcome. R2 run transcript ordering required. F4c major: operation arithmetic still over cap. Recompute after pinning semantics; run actual cardinalities, unique physical-grade keys and bytes before dispatch. Six inherited rules, 6 builds per repeat. Exact complete reviewer reports are retained above? Raw complete reports are stored outside design but within team history; this register preserves all scores and findings. Design authors must implement fixes and restart review. No new actor has issued final signoff.
+
+## Design 16
+
+Bundle `7ebdd15de806bc02e4c41f52439f7b596c6ecd6185914b044a2d764903e66bfe`, individual file digests in `review/design-16/hashes.json`. R16 responds to the five findings recorded under Design 15. It adds an anchor-only adapter around inherited placement, requires exact inherited site and substitution ordering over the family union, distinguishes full proposal rosters from unique physical grade keys, and removes inconsistent numeric workload examples as admission evidence. It adds falsification cases for actual inherited outputs, exact 7a/7b memberships, grade-key separation, transcript causality and maximum-shaped storage measurement. These are author changes only. No independent review, implementation signoff, or measured capacity claim is recorded yet.
+
+## Design 17
+
+Bundle `d9a13d433490e116a9965edb54f7effcef05a5e8371af13c4c9ffb3f09c29efd`, individual file digests in `review/design-17/hashes.json`. This supersedes Design 16 after a final consistency pass. It explicitly changes the family ranking interface to consume the complete snapshot catalogue, defines how validated 7a hits affect the fixed 7b donor set while preserving all original denominators, and allows proposal aliases only for identical complete grade keys. The earlier Design 16 reviews, if any, do not apply to this hash. Independent reviews are pending.
+
+## Design 18
+
+Bundle `d08a10b1d6e00cc03ba714c158ac373875ecf8d8377f6a67ddf7462211e863fe`, file digests in `review/design-18/hashes.json`. This supersedes Design 17. Final comparison against `interventions.limits` showed that inherited site identity is `(path,start,end)` with one 64-site prefix per path. Design 18 removes source-digest-specific site budgets and requires all exact edit tuples to use the inherited site and substitution hashes, while binding each retained edit to the source snapshot from which it came. Independent review is pending; earlier review attempts were incomplete and apply to no later hash.
+
+## Design 19
+
+Bundle `8984b2d0b95d052106639bbe29c6fdc80de6e9ac7f3bfc41a6ba0860535abc27`, file digests in `review/design-19/hashes.json`. This supersedes Design 18 after aligning the answer-reuse population and workload formulas. Individual donor transfer and donor self-restoration are counted per lawful query/donor pair; the six inherited predictor rules are evaluated once per query over the complete donor index; two consensus methods are counted per query. A regression case forces these populations to disagree. Design 18 review attempts were incomplete and are not signoff. One Design 19 independent review is recorded below; the required second fresh review is pending.
+
+### Design 19 independent review 1
+
+The reviewer verified all five file digests and the ordered bundle digest, inspected the frozen packet and inherited placement, limiter, grading, predictor and partition code, and read prior findings through Design 18. No tests, edits or network actions were performed. Scores in row order: source `1111111111` 10/10; execution `1111111111` 10/10; generation `1111111111` 10/10; semantic complexity `1111111111` 10/10; oracle `1111111111` 10/10; verification `1111111111` 10/10; diversity `1111111111` 10/10; shortcuts `1111111111` 10/10; scaling `1111111111` 10/10; integration `1111111111` 10/10. The reviewer found the five Design 15 issues addressed in the written packet. This is one design review only. It is not an implementation review or capacity result. The reviewer noted that implementation must still demonstrate every crash cut and boundary case and measure the maximum-shaped storage workload. No unresolved design findings were reported.
+
+## Design 20
+
+Bundle `5b40cdcedb7be946e2ff0d167eb24dc40a86a766c481b072e013ec47bbbbeae3`, individual hashes in `review/design-20/hashes.json`. This supersedes Design 19 after a self-audit found that R15 still put future receipt and outcome fields in a prospective grader payload. R20 defines separate pre-dispatch `grade_plan` and post-receipt `grade_outcome` objects and their transcript order, and adds exact negative tests. The Design 19 review is preserved but does not apply to this hash. Two independent reviews of Design 20 are required.
+
+## Design 21
+
+Bundle `f96514526047b13d58826cf1b2102cca53c18abfe549bdddb094ce0ae566050f`, individual hashes in `review/design-21/hashes.json`. This supersedes Design 20 after an independent Design 19 review found five additional ambiguities: human-review terminal transition, pre-placement ancestry union, family visit order, exact primary/comparison query and donor rosters, and proposal-to-grade purpose aliases. R21 specifies each behavior against the inherited implementations and adds corresponding falsification tests. Both independent reviews returned HOLD because earlier R14 language still prescribed source-registration-order visits. Their findings are recorded in Design 22 history below; neither report signs off Design 21.
+
+### Historical Design 19 independent review 2, HOLD
+
+The independent reviewer verified the Design 19 digest and inspected the five docs, inherited implementation and review history through Design 18. Row vectors, D1–D10 order: Source `1111111110` 9/10; Execution `1111111110` 9/10; Generation `1111111110` 9/10; Semantic complexity `1111111110` 9/10; Oracle `1111111110` 9/10; Verification `1111111110` 9/10; Diversity `1111111110` 9/10; Shortcuts `1111111110` 9/10; Scaling `1111111110` 9/10; Integration `1111111110` 9/10. D10 failed because human reviews had no signed admission transition to a reviewed terminal state.
+
+The reviewer identified these blocking majors:
+
+1. **Human review state (D10, all rows):** passing automation did not bind exact external review subjects, signatures, reviewer independence, disagreement and missing-review states, or a terminal transition. Fix: machine-checkable signed attestations on one immutable packet; test absent, partial, mismatched and conflicting review sets. Addressed in Design 21 R21.
+2. **Snapshot ancestry before placement (D2/D10, source/generation):** the full non-anchor ancestry union was not bound into anchor-only `intake._place` input. An added snapshot could bridge split families or conflict on shared OID parents after role assignment. Fix: verify all DAGs and cross-family components before placement, then pass only eligible anchor rows and bind the union root. Addressed in Design 21 R21.
+3. **Global nomination visit order (D2/D3, generation):** the 10,000 visit cap conflicted between source-registration order and canonical path/merge order, allowing different retained candidates. Fix: define the exact combined roster order, first skipped rank and suffix. Addressed in Design 21 R21.
+4. **7a populations (D2/D3, shortcuts):** inherited primary queries include quarantined non-retired rows while lawful donors exclude them; the earlier R16 wording removed rows from both and changed denominators. Fix: mode-specific query and per-query donor rosters from `verification.queries` and `_jobs` for both 7a and 7b. Addressed in Design 21 R21.
+5. **Proposal/grade aliases (D2/D3, shortcuts):** identical trees from transfer, self-restoration, aggregate and consensus had no exact purpose identity, so grade count and attribution were ambiguous. Fix: exact proposal class/rule and purpose fields, with aliases only within a full key. Addressed in Design 21 R21.
+
+The reviewer noted that inherited `intake._place` builds ancestry only from supplied rows; `interventions.expand` sorts encoded paths and consumes a single mixed-radix visit prefix; `attacks._predict` consumes the complete donor index; and `verification._jobs` distinguishes primary and comparison modes. This report is retained as failed Design 19 evidence and does not sign off a later bundle.
+
+### Design 21 independent review 1, HOLD
+
+The reviewer verified all five file hashes and the ordered bundle digest. They found two blockers: R14 still said the 10,000 visit cap ran in source-registration order while R21 specified canonical encoded-path order; and “complete lawful donor index” did not unambiguously say it was the exact per-query, per-mode filtered list passed to `_predict`. Scores: Source 10, Execution 10, Generation 9, Semantic complexity 10, Oracle 10, Verification 10, Diversity 10, Shortcuts 10, Scaling 10, Integration 10. The reviewer did not run the falsification suite. Design 22 specifies canonical visitation and exact `P` plus mode-specific `_predict` flags.
+
+### Design 21 independent review 2, HOLD
+
+The reviewer verified the five Design 21 file hashes and bundle digest. They found the same R14/R21 conflict and gave scores: Source 10, Execution 10, Generation 9, Semantic complexity 10, Oracle 10, Verification 10, Diversity 10, Shortcuts 10, Scaling 10, Integration 10. Their counterexample used two 6,000-visit streams whose source order opposed canonical path order; the retained prefix and winners could differ. They did not run the specified falsification suite or establish empirical behavior. Design 22 explicitly supersedes source-registration order and includes reversed registration, exact suffix and full-output comparison tests.
+
+### Design 22 independent review 1, PASS
+
+The reviewer verified all five member hashes and the ordered bundle digest. All ten rows scored 10/10 with D1–D10 vector `1111111111`; no findings. Their read-only trace confirmed canonical encoded-path order controls the shared 10,000-visit budget, signed catalogue order remains a provenance check, and the exact per-query/mode donor list and `_predict` flags match inherited `verification._jobs` and `attacks._predict`. Runtime falsifications and capacity measurements were not run, so this is design signoff only.
+
+### Design 22 independent review 2, HOLD
+
+The reviewer verified the Design 22 bundle and found that earlier R14/R15 paragraphs still stated one 64-site cap per `[path,source digest]`, while `contracts.md` and the inherited `interventions.limits` use one 64-site prefix per path across the family. They found no remaining nomination-order or donor-population mismatch. No complete 10/10 row scorecards were issued. Design 23 removes the stale source-specific-cap wording and adds the two-source 65-site boundary case.
+
+## Design 23
+
+Bundle `b8ee718433333ce67618f48a18336aff58f312552d8e56ccf0362a3567501734`, member hashes in `review/design-23/hashes.json`. This supersedes Design 22 by removing obsolete source-specific site-cap language from the plan and making the two-revision 64/65-site reference comparison explicit. Both independent Design 23 reviews returned HOLD; findings are recorded here.
+
+### Design 23 independent review 1, HOLD
+
+The reviewer verified all five Design 23 hashes and the ordered digest. They confirmed the site cap, canonical path visitation and donor population were now consistent. They found a candidate-order mismatch: the plan appended snapshot/source IDs after the inherited `_freeze` rank, while the inherited reducer sorts by rank followed by row position and proof. No complete scorecards were issued because this remained blocking. Design 24 specifies the exact `(_freeze_rank,row.position,row.proof)` order and forbids appended provenance tie-breaks.
+
+### Design 23 independent review 2, HOLD
+
+The reviewer verified the Design 23 bundle. Scores were Source 10, Execution 10, Generation 9, Semantic complexity 10, Oracle 10, Verification 10, Diversity 10, Shortcuts 10, Scaling 9, Integration 9. They found two stale conflicts: R13 said sites from different source digests could not share site identity, and the candidate order appended snapshot/source fields not present in inherited `_freeze`. The inherited limiter uses one 64-site prefix per path across revisions. Design 24 removes both conflicts and adds exact candidate tie-order assertions.
+
+## Design 24
+
+Bundle `142e50cd12567e412275d1ffff7ad9792b9cdba94faf7039cbfa9b58ee9002f6`, member hashes in `review/design-24/hashes.json`. This supersedes Design 23 by resolving the R13 source-identity statement and matching candidate ordering to the inherited `_freeze` rank followed by its `position` and `proof` tie-breaks. No additional snapshot/source/revision tie-break is permitted. Two fresh independent reviews of this exact bundle are required before user design approval is requested.
+
+### Design 24 independent review 1, PASS
+
+The reviewer verified all five hashes and the bundle digest, assigned `1111111111` (10/10) to all ten design rows, and reported no findings. They confirmed inherited site and candidate ordering, canonical path visits, donor modes, and the requested cold walks. Runtime tests and capacity measurements were not run.
+
+### Design 24 independent review 2, HOLD
+
+The reviewer verified the bundle and found that the suffix root included order-sensitive `CatalogueID`, while the acceptance test required identical suffix roots after reversing registration order. They also found stale R12 task wording requiring revision-specific site keys. Their score vectors had Generation 5/10, Scaling 8/10, Integration 5/10, with other rows 10/10. Design 25 records the suffix tuple and root but its root still included `CatalogueID`; Design 26 replaces it with a canonical order-independent roster root, keeps the ordered catalogue commitment in the outer result, and changes the stale site-key test.
+
+## Design 25
+
+Bundle `a40ed83fbc40b773b9b41df86d8157f06d29a2384ccd9c9d6e2ce1aeba46b947`, member hashes in `review/design-25/hashes.json`. This supersedes Design 24 by specifying the suffix cursor as `[path,first_unvisited_rank,total_path_product]`, replacing the former snapshot/stage cursor and binding expansion logs and multiplicity. One fresh review passed all rows 10/10; the other returned HOLD because the suffix root depended on order-sensitive CatalogueID and the task list retained a revision-specific site-key phrase. Design 26 resolves both.
+
+### Design 25 independent review 1, PASS
+
+All five hashes and the ordered bundle digest matched. All ten design rows scored 10/10 with `1111111111`, no findings. The reviewer verified the exact suffix tuple and inherited expansion log fields, site cap, candidate order and donor behavior. This is design-only evidence; tests and runtime measurements were not run.
+
+### Design 25 independent review 2, HOLD
+
+The reviewer verified all member hashes and found two blocking issues: the suffix root used order-sensitive CatalogueID even though reversed registration requires identical suffix roots; and R12 still required revision-specific site keys. They reported no further mismatch in visitation, candidate order, shared site cap or donor populations. Design 26 uses a canonical order-independent roster root for suffix commitments and changes the stale R12 test language.
+
+## Design 26
+
+Bundle `54dbcce0dd5f05a7183fa3defd73fe903250f7f792ba8d5b0a62454dfc642d5d`, member hashes in `review/design-26/hashes.json`. The suffix root now uses a canonical sorted registration-record root, inherited expansion range root, multiplicity, and ordered suffixes. The order-sensitive signed CatalogueID remains independently checked and bound by the outer nomination result. The inherited shared site key is explicit in the R12 test. Both fresh independent reviews below scored every row 10/10 with no findings. This clears the written-design review gate only; it does not approve implementation or establish runtime/capacity results.
+
+### Design 26 independent review 1, PASS
+
+Verified all five member hashes and the ordered bundle digest `54dbcce0dd5f05a7183fa3defd73fe903250f7f792ba8d5b0a62454dfc642d5d`. All ten rows scored 10/10 across D1–D10, no findings. Confirmed order-independent canonical roster and suffix roots, exact inherited range/multiplicity binding, separate order-sensitive CatalogueID validation, shared 64-site cap and inherited `_freeze` ordering. No edits or tests were performed.
+
+### Design 26 independent review 2, PASS
+
+Verified the same five hashes and ordered bundle digest. Source, Execution, Generation, Semantic complexity, Oracle, Verification, Diversity, Shortcuts, Scaling and Integration each scored 10/10 with vector `1111111111`; no findings. Confirmed the exact suffix tuple/root construction, reversed-registration invariance with signed-order replay checks, inherited site and candidate rules, and the remaining required cases. No edits or tests were performed.
+
+## Design 27
+
+Bundle `58874f7842a9ef12082f393c35656135d5c2cfbcfa14ce2adb58e38247a8360f`, member hashes in `review/design-27/hashes.json`. This adds pre-registered complexity-based agent time budgets in response to the owner's concern that advanced tasks need more solving time. Core tasks receive 600 seconds; advanced tasks receive 1,200 seconds, using the existing V13 default and upper calibration setting. Two independent raters assign tiers before exposure. Action, token, context, per-turn and command budgets remain fixed; the 150/155-second local code-check limits are separate and unchanged. Task instructions now require explicit owner approval after design review and before code. Two fresh independent reviews of this exact bundle returned one PASS and one HOLD; findings are recorded below.
+
+
+### Design 27 independent review 1, PASS
+
+All five hashes and the bundle digest matched. All ten rows scored 10/10 with `1111111111`, no findings. The reviewer confirmed core=600s, advanced=1,200s, two pre-exposure raters, unchanged non-time limits and separate 150/155-second code-check caps. No edits or tests were performed.
+
+### Design 27 independent review 2, HOLD
+
+The reviewer verified the bundle. Scores ranged from 5/10 to 7/10. Findings: (1) `budget_id` omitted exact attestation identities/signatures; (2) dependency between behavior changes and mapping to separate acceptance criteria lacked a reproducible rule and boundary cases; and (3) clock availability, authoritative host/event and exact-deadline submission lacked a defined tie rule. Design 28 commits complete attestation digests, defines the change map and expected tier cases, and specifies supervisor events on one monotonic clock with equality treated as timeout.
+
+## Design 28
+
+Bundle `f5a5baa7a104138b2bf35668f2ec04fd55ccea6be1e37b93eacaf9cf5ad2fe33`, member hashes in `review/design-28/hashes.json`. This tightens R22 with complete signed-attestation binding, a defined producer/consumer dependency map and reproducible core/advanced examples, plus exact signed availability/submission events and deadline tie handling. This version was superseded before review by Design 29, which adds one algorithmic-complexity boundary and its expected test.
+
+## Design 22
+
+Bundle `1c09230401f6c1015f59ba9e366d2528f03c208c7de05eb00336bfed4a9d6c55`, individual hashes in `review/design-22/hashes.json`. This supersedes Design 21 by reconciling its canonical encoded-path visit rule with earlier R14/R15 source-registration-order language. R21 controls the 10,000 visit budget, while signed catalogue order remains binding for provenance verification. Otherwise identical rosters re-signed in reversed registration order must produce identical canonical visitation. Two fresh independent reviews of this exact bundle are required before implementation.
+
+## Design 29
+
+Bundle `519e664acbe663f28fc10fdd49b60ce610db14f6d6a233fafc435d79dda310fd`, member hashes in `review/design-29/hashes.json`. This supersedes Design 28 by adding an advanced-tier boundary for a single algorithmic change with three independently graded invariants across three declared input classes and two explicit boundaries. Two fresh independent reviews of this exact bundle are pending.
+
+### Design 29 independent review 1, HOLD
+
+The reviewer verified the Design 29 bundle and found the task-clock event contract was not identical across documents: required fields were described differently, and sequence/timestamp ordering was not fully specified. They also found that behavior-change nodes and independent invariants could be subdivided or counted inconsistently because canonical identities and counterexample requirements were incomplete. Design 30 gives exact hashed IDs and schemas, requires isolate-only counterexamples for invariant independence, defines fixture partitions and boundary pairs, and gives one event schema with sequence 1/2 and strict timestamp order.
+
+### Design 29 independent review 2, HOLD
+
+The reviewer independently held the same bundle. They found the boundary between genuine algorithmic complexity and several renamed or overlapping checks was not reproducible, and task-clock terminal/availability ordering did not reject all malformed event sequences. Design 30 makes canonical IDs and acceptance evidence determine the tier, and explicitly rejects duplicate/reversed sequences, decreasing timestamps, early expiry, mismatched budgets and contradictory terminal records.
+
+## Design 30
+
+Bundle `8a4c35a428b47254dc6c8f7f472c3761eaae8016fd75bec95056e7c53795d385`, member hashes in `review/design-30/hashes.json`. This supersedes Design 29 by reconciling the exact change-map schema, canonical criterion/node/invariant IDs, independence evidence, finite fixture partitions, and task-clock event schema and ordering across contract, plan and falsification cases. Two fresh independent reviews of this exact bundle are in progress. This remains design-only; it does not authorize building or establish runtime/capacity results.
+
+## Design 31
+
+Bundle `d64f3d13b2f5afb2562fb018c5c133c67ebe5b37a6e2ced190baa69bda2035f4`, member hashes in `review/design-31/hashes.json`. A fresh reviewer held this bundle at 9/10 on semantic complexity. Findings: input predicate types, comparison behavior and `in` semantics were underspecified; change-node IDs did not bind outputs/dependencies; state paths could revisit nonconsecutive states despite the task wording; and the falsification suite did not explicitly test a second terminal event after a valid one. Design 32 defines the JSON predicate operations and types, hashes the full change-node record, disallows repeated states in the path, and names the later-terminal replay case.
+
+## Design 32
+
+Bundle `784c9b6dc95b34cb21c76562fd5255ce08e58bc0d1df01853dd5b5962961cb0f`, member hashes in `review/design-32/hashes.json`. This supersedes Design 31 with the four reviewer-directed fixes. Two fresh independent reviews of this exact bundle are pending. This remains design-only; no pipeline code has been built.
+
+## Design 33
+
+Bundle `7ff9576ffadf469f22f4616372f1aeaf67d1362ee9c899cd574e057998e83ccb`, member hashes in `review/design-33/hashes.json`. This supersedes Design 32 with explicit invariant-to-input-class mapping, identical wording for the three-node advanced rule, a combined full-path state-transition fixture, exact predicate operator semantics, and duplicate change-ID rejection. Two fresh independent reviews of this exact bundle are pending. This remains design-only; no pipeline code has been built.
+
+### Design 33 independent review 1, HOLD
+
+The reviewer verified all member hashes and the bundle digest. All rows scored 9/10 or higher except procedure at 8/10. The blocking finding was that distinct change-map rows could still describe one behavior by splitting its criteria, functions or output IDs, allowing the three-node rule to be reached by subdivision. Design 34 derives a canonical `behavior_id` from task, registered observable target, precondition and expected postcondition; all criteria in a node must share it and each ID can occur in only one row. The task list explicitly tests attempted splitting across criteria/functions/files.
+
+## Design 34
+
+Bundle `54f4184d3832a4e08eee512b3704c7f2bc8d95d2926c61b0dea50b9b7bfbf2e2`, member hashes in `review/design-34/hashes.json`. This supersedes Design 33 with the canonical behavior identity and anti-subdivision rule plus a named falsification. Two fresh independent reviews of this exact bundle are pending. This remains design-only; no pipeline code has been built.
+
+### Design 34 independent review 1, HOLD
+
+The reviewer verified the exact bundle and found that `behavior_id` included precondition. A single output target could therefore be split into different condition-specific behavior IDs and inflate the three-node advanced threshold. Design 35 defines behavior identity by canonical observable target only and requires a separate fixture showing each counted target can fail while the other two pass.
+
+## Design 35
+
+Bundle `9920115a46b561f0b058a2e57510556749f499f24371ad66d9dc31c37a94bce4`, member hashes in `review/design-35/hashes.json`. This supersedes Design 34 by deriving one behavior ID per canonical observable target, regardless of conditions or implementation locations, and requiring isolate-only failure fixtures for all three nodes used by rule (b). Two fresh independent reviews of this exact bundle are pending. This remains design-only; no pipeline code has been built.
+
+### Design 35 independent review 1, PASS
+
+The reviewer verified all hashes and the ordered bundle digest and scored all ten D1–D10 rows 10/10 with no findings. They confirmed the canonical observable-target behavior identity, one-row-per-ID rule and isolate-only failure cases close node subdivision for advanced rule (b). They also confirmed the R22 predicates, input-class mapping, state path, event ordering and V13 timing boundaries align across the packet.
+
+### Design 35 independent review 2, HOLD
+
+The reviewer verified the same bundle but held the semantic-complexity row because numeric/string “adjacent” boundary fixtures had no exact relation. Design 36 defines adjacency over sorted distinct values in the complete frozen fixture set and tests rejection of nonconsecutive pairs for numeric and string fields.
+
+## Design 36
+
+Bundle `a8cfe39ba758cefdc89b55fb8c90925aaa35f28762d0192010d0d29caa4edb6b`, member hashes in `review/design-36/hashes.json`. This supersedes Design 35 with an exact finite-fixture adjacency relation and boundary-pair falsification. Two fresh independent reviews of this exact bundle are pending. This remains design-only; no pipeline code has been built.
+
+### Design 36 independent review 1, PASS
+
+The reviewer verified the manifest and ordered bundle digest and scored all ten rows 10/10 with no findings. The finite frozen-fixture adjacency definition and nonconsecutive-pair test were confirmed consistent for number and string values.
+
+### Design 36 independent review 2, HOLD
+
+The reviewer verified the bundle but found input-class IDs had no canonical derivation or binding to fixture membership. Design 37 adds exact input-class records and hashes each ID from task, predicate and sorted fixture membership; the falsification suite changes membership, reuses IDs and checks predicate/content mismatch refusal.
+
+## Design 37
+
+Bundle `b9836413a88750f5725e5e29c9ba319e79ea36231940cc54ae16bda6ba7936d6`, member hashes in `review/design-37/hashes.json`. This supersedes Design 36 with canonical input-class identity and membership tests. Two fresh independent reviews of this exact bundle are pending. This remains design-only; no pipeline code has been built.
+
+### Design 37 independent review 1, PASS
+
+The reviewer verified every member hash and the ordered bundle digest and scored all ten rows 10/10. They confirmed exact input-class record and ID derivation, predicate-to-fixture membership, stale/duplicate ID rejection, boundary behavior, and consistency of the other R22 identities and rules.
+
+### Design 37 independent review 2, HOLD
+
+The reviewer verified the bundle but found RFC 8785 predicates permitted decimal numbers that inherited V13 `encode` cannot encode. Design 38 limits supported numeric values to integers, explicitly rejects floating-point values, and adds that rejection case to the falsification suite.
+
+## Design 38
+
+Bundle `ba10680bfd11d80dc8c6502f8159bd870ae2f2d02ff554882546ed58f62b3cb1`, member hashes in `review/design-38/hashes.json`. This supersedes Design 37 by aligning numeric predicate values with inherited encoder support. Two fresh independent reviews of this exact bundle passed every D1–D10 row at 10/10. This remains design-only; no pipeline code has been built.
+
+### Design 38 independent review 1, PASS
+
+The reviewer verified the five member hashes and ordered bundle digest and scored every D1–D10 row 10/10. They confirmed integer-only numeric values match inherited `encode`, input-class IDs bind exact predicate and fixture membership, and the remaining complexity, clock and budget rules are consistent.
+
+### Design 38 independent review 2, PASS
+
+The reviewer independently verified the same member hashes and bundle digest. All ten D1–D10 rows scored 10/10 with vector `1111111111`; no findings. They confirmed there is no unresolved R22 inconsistency or tier-inflation path, and the policy deadlines, paired budgets and separate code-check limits remain aligned.
+
+## Implementation advisory reviews, 2026-12-25
+
+Three internal subagents independently reviewed the changing implementation tree. These are advisory code reviews, not the required external, blind, independently authorized implementation attestations. None scored the implementation 10/10. Their final area scores, ordered as source, execution, task generation, answer reuse, verification, scaling and integration, were:
+
+| Advisory reviewer | Scores | Verdict |
+| --- | --- | --- |
+| A | 7, 7, 4, 7, 5, 4, 3 | HOLD |
+| B | 6, 6, 5, 6, 6, 5, 4 | HOLD |
+| C | 7, 7, 5, 7, 6, 5, 2 | HOLD |
+
+All three confirmed the frozen-view roster, exact proposal slot, ordered transition, lane-store layout and three-signer envelope validator fixes. They independently identified these remaining blockers: no production task-generation/scheduling path; no production resolver from grade receipts to raw cold-ledger records; no recomputation of phase 8 scientific counts/checks; no measured maximum-shaped planner/storage rehearsal or positive fresh-process 15-store run; no trusted execution provenance for later R22 states; absent fixed authority and authorized signatures; and missing full cohort/census acceptance. Focused LG3 test results were 75 passing tests. These reviews do not satisfy the formal three-external-review gate and do not authorize a 10/10 or DOD claim.
+
+### Implementation slice reviews, 2026-12-25
+
+Three fresh internal review agents inspected task generation/R22, cold receipts, and storage/phase-8 acceptance. These are not authorized external attestations. The task-generation review correctly identified the missing 8 MiB family-wide route check; this was added incrementally before route processing, with an oversized regression test. The same review alleged that criteria and invariant fixtures were required to pass and then required to fail. Inspection showed `_predicate_matches` is called for schema/field validation without requiring a true result; the existing advanced isolation tests exercise failing fixtures. That allegation is not a current defect. Package replay checks consistency against the nomination object supplied by its caller; source authenticity remains the responsibility of the fixed family nomination adapter and production caller.
+
+The receipt review confirmed the resolver helper exists but production custody does not invoke it, so the cold grade/outcome gate remains incomplete. The resolver now checks phase/lane, operation subject, task, canonical position, and authorized grader signature, but this does not close the missing production call site. The scale review confirmed the 32,760-row representative serialization fixture holds under the modeled external quota, while also confirming it does not invoke the real proposal planner or SQLite writer. The phase-8 reuse reducer remains unwired to raw 7a/7b evidence. Current full V13 result: 1,517 passed, 47 skipped; current LG3 result: 78 passed. DOD remains HOLD.
+
+## Generated-task real-agent diagnostic, 2026-12-25
+
+A controlled two-candidate nomination passed through `generate_task_packages` and `verify_task_generation` with finite task templates, frozen complexity evidence and test-only rater signatures. Generation root: `da418887fb963124593cadda949a9518ecc8f1004296cc4d9f8c72ec33601a26`. The diversity report contained two task families, two template IDs, two parameter instances, two starter trees, and one core plus one advanced task.
+
+Both packages were rendered and run using the authenticated local Codex CLI in isolated workspace-write sandboxes. Core finished in 23.21 seconds (exit 0, 600-second budget); advanced finished in 35.02 seconds (exit 0, 1,200-second budget). Hidden checks after execution passed 9 core cases and advanced parse/validation cases covering refunds, duplicate rows, zero cents, and aggregation. CLI usage reported 111,225 input and 1,138 output tokens for core, 113,315 input and 2,056 output tokens for advanced. No model name was present in the CLI event stream. Full attempt metadata and temporary workspaces are under `/private/tmp/lg3-v13-generated-*-20261225-retry1`.
+
+This is controlled diagnostic evidence only. The cohort has one synthetic source family, uses test-only rater signatures, and does not establish real-source yield, calibrated difficulty, production custody, or independent reviewed status. The fixed trust root is still absent. The production receipt resolver, phase-8 cold scientific recomputation, real maximum-shaped planner/storage measurement, and three authorized external implementation attestations remain open.
+
+### Local acceptance update, 2026-12-25
+
+The capacity rehearsal now uses the real proposal planner for the exact 32,760-query floor and obtains 1,048,320 proposals. With frozen quotas, the real admission function refuses before the dispatch callback. The safe admitted SQLite slice measures 800 proposal rows and 1,600 physical 70 KiB receipts across 7a/7b; each phase peaks at about 61 MB of database data, WAL peaks are 164,832 and 173,072 bytes, scratch peak is zero. This separates an actual writer measurement from the held maximum shape.
+
+Cold aggregate recomputation now rebuilds population and workload roots from supplied raw phase inputs and rejects source-row tampering. The production entry point requires those inputs and cannot accept signed counts alone. Production custody now refuses at phase 7a when the frozen stores do not provide a canonical signed grade packet. These fail-closed paths make the unresolved schema gap explicit; they do not complete production custody.
+
+Final local acceptance command used canonical temporary paths: `TMPDIR=/private/tmp PYTHONPATH=. .venv/bin/pytest -q tests/full_application_rl/v13 --basetemp=/private/tmp/lg3-v13-final2-20261225`. Result: 1,531 passed, 47 skipped in 215.56 seconds. Ruff check/format, diff check, and no-staged-changes check passed. Production DOD remains unmet because the fixed host authority root and three authorized external reviewers are unavailable, and the frozen stores lack the grade packet and phase-8 scientific source inputs.
+
+### Strict diversity-floor live check, 2026-12-25
+
+Generation now requires the finite template registry, rejects insufficient within-family variant capacity and rejects duplicate public variants across the generated cohort. The sorted unique variant roster is committed in `generation_root`. Focused assembly/execution tests pass 29/29. A fresh generator replay produced root `7465d5fee5d43eae41b0abb81136ccac44b3a3b8663c189216d5dd3760296425`, with one core and one advanced task and distinct templates/parameters. Real local Codex runs completed in 21.58 seconds (core, 600-second limit) and 35.79 seconds (advanced, 1,200-second limit), both exit 0. Post-run hidden checks passed 9 core cases and the advanced parser/aggregate cases. This remains controlled diagnostic evidence.
+
+### Latest follow-up review findings, 2026-12-25
+
+The three fresh internal reviewers returned task-generation 6/10, cold-custody 7/10, and capacity/integration 6/10. The cold-custody finding that raw grade operations were compared after sorting and receipt signer identity was not bound to the raw operation role is fixed. Canonical ordinal order is now checked, and each receipt signer must match the authorized role on that exact operation; the regression test passes. The capacity review's admission-root omission is fixed by including all supplied byte limits and resulting per-store logical-byte/page reservations. Zero-size cold payload limits are now rejected.
+
+Still open: limits are caller supplied rather than derived from and bound to the signed production operation plan; the 150-ID capacity fixture does not derive its 7b selection from 7a confirmed reuse results; the measured SQLite writer slice is smaller than a full selected 7b store and omits the full plan/approval/cold-payload sidecars; and there is no production generator caller or source-grounded template registry. The fresh Codex rerun attempt was blocked before task execution by local app-server `Operation not permitted`; earlier controlled successful agent evidence remains unchanged. Current verification is 96 LG3 tests and 1,535 V13 tests passing, 47 skipped. These internal reviews remain advisory and do not meet the three authorized external implementation-review requirement.
+
+The restricted-shell app-server failure was resolved with the approved host-context retry. Both controlled tasks then completed successfully (advanced 42.62 seconds; core 23.23 seconds), passed hidden checks, and were retained with generation inputs and a verified 11-file manifest under `results/full-application-rl/v13/local-generation-v3/diagnostics/controlled-agent-run-repeat-2026-12-25/`. This improves reproducibility evidence only; source-grounded cohort diversity and the production/authority gates above remain open.

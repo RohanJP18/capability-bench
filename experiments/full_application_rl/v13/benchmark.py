@@ -4,7 +4,9 @@ import ctypes
 import hashlib
 import multiprocessing
 import os
+import re
 import shutil
+import subprocess
 import sys
 from collections import Counter, deque
 from dataclasses import asdict
@@ -34,7 +36,24 @@ def detect(path):
             raise OSError("memory probe failed")
         free = info.free
     else:
-        free = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_AVPHYS_PAGES")
+        try:
+            page_size = os.sysconf("SC_PAGE_SIZE")
+            available_pages = os.sysconf("SC_AVPHYS_PAGES")
+        except (ValueError, OSError):
+            if sys.platform != "darwin":
+                raise
+            output = subprocess.check_output(["vm_stat"], text=True, timeout=5)
+            match = re.search(r"page size of (\d+) bytes", output)
+            if match is None:
+                raise OSError("memory probe failed") from None
+            page_size = int(match.group(1))
+            available_pages = 0
+            for label in ("Pages free", "Pages inactive", "Pages speculative"):
+                match = re.search(r"^" + re.escape(label) + r":\s+(\d+)\.", output, re.MULTILINE)
+                if match is None:
+                    raise OSError("memory probe failed") from None
+                available_pages += int(match.group(1))
+        free = page_size * available_pages
     cpu = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
     return dict(cpu=cpu, ram=free // MiB, disk=shutil.disk_usage(path).free // MiB)
 
@@ -79,7 +98,32 @@ def _limit(mib):
     if os.name != "nt":
         import resource
 
-        resource.setrlimit(resource.RLIMIT_AS, (mib * MiB,) * 2)
+        limit = mib * MiB
+        if sys.platform == "darwin":
+
+            class TimeValue(ctypes.Structure):
+                _fields_ = [("seconds", ctypes.c_int), ("microseconds", ctypes.c_int)]
+
+            class TaskInfo(ctypes.Structure):
+                _fields_ = [
+                    ("virtual_size", ctypes.c_uint64),
+                    ("resident_size", ctypes.c_uint64),
+                    ("resident_size_max", ctypes.c_uint64),
+                    ("user_time", TimeValue),
+                    ("system_time", TimeValue),
+                    ("policy", ctypes.c_int),
+                    ("suspend_count", ctypes.c_int),
+                ]
+
+            lib = ctypes.CDLL("/usr/lib/libSystem.B.dylib")
+            task = ctypes.c_uint32.in_dll(lib, "mach_task_self_").value
+            info = TaskInfo()
+            count = ctypes.c_uint32(ctypes.sizeof(info) // ctypes.sizeof(ctypes.c_int))
+            status = lib.task_info(task, 20, ctypes.byref(info), ctypes.byref(count))
+            if status != 0 or info.virtual_size == 0:
+                raise OSError("process memory probe failed")
+            limit += info.virtual_size
+        resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
         return
     from ctypes import wintypes as w
 
