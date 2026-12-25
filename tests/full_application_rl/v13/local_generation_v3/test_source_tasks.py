@@ -2,6 +2,7 @@ import pytest
 
 from experiments.full_application_rl.v13.local_generation_v3 import Hold, key
 from experiments.full_application_rl.v13.local_generation_v3.source_tasks import (
+    _may_be_advanced,
     _meets_advanced_complexity,
     _select_advanced_origins,
     source_task_diversity_report,
@@ -103,6 +104,16 @@ def test_advanced_complexity_requires_large_code_and_test_changes():
     assert not _meets_advanced_complexity(4, 1, 10, 8192)
     assert not _meets_advanced_complexity(4, 2, 9, 8192)
     assert not _meets_advanced_complexity(4, 2, 10, 8191)
+    assert _may_be_advanced({"production_paths": 4, "test_paths": 2})
+    assert not _may_be_advanced({"production_paths": 3, "test_paths": 4})
+
+
+def test_hold_report_escapes_non_utf8_surrogate_text(tmp_path):
+    from tools.lg3_real_source_tasks import _dump
+
+    path = tmp_path / "hold.json"
+    _dump(path, {"captured": "invalid byte surrogate: \udcff"})
+    assert path.read_text() == '{\n  "captured": "invalid byte surrogate: \\udcff"\n}\n'
 
 
 def test_tier_selection_reserves_advanced_for_sources_without_core():

@@ -20,7 +20,7 @@ from experiments.full_application_rl.v13.local_generation_v3.source_tasks import
 
 
 def _dump(path, value):
-    path.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, ensure_ascii=True) + "\n")
 
 
 def _read_workspace(task, workspace):

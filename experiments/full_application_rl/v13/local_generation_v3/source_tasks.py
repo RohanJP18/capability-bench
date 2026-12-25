@@ -322,6 +322,11 @@ def _meets_advanced_complexity(production_paths, test_paths, test_cases, product
     )
 
 
+def _may_be_advanced(metrics):
+    """Keep every candidate that can meet the advanced file/test threshold in scan."""
+    return metrics["production_paths"] >= 4 and metrics["test_paths"] >= 2
+
+
 def _select_advanced_origins(admitted, advanced_count):
     advanced_rows = [row for row in admitted if "advanced" in row["tiers"]]
     forced = {row["origin"] for row in advanced_rows if "core" not in row["tiers"]}
@@ -394,11 +399,7 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
             ),
             reverse=True,
         )
-        advanced_candidates = [
-            pair
-            for pair in candidates
-            if pair[1]["production_paths"] >= 2 and pair[1]["test_paths"] >= 2
-        ]
+        advanced_candidates = [pair for pair in candidates if _may_be_advanced(pair[1])]
         core_candidates = [pair for pair in candidates if pair not in advanced_candidates]
         scan = advanced_candidates[:16] + core_candidates[:8]
         tier_admissions = {}
