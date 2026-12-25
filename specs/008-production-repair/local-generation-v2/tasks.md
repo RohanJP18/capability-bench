@@ -1,0 +1,50 @@
+# LG2 work orders and checks
+
+All paths below are relative to the approved `experiments/full_application_rl/v13/local_generation_v2` and `tests/full_application_rl/v13/local_generation_v2`. The six Spec Kit files, one ADR, three living docs and `results/full-application-rl/v13/local-generation-v2` are the other approved paths. No edits elsewhere. Freeze before coding. Each task starts with failing named tests and ends with their green transcripts. Keep each command, hash, stdout and errors in `tdd/<unique ID>` under the new results root. All measured evidence lives in `<run>/evidence.sqlite3` with `manifest.json` and `report.json`. The review freeze covers the complete implementation, plan, predecessor identities and raw release roots. Keep failure logs, never count retries as new examples.
+
+## Task 1 — intake and eligibility
+`intake.py`, `test_intake.py`. Implement `load(row) → Source`, `starter(source,files) → ID`, `ancestry` and roster admission. Read Git modes in addition to the original manifest. Exact-byte, ancestry, casefold and role checks before eligibility. Test `test_intake` with a pinned open source and altered revision/approval, `test_projection` with identical projected H/B/D trees and changed mode, `test_ancestry` with missing history and a transitive bridge after 5,000 revisions. Evidence at intake and static events. Rows 1,3,7 and integration.
+
+## Task 2 — isolated observation
+`tracing.py`, `test_tracing.py`. Build the reviewed tracing program and validate its physical observations. `test_trace` verifies invocation, caller, ordinal, definition/use, byte offset and exact class-aware field framing, refuses fake integers, changed branch and missing return. `test_isolation` checks missing markers, fabricated success, abort, and a real clean pair in the discovery run. Positive and altered receipts are separate. Evidence at native and probe events. Rows 2,4.
+
+## Task 3 — generation and intervention
+`interventions.py`, `test_interventions.py`. Build static census, one common edit and ranking path, H/B and dependency masks including triples. `test_proposal` denies two-file B, empty edit, wrong parent, wrong or missing witness. `test_interventions` exercises 4/8 masks, substituted tree and ordinal, unrelated pair, passing partial and use controls. `test_tags` requires a minimal legal sequence and reversible feature closure, rejects illegal prefixes, mixed features and changed outcome on replay. Evidence at nominations, masks and intervention events. Rows 3,4.
+
+## Task 4 — grading, challenges and transfer
+`verification.py`, `test_verification.py`. Recompute C05 typed and native controls, independent challenge results and R7/R12/R13 projections. `test_controls` is positive on a distinct alternate and quarantines NOP 999 vs starter 0, swapped int/bool and replay. `test_challenges` checks 142/150 vs 143/150, held survivor, unknown never resolved and out-of-order receipts. `test_lookup` uses missing ancestry, shared-revision and transitive controls, insertions/deletions, role collision, planted clone and unrelated negatives. `test_sweeps` checks original/selected membership, both modes, missing physical receipts and 1 vs 2 solves in 20. Evidence at signed controls, challenges, graph, assignments and attack jobs. Rows 5–8.
+
+## Task 5 — separate custody
+`custody.py`, `test_custody.py`. Use F5, R4–R6 and R10–R15 for staged private inputs, evidence checks and external detached verification. `test_stages` walks test actors through 0–8 with 7a/7b and rejects missing trio, empty lane, altered subject, missing or false verification, replayed permit, mismatched parent, leaked child variable and premature evaluation. `test_recovery` interrupts a claimed child and denies a new permit. `test_authority` distinguishes a fixture from authentic operator authority and verifies absent trust is HOLD. Evidence includes local ledgers, lane commitments and stage receipts. Rows 1,5–8,10.
+
+## Task 6 — integration, replay and scaling
+`__init__.py`, `__main__.py`, `audit.py`, test package initializer, `test_cli.py` and `test_audit.py`. `test_cli` checks correct prepared discovery lock, changed or absent pin, missing authority and signed path separation. `test_replay` checks chain, producer, manifests, signed inputs, altered observation, partial and duplicate attempts. `test_scheduler` verifies worker detection and limits, queue refusal and interrupted write. Run two independent physical flow trials, one open study, compare matched semantic IDs and distinct physical attempts. Rows 9,10 and entire integration. Record uncertainty over runtime evidence and external dependencies separately.
+
+Use the repository venv with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`. From PowerShell set `$p=".venv/Scripts/python.exe"`, `$a="experiments/full_application_rl/v13/local_generation_v2"`, `$b="tests/full_application_rl/v13/local_generation_v2"`, `$m="experiments.full_application_rl.v13.local_generation_v2"`. `& $p -B -m pytest -p no:cacheprovider -W error -q --tb=short $b -k <test_name>` for the red and green step, removing the filter for the suite and using `tests/full_application_rl/v13` for all V13. Fresh `--basetemp` for each. Run `.venv/Scripts/ruff.exe check --no-cache $a $b` and `.venv/Scripts/ruff.exe format --no-cache --check $a $b`. Run `& $p -B -m $m prepare --input flow`, then `& $p -B -m $m check --profile discovery --input flow --input-lock $inputId --run $freshName` and `& $p -B -m $m verify --run $freshName --lock $release`. Repeat with the other input and disjoint fresh names. Require strict replay equality, exact counts and physical disjointness. No unauthorized model or user code.
+
+### R2 additional failing controls
+
+Apply `contracts.md` section 6 before earlier wording, including the changed job counts. Use the same per-test commands and TDD evidence paths. Record evidence in the indicated operation and the cold replay.
+
+| Task | Test | Required outcome and audit scope |
+| --- | --- | --- |
+| 1 | test_bootstrap, test_projection | No developer visibility for newcomer inventory. Exposed copy refused. Missing signature holds and wrong signature rejects. Private overlays share one public ID and have different runnable IDs. Unsupported 100755 refused before Docker, real mode 0644 checked inside. |
+| 2 | test_native_join | Exact registered selector and input at native call, edited generator expression, expected branch and matching span after insertion. Refuse skipped producer, equal sibling, altered span, changed ordinal and new exception. |
+| 3 | test_ranking | 64 vs 65 sites, 4 vs 5 substitutions and 10,000 vs 10,001 combinations. Stable under reversal. H insertion and deletion exact reversals and coincident boundaries denied. Two different private panels leave public candidate ID unchanged. |
+| 3 | test_crossover | Positive flow and three-hop control, passing partial or changed site refused. Reject prefix-length plus final-digit comparison returning 4,5,6,7 with all 6 control, also with added identity hop. Repeat at stage 6 and offline. |
+| 4 | test_pair | Separate two fresh unseen variants, reject reused alternate, early disclosure, missing startup, invalid negative, repeated physical nonce or false rejection. Retain survivor in denominator. |
+| 4 | test_mechanisms | Literal-only group, n²/Σnᵢ² of 19 vs 20, five new on the pair vs five previously registered, 9 vs 10 executed capabilities and signed identity agreement. |
+| 4 | test_detector, test_baselines | Count all 100 planted, limit distinct alerts to 10/100. Retain name, literal and blind prompt decisions. Unsupported H alignment and forbidden primary donor are explicit. A valid secondary-only solve prevents selection. Exercise quarantined train queries without making them donors. |
+| 5,6 | test_transport | Signed test-only canonical bytes, missing trio, wrong signature vs missing trust, expired grant, claimed child crash, equal scope with retained nonce, altered attrition and missing raw child despite a signed root. Verify ordered 6→7a→7b→8 with authorized transfer and aggregate, no coordinator counts. |
+
+### R3 profile retest
+
+Tasks 2/3/6, `test_profiles`. Test routing on generic H/B controls, a legal strict comparison with no local assignment, and a direct integer conversion with no constructor and valid extended interaction. Refuse flow missing only the constructor, missing an executed integer read or substituting a different profile, both before admission and in the offline reducer. The same test command, evidence paths and immutable profile selection in section 7 apply.
+
+### R4 controls
+
+Use the same evidence and commands. Add `test_crossover` checking the independent two-digit decimal pair with parsed 1,11,2,12 and XOR 2, reject before field recoding, repeat as a triple, stage 6 and offline. Extend `test_ranking` to refuse alternative adjacent history hunks, check repeated-byte prefix priority and count materializations of the 256³ triple with complete skip receipt and zero visits beyond rank 9,999. Extend `test_pair` for duplicate approved tokens before assignment versus mismatched bytes after registration, with exact denominator and unresolved counts. Extend `test_sweeps` and `test_transport` for a private bridge A–E–B after local signature, unchanged local root, both training queries retained, no bridge donors, stale or invented global mapping refused and no return disclosure.
+
+### R5 cross-profile order
+
+Tasks 2, 3 and 6. Extend `test_ranking` and `test_profiles` through fresh enumeration and replay. Three modules implement a strict sibling path using g(f(x)) and two modules provide a separate extended direct edge. Require both profiles in healthy nominations in producer order. Reverse inputs and repeat an identical path. After 9,999 earlier tuples only the next strict tuple may be visited. Verify identical emitted IDs and skip digest under reversal and repetition, retain multiplicity separately and reject a changed callsite on replay. At most 10,000 visited. No count of Cartesian excess as admitted examples.

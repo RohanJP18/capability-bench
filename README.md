@@ -2,7 +2,15 @@
 
 A research pipeline for building **executable program-repair tasks**, checking their graders and measuring whether a coding policy gets enough varied reward to learn.
 
-[Latest report](results/full-application-rl/v11/report.md) · [V11 environment](experiments/full_application_rl/v11/) · [Architecture](specs/006-critique-remediation/README.md#actual-architecture) · [Tests](tests/full_application_rl/v11/)
+[V12 engineering review](specs/007-repository-sft-v12/review.md) · [Seven phase specifications](specs/007-repository-sft-v12/) · [V12 implementation](experiments/full_application_rl/v12/) · [V12 tests](tests/full_application_rl/v12/)
+
+## V12 repository repair data
+
+Five Python repositories yielded 552 distinct repair tasks after verification and deduplication. A public-example search script solved 74 of 145 selected tasks. The training split contributed **48 verified scripted trajectories**. The [review](specs/007-repository-sft-v12/review.md) explains the task mix, regression checks, loss masks, evidence files and reproduction commands.
+
+To audit the existing local run, execute `results/capability-training/v/Scripts/python.exe -B -m experiments.full_application_rl.v12.audit`. The batch experiment used Docker BuildKit. Interactive container startup remains unverified, and independent expert demonstrations have yet to be collected.
+
+[V11 report](results/full-application-rl/v11/report.md) · [V11 environment](experiments/full_application_rl/v11/) · [V11 architecture](specs/006-critique-remediation/README.md#actual-architecture) · [V11 tests](tests/full_application_rl/v11/)
 
 ## The decision in V11
 
