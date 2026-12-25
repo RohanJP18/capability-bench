@@ -19,7 +19,7 @@
 
 - [x] Build the request from the actual upstream change record and source tests. Keep source identity and private expected patch out of the agent-visible prompt unless the source project itself exposes them.
 - [x] Use real project setup files and real test paths in each public workspace. Freeze each project's exact command and dependencies before any agent run.
-- [x] Require advanced tasks to span at least two production files, two changed test files, and two changed test cases. Bind the evidence and 600/1,200-second budget. This remains a structural proxy until agent outcomes calibrate difficulty.
+- [x] Require advanced tasks to span at least three production files, two changed test files, ten changed test cases, and 8 KiB of production edits. Bind the evidence and 600/1,200-second budget. Calibrate against real agent outcomes and report the observed time gap without claiming minute-long solves.
 - [x] Require distinct source projects, source tree roots, test evidence, and starter trees across the ten family slots. Report all remaining overlap directly.
 - [x] Probe deterministic H construction at 10, 50, 100, 250, 500, 1,000 and 10,000. Report the uncapped pinned-history ceiling, rejected candidates without refill, source coverage, task uniqueness, path overlap, complexity mix and prompt/budget ranges. Docker and agent admission remain separate.
 
@@ -29,7 +29,7 @@
 - [ ] Run the same full acceptance set on the generated starter and require at least one relevant failure. Classify build/import/dependency errors separately as infrastructure holds.
 - [x] Add a manually triggered GitHub Actions workflow that fetches and verifies pinned sources, builds the isolated runner, generates H tasks, writes a readable job summary, and uploads starter workspaces.
 - [x] Run local coding agents on the previous ten-task cohort with fixed budgets and retain diagnostic timings, task outcomes and final workspace records.
-- [ ] Run local coding agents on the stronger-threshold cohort after GitHub admits its clean fixes and defective starters.
+- [x] Run local coding agents on the stronger-threshold cohort after GitHub admits its clean fixes and defective starters. All ten exited successfully with no timeouts; retain the test and environment caveats in the plan.
 - [ ] Grade each submitted tree with the project tests and separate hidden behavior checks. Reject test edits and unrelated project-tree changes.
-- [x] Produce and replay the diversity report from source, task, test, repair, and complexity records. Agent-run diversity remains pending.
+- [x] Produce and replay the diversity report from source, task, test, repair, and complexity records. The ten-run diagnostic cohort spans ten projects and four advanced tasks; this small sample does not establish long-run outcome diversity.
 - [ ] Run the full V13 tests. Ruff, format, `git diff --check`, and the local LG3 suite were attempted; 86 tests passed and 12 storage-capacity tests held because the host had about 116 MiB free. Update the handoff with exact counts, timings, failures, and unresolved production gates.
