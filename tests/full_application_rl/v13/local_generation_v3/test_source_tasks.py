@@ -99,13 +99,13 @@ def test_diversity_report_counts_source_and_behavioral_dimensions():
 
 
 def test_advanced_complexity_requires_large_code_and_test_changes():
-    assert _meets_advanced_complexity(4, 2, 10, 8192)
-    assert not _meets_advanced_complexity(3, 2, 10, 8192)
-    assert not _meets_advanced_complexity(4, 1, 10, 8192)
-    assert not _meets_advanced_complexity(4, 2, 9, 8192)
-    assert not _meets_advanced_complexity(4, 2, 10, 8191)
-    assert _may_be_advanced({"production_paths": 4, "test_paths": 2})
-    assert not _may_be_advanced({"production_paths": 3, "test_paths": 4})
+    assert _meets_advanced_complexity(3, 2, 10, 8192)
+    assert not _meets_advanced_complexity(2, 2, 10, 8192)
+    assert not _meets_advanced_complexity(3, 1, 10, 8192)
+    assert not _meets_advanced_complexity(3, 2, 9, 8192)
+    assert not _meets_advanced_complexity(3, 2, 10, 8191)
+    assert _may_be_advanced({"production_paths": 3, "test_paths": 2})
+    assert not _may_be_advanced({"production_paths": 2, "test_paths": 4})
 
 
 def test_hold_report_escapes_non_utf8_surrogate_text(tmp_path):

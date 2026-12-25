@@ -318,13 +318,13 @@ def _lead_metrics(lead, restored):
 def _meets_advanced_complexity(production_paths, test_paths, test_cases, production_bytes):
     """Require a large real code change and broad tests for the longer budget."""
     return (
-        production_paths >= 4 and test_paths >= 2 and test_cases >= 10 and production_bytes >= 8192
+        production_paths >= 3 and test_paths >= 2 and test_cases >= 10 and production_bytes >= 8192
     )
 
 
 def _may_be_advanced(metrics):
     """Keep every candidate that can meet the advanced file/test threshold in scan."""
-    return metrics["production_paths"] >= 4 and metrics["test_paths"] >= 2
+    return metrics["production_paths"] >= 3 and metrics["test_paths"] >= 2
 
 
 def _select_advanced_origins(admitted, advanced_count):

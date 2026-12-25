@@ -90,7 +90,7 @@ def _summarize(size, results):
     large_change_rows = [
         row
         for row in rows
-        if row["production_file_count"] >= 4
+        if row["production_file_count"] >= 3
         and row["changed_test_file_count"] >= 2
         and row["test_cases"] >= 10
         and row["production_bytes"] >= 8192
