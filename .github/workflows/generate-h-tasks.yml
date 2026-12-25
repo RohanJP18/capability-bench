@@ -1,6 +1,9 @@
 name: Generate H source-grounded tasks
 
 on:
+  push:
+    branches:
+      - feature/coding-rl-v1
   workflow_dispatch:
 
 permissions:
