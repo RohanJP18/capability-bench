@@ -320,6 +320,27 @@ def _meets_advanced_complexity(production_paths, test_paths, test_cases):
     return production_paths >= 2 and test_paths >= 2 and test_cases >= 2
 
 
+def _select_advanced_origins(admitted, advanced_count):
+    advanced_rows = [row for row in admitted if "advanced" in row["tiers"]]
+    forced = {row["origin"] for row in advanced_rows if "core" not in row["tiers"]}
+    need(len(advanced_rows) >= advanced_count, "insufficient verified advanced source tasks")
+    need(
+        len(forced) <= advanced_count,
+        "too many source families lack a verified core task for the requested tier mix",
+    )
+    ranked = sorted(
+        (row for row in advanced_rows if row["origin"] not in forced),
+        key=lambda row: (
+            row["tiers"]["advanced"][0]["source"]["production_file_count"]
+            + row["tiers"]["advanced"][0]["source"]["changed_test_file_count"],
+            row["origin"],
+        ),
+        reverse=True,
+    )
+    selected = forced | {row["origin"] for row in ranked[: advanced_count - len(forced)]}
+    return selected
+
+
 def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_count=4):
     """Build a deterministic cohort admitted by real clean-pass/starter-fail tests."""
     from ..local_generation import generators, sources
@@ -432,22 +453,20 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
             )
         admitted.append({"origin": row["origin"], "tiers": tier_admissions})
 
-    advanced_rows = sorted(
-        (row for row in admitted if "advanced" in row["tiers"]),
-        key=lambda row: (
-            row["tiers"]["advanced"][0]["source"]["production_file_count"]
-            + row["tiers"]["advanced"][0]["source"]["changed_test_file_count"],
-            row["origin"],
-        ),
-        reverse=True,
-    )
-    need(len(advanced_rows) >= advanced_count, "insufficient verified advanced source tasks")
-    advanced_origins = {row["origin"] for row in advanced_rows[:advanced_count]}
+    try:
+        advanced_origins = _select_advanced_origins(admitted, advanced_count)
+    except Hold as exc:
+        raise SourceCohortHold(str(exc), attempts) from exc
     selected = []
     selected_evidence = []
     for row in admitted:
         tier = "advanced" if row["origin"] in advanced_origins else "core"
-        need(tier in row["tiers"], f"source has no verified {tier} task: {row['origin']}")
+        if tier not in row["tiers"]:
+            raise SourceCohortHold(
+                f"source has no verified {tier} task: {row['origin']}; "
+                f"available tiers={sorted(row['tiers'])}",
+                attempts,
+            )
         task, evidence = row["tiers"][tier]
         selected.append(task)
         selected_evidence.append(evidence)

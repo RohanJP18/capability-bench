@@ -1,8 +1,9 @@
 import pytest
 
-from experiments.full_application_rl.v13.local_generation_v3 import key
+from experiments.full_application_rl.v13.local_generation_v3 import Hold, key
 from experiments.full_application_rl.v13.local_generation_v3.source_tasks import (
     _meets_advanced_complexity,
+    _select_advanced_origins,
     source_task_diversity_report,
     write_source_tree,
 )
@@ -65,3 +66,32 @@ def test_advanced_complexity_requires_multiple_code_and_test_cases():
     assert not _meets_advanced_complexity(2, 2, 1)
     assert not _meets_advanced_complexity(2, 1, 4)
     assert not _meets_advanced_complexity(1, 4, 10)
+
+
+def test_tier_selection_reserves_advanced_for_sources_without_core():
+    def advanced(code, tests):
+        return {
+            "source": {
+                "production_file_count": code,
+                "changed_test_file_count": tests,
+            }
+        }
+
+    admitted = [
+        {"origin": "org/forced", "tiers": {"advanced": [advanced(2, 2)]}},
+        {
+            "origin": "org/preferred",
+            "tiers": {"core": [None], "advanced": [advanced(4, 4)]},
+        },
+        {
+            "origin": "org/other",
+            "tiers": {"core": [None], "advanced": [advanced(2, 2)]},
+        },
+        {"origin": "org/core", "tiers": {"core": [None]}},
+    ]
+
+    selected = _select_advanced_origins(admitted, advanced_count=2)
+
+    assert selected == {"org/forced", "org/preferred"}
+    with pytest.raises(Hold, match="too many source families lack a verified core"):
+        _select_advanced_origins(admitted[:1], advanced_count=0)
