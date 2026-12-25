@@ -89,6 +89,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lg3-h-admission-hold-${{ github.run_number }}
-          path: ${{ runner.temp }}/lg3-source-tasks/generation_hold.json
+          path: |
+            ${{ runner.temp }}/lg3-source-tasks/generation_hold.json
+            ${{ runner.temp }}/lg3-source-tasks/candidate_attempts.json
           if-no-files-found: warn
           retention-days: 14

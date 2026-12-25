@@ -82,6 +82,7 @@ def run(output_root, *, run_agents=True):
     try:
         cohort = build_source_task_cohort()
     except SourceCohortHold as exc:
+        _dump(root / "candidate_attempts.json", exc.attempts)
         _dump(
             root / "generation_hold.json",
             {"reason": str(exc), "attempt_count": len(exc.attempts)},
