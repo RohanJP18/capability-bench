@@ -124,9 +124,9 @@ def image_id():
     return (ROOT / "image.txt").read_text().strip()
 
 
-def batch(files, script, args=(), timeout=90):
+def batch(files, script, args=(), timeout=90, *, property_tests=False):
     """Networkless BuildKit execution for pinned inputs and scripted controls only."""
-    context = deps()
+    context = deps(property_tests=True) if property_tests else deps()
     context["input/snapshot.tar.gz"] = package(files)
     context["input/job.py"] = (
         "import sys,tarfile,os\nos.chdir('/tmp/work')\n"

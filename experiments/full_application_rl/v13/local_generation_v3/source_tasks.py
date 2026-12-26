@@ -1,9 +1,11 @@
 """Build repository repair tasks from approved source history, without task templates."""
 
+import ast
 import hashlib
 import json
 import time
-from ast import NodeVisitor, parse
+import warnings
+from collections import Counter
 from pathlib import Path
 
 from . import Hold, key, need, require, valid_id
@@ -78,22 +80,48 @@ def _commit_message(git_dir, fix):
     return result
 
 
-class _TestShape(NodeVisitor):
-    def __init__(self):
-        self.cases = 0
-        self.assertions = 0
+def _edit_bytes(before, after):
+    """Count removed and added line bytes, cancelling identical lines including moves."""
+    old = Counter(before.splitlines(keepends=True))
+    new = Counter(after.splitlines(keepends=True))
+    return sum(len(line) * abs(old[line] - new[line]) for line in old.keys() | new.keys())
 
-    def visit_FunctionDef(self, node):
-        self.cases += int(node.name.startswith("test_"))
-        self.generic_visit(node)
 
-    def visit_AsyncFunctionDef(self, node):
-        self.cases += int(node.name.startswith("test_"))
-        self.generic_visit(node)
+def _test_inventory(raw, path):
+    """Match Python test definitions by class and name, independent of line numbers."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", SyntaxWarning)
+        try:
+            tree = ast.parse(raw, filename=path)
+        except (SyntaxError, ValueError, RecursionError) as exc:
+            raise Hold("upstream changed test file cannot be parsed") from exc
+    cases = {}
+    scopes = [((), tree)]
+    while scopes:
+        prefix, scope = scopes.pop()
+        for node in scope.body:
+            if isinstance(node, ast.ClassDef):
+                scopes.append(((*prefix, node.name), node))
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith(
+                "test_"
+            ):
+                cases[(*prefix, node.name)] = node
+    return cases
 
-    def visit_Assert(self, node):
-        self.assertions += 1
-        self.generic_visit(node)
+
+def _test_changes(before, after, path):
+    old = _test_inventory(before, path)
+    new = _test_inventory(after, path)
+    try:
+        changed = [
+            node
+            for name, node in new.items()
+            if name not in old or ast.dump(old[name]) != ast.dump(node)
+        ]
+    except RecursionError as exc:
+        raise Hold("upstream changed test file cannot be parsed") from exc
+    assertions = sum(isinstance(n, ast.Assert) for case in changed for n in ast.walk(case))
+    return len(new), len(changed), assertions
 
 
 def build_history_task(source, lead, restored):
@@ -188,13 +216,16 @@ def build_history_task(source, lead, restored):
         set(source.record["plan"]["suite"]) - set(registered_test_paths)
     )
     acceptance_test_paths = sorted(set(test_paths) | set(registered_test_paths))
-    test_shape = _TestShape()
-    for path in sorted(set(changed_tests)):
-        try:
-            test_shape.visit(parse(starter_files[path], filename=path))
-        except (SyntaxError, ValueError, RecursionError) as exc:
-            raise Hold("upstream changed test file cannot be parsed") from exc
-    need(test_shape.cases >= 1, "changed upstream tests contain no recognized test cases")
+    case_total = changed_cases = changed_assertions = 0
+    for path in test_paths:
+        total, cases, assertions = _test_changes(
+            parent_files.get(path, b""), reference_files[path], path
+        )
+        case_total += total
+        changed_cases += cases
+        changed_assertions += assertions
+    # Fixture-only changes can still expose a real regression in existing tests.
+    need(case_total >= 1, "changed upstream tests contain no recognized test cases")
     source_roots = source.record["plan"]["roots"]
     package_roots = [
         root for root in source_roots if any(path.startswith(root + "/") for path in starter_files)
@@ -226,15 +257,13 @@ def build_history_task(source, lead, restored):
     )
     need(valid_id(task_id), "invalid source task identity")
     production_bytes = sum(
-        len(blobs[edit["before"]]) + len(blobs[edit["after"]]) for edit in lead["production"]
+        _edit_bytes(parent_files[path], reference_files[path]) for path in production_paths
     )
     test_bytes = sum(
-        len(blobs[edit["before"]]) + len(blobs[edit["after"]])
-        for edit in lead["tests"]
-        if edit["before"].strip("0") and edit["after"].strip("0")
+        _edit_bytes(parent_files.get(path, b""), reference_files[path]) for path in test_paths
     )
     advanced = _meets_advanced_complexity(
-        len(production_paths), len(set(changed_tests)), test_shape.cases, production_bytes
+        len(production_paths), len(test_paths), changed_cases, production_bytes
     )
     tier = "advanced" if advanced else "core"
     prompt = (
@@ -269,9 +298,9 @@ def build_history_task(source, lead, restored):
         "test_edit_bytes": test_bytes,
         "production_file_count": len(production_paths),
         "changed_test_file_count": len(set(changed_tests)),
-        "changed_test_case_count": test_shape.cases,
-        "changed_test_assertion_count": test_shape.assertions,
-        "complexity_rule": "multi_file_large_change_v3",
+        "changed_test_case_count": changed_cases,
+        "changed_test_assertion_count": changed_assertions,
+        "complexity_rule": "changed_lines_and_test_definitions_v4",
         "complexity_tier": tier,
         "limits": {
             "actions": 32,
@@ -298,13 +327,9 @@ def build_history_task(source, lead, restored):
     }
 
 
-def _lead_metrics(lead, restored):
+def _lead_metrics(lead, row):
     """Return exact edit-shape dimensions used to stratify source candidates."""
-    restored_by_fix = {row["fix"]: row for row in restored}
-    if lead["fix"] not in restored_by_fix:
-        return None
-    row = restored_by_fix[lead["fix"]]
-    if row.get("disposition") != "static_only":
+    if not row or row["fix"] != lead["fix"] or row.get("disposition") != "static_only":
         return None
     return {
         "production_paths": len(lead["production"]),
@@ -349,19 +374,43 @@ def _select_advanced_origins(admitted, advanced_count):
     return selected
 
 
-def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_count=4):
+def _has_failure_witness(task, reference, starter):
+    """A failure must come from a changed test file and pass on the reference."""
+    if (
+        reference["state"] != "passed"
+        or starter["state"] != "failed"
+        or starter.get("exit_code") != 1
+        or not reference.get("collected")
+        or reference["collected"] != starter.get("collected")
+    ):
+        return False
+    passed = set(reference["passed"])
+    changed = set(task["source"]["test_paths"])
+    return any(
+        node in passed and node.partition("::")[0] in changed
+        for node in starter.get("call_failures", [])
+    )
+
+
+def build_source_task_cohort(
+    source_specs=None, *, family_count=10, advanced_count=4, preview=False
+):
     """Build a deterministic cohort admitted by real clean-pass/starter-fail tests."""
     from ..local_generation import generators, sources
 
     if source_specs is None:
         source_specs = sources.OPEN[:family_count]
     require(
-        type(source_specs) is list
+        type(family_count) is int
+        and family_count == 10
+        and type(source_specs) is list
         and len(source_specs) == family_count
+        and all(spec in sources.OPEN[:family_count] for spec in source_specs)
         and len({row["origin"] for row in source_specs}) == len(source_specs),
         "source roster lacks distinct approved projects",
     )
-    require(1 <= advanced_count < family_count, "invalid complexity mix")
+    require(type(advanced_count) is int and advanced_count == 4, "invalid complexity mix")
+    require(type(preview) is bool, "invalid preview flag")
     rows = []
     for spec in source_specs:
         source = sources._read(spec)
@@ -369,17 +418,17 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
         # discovery path, so advanced work is not capped at three production files.
         history = generators.history_leads(source, max_production_files=8)
         restored = generators.restore(source, history["leads"])
+        by_fix = {r["fix"]: r for r in restored}
         eligible = [
-            (lead, _lead_metrics(lead, restored))
+            (lead, metric)
             for lead in history["leads"]
-            if _lead_metrics(lead, restored) is not None and lead["tests"]
+            if lead["tests"]
+            and (metric := _lead_metrics(lead, by_fix.get(lead["fix"]))) is not None
         ]
         need(eligible, f"no restorable source repair for {spec['origin']}")
         rows.append(
             {
                 "source": source,
-                "history": history,
-                "restored": restored,
                 "eligible": eligible,
                 "origin": spec["origin"],
             }
@@ -400,7 +449,7 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
             reverse=True,
         )
         advanced_candidates = [pair for pair in candidates if _may_be_advanced(pair[1])]
-        core_candidates = [pair for pair in candidates if pair not in advanced_candidates]
+        core_candidates = [pair for pair in candidates if not _may_be_advanced(pair[1])]
         scan = advanced_candidates[:16] + core_candidates[:32]
         tier_admissions = {}
         for lead, metric in scan[:MAX_E2E_CANDIDATES_PER_SOURCE]:
@@ -422,6 +471,9 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
                     }
                 )
                 continue
+            tier = task["source"]["complexity_tier"]
+            if tier in tier_admissions:
+                continue
             reference = run_source_project_tests(
                 task, tree="reference", timeout_seconds=SOURCE_TEST_TIMEOUT_SECONDS
             )
@@ -432,6 +484,9 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
                 "tier": task["source"]["complexity_tier"],
                 "reference": reference,
             }
+            if reference["state"] == "infrastructure_hold":
+                attempt["decision"] = "infrastructure_hold"
+                raise SourceCohortHold("reference runner unavailable", [*attempts, attempt])
             if reference["state"] != "passed":
                 attempt["decision"] = "reject_reference_not_clean"
                 attempts.append(attempt)
@@ -440,16 +495,21 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
                 task, tree="starter", timeout_seconds=SOURCE_TEST_TIMEOUT_SECONDS
             )
             attempt["starter"] = starter
-            if starter["state"] != "failed" or not starter.get("failed"):
-                attempt["decision"] = "reject_starter_did_not_fail"
+            if starter["state"] == "infrastructure_hold":
+                attempt["decision"] = "infrastructure_hold"
+                raise SourceCohortHold("starter runner unavailable", [*attempts, attempt])
+            if not _has_failure_witness(task, reference, starter):
+                attempt["decision"] = "reject_no_relevant_failure"
                 attempts.append(attempt)
                 continue
             attempt["decision"] = "admitted"
             attempts.append(attempt)
-            tier_admissions[task["source"]["complexity_tier"]] = (task, attempt)
+            tier_admissions[tier] = (task, attempt)
+            if preview and tier == "advanced":
+                break
             if set(tier_admissions) == {"core", "advanced"}:
                 break
-            if task["source"]["complexity_tier"] == "core" and not advanced_candidates:
+            if tier == "core" and not _may_be_advanced(metric):
                 break
         if not tier_admissions:
             raise SourceCohortHold(
@@ -459,10 +519,14 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
             )
         admitted.append({"origin": row["origin"], "tiers": tier_admissions})
 
-    try:
-        advanced_origins = _select_advanced_origins(admitted, advanced_count)
-    except Hold as exc:
-        raise SourceCohortHold(str(exc), attempts) from exc
+    if preview:
+        # The diagnostic view has one seat per project and no assigned tier quotas.
+        advanced_origins = {r["origin"] for r in admitted if "advanced" in r["tiers"]}
+    else:
+        try:
+            advanced_origins = _select_advanced_origins(admitted, advanced_count)
+        except Hold as exc:
+            raise SourceCohortHold(str(exc), attempts) from exc
     selected = []
     selected_evidence = []
     for row in admitted:
@@ -477,15 +541,15 @@ def build_source_task_cohort(source_specs=None, *, family_count=10, advanced_cou
         selected.append(task)
         selected_evidence.append(evidence)
     need(len({task["source"]["origin"] for task in selected}) == family_count)
-    need(
-        sum(task["source"]["complexity_tier"] == "advanced" for task in selected) == advanced_count,
-        "source cohort does not meet its structural tier mix",
-    )
+    mix_met = len(advanced_origins) == advanced_count
+    need(preview or mix_met, "source cohort does not meet its structural tier mix")
     return {
         "tasks": selected,
         "validation": selected_evidence,
         "attempts": attempts,
         "diversity": source_task_diversity_report(selected),
+        "target_advanced_count": advanced_count,
+        "tier_mix_met": mix_met,
     }
 
 
@@ -618,23 +682,33 @@ def run_source_project_tests(task, *, tree="starter", files=None, timeout_second
             "importlib.invalidate_caches()",
             "import pytest",
             "class Log:",
-            " def __init__(self): self.collected=[]; self.passed=[]; self.failed=[]",
+            " def __init__(self): self.collected=[]; self.passed=[]; self.failed=[]; self.calls=[]",
             " def pytest_collection_finish(self, session):",
             "  self.collected=[x.nodeid for x in session.items]",
             " def pytest_runtest_logreport(self, report):",
-            "  if report.failed: self.failed.append(report.nodeid)",
+            "  if report.failed:",
+            "   self.failed.append(report.nodeid)",
+            "   if report.when=='call': self.calls.append(report.nodeid)",
             "  elif report.when=='call' and report.passed: self.passed.append(report.nodeid)",
             "log=Log(); stream=io.StringIO()",
             "with contextlib.redirect_stdout(stream), contextlib.redirect_stderr(stream):",
             f" code=pytest.main({arguments!r},plugins=[log])",
             "print('LG3SOURCE'+json.dumps({'code':int(code),'collected':sorted(log.collected),",
             "'passed':sorted(log.passed),'failed':sorted(log.failed),",
+            "'call_failures':sorted(log.calls),",
             "'output':stream.getvalue()[-12000:]}))",
         ]
     )
     started = time.monotonic_ns()
+    property_tests = task["source"]["origin"] == "pypa/packaging" and any(
+        path.startswith("tests/property/") for path in task["source"]["acceptance_test_paths"]
+    )
     try:
-        output = sandbox.batch(files, script, timeout=timeout_seconds)
+        output = sandbox.batch(
+            files, script, timeout=timeout_seconds, property_tests=property_tests
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        raise Hold("pinned sandbox dependencies are missing or invalid") from exc
     except sandbox.InfrastructureError as exc:
         return {
             "tree": tree,
@@ -652,11 +726,13 @@ def run_source_project_tests(task, *, tree="starter", files=None, timeout_second
         raise Hold("sandbox test result is invalid") from exc
     return {
         "tree": tree,
+        "property_tests": property_tests,
         "state": "passed" if result["code"] == 0 else "failed",
         "exit_code": result["code"],
         "elapsed_ns": time.monotonic_ns() - started,
         "collected": result["collected"],
         "passed": result["passed"],
         "failed": result["failed"],
+        "call_failures": result["call_failures"],
         "output": result["output"],
     }

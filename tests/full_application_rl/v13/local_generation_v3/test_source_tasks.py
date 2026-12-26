@@ -3,14 +3,23 @@ import pytest
 from experiments.full_application_rl.v13.local_generation import sources
 from experiments.full_application_rl.v13.local_generation_v3 import Hold, key
 from experiments.full_application_rl.v13.local_generation_v3.source_tasks import (
+    _edit_bytes,
+    _has_failure_witness,
     _may_be_advanced,
     _meets_advanced_complexity,
     _select_advanced_origins,
+    _test_changes,
+    build_source_task_cohort,
     source_task_diversity_report,
     write_source_tree,
 )
-from tools.lg3_h_scale_probe import _shared_pair_count, _summarize
-from tools.lg3_real_source_tasks import _read_workspace
+from tools.lg3_h_scale_probe import (
+    _production_edit_fingerprints,
+    _public_index_row,
+    _shared_pair_count,
+    _summarize,
+)
+from tools.lg3_real_source_tasks import _read_workspace, _submission_state, run
 
 
 def test_source_tree_writer_materializes_exact_bytes_and_modes(tmp_path):
@@ -106,6 +115,144 @@ def test_h_candidate_pool_is_pinned_and_keeps_the_ten_family_roster_separate():
     assert len({item["origin"] for item in sources.H_SOURCE_POOL}) == len(sources.H_SOURCE_POOL)
     assert all(len(item["revision"]) == 40 for item in sources.H_SOURCE_POOL)
     assert all(item["license"] for item in sources.H_SOURCE_POOL)
+    extra = sources.H_EXTRA_SOURCES[0]
+    with pytest.raises(ValueError, match="outside development roster"):
+        sources.prepare(extra)
+    with pytest.raises(ValueError, match="outside development roster"):
+        sources.intake(dict(extra, approval="f" * 64))
+    with pytest.raises(ValueError, match="source roster"):
+        build_source_task_cohort([*sources.OPEN[:9], extra])
+    with pytest.raises(ValueError, match="source roster"):
+        build_source_task_cohort(family_count=11)
+    with pytest.raises(ValueError, match="invalid complexity mix"):
+        build_source_task_cohort(advanced_count=1)
+
+
+def test_preview_reports_shortfall_without_weakening_cohort_or_dispatch(monkeypatch, tmp_path):
+    from experiments.full_application_rl.v13.local_generation import generators
+    from experiments.full_application_rl.v13.local_generation_v3 import source_tasks
+
+    monkeypatch.setattr(sources, "_read", lambda spec: spec)
+
+    def history(spec, **kwargs):
+        return {
+            "leads": [{"fix": spec["origin"], "production": [{}], "tests": [{"path": "test.py"}]}]
+        }
+
+    monkeypatch.setattr(generators, "history_leads", history)
+    monkeypatch.setattr(
+        generators,
+        "restore",
+        lambda spec, leads: [{"fix": spec["origin"], "disposition": "static_only"}],
+    )
+    monkeypatch.setattr(
+        source_tasks,
+        "build_history_task",
+        lambda spec, *args: {
+            "task_id": spec["origin"],
+            "source": {
+                "origin": spec["origin"],
+                "complexity_tier": "core",
+                "test_paths": ["test.py"],
+            },
+        },
+    )
+
+    def check(task, *, tree, timeout_seconds):
+        tests = ["test.py::test_x"]
+        if tree == "reference":
+            return {"state": "passed", "collected": tests, "passed": tests}
+        return {"state": "failed", "exit_code": 1, "collected": tests, "call_failures": tests}
+
+    monkeypatch.setattr(source_tasks, "run_source_project_tests", check)
+    monkeypatch.setattr(source_tasks, "source_task_diversity_report", lambda tasks: {})
+    preview = build_source_task_cohort(preview=True)
+    assert len(preview["tasks"]) == 10
+    assert not preview["tier_mix_met"]
+    assert preview["target_advanced_count"] == 4
+    with pytest.raises(
+        source_tasks.SourceCohortHold, match="insufficient verified advanced"
+    ) as exc:
+        build_source_task_cohort()
+    assert len(exc.value.attempts) == 10
+    with pytest.raises(SystemExit, match="requires --skip-agents"):
+        run(tmp_path / "blocked", preview=True)
+
+
+def test_submission_cannot_drop_tests_or_turn_infrastructure_errors_into_agent_failures():
+    passed = {"state": "passed", "collected": ["a", "b"], "passed": ["a"]}
+    assert _submission_state(passed, passed) == "passed"
+    assert _submission_state(passed, dict(passed, passed=[])) == "coverage_loss"
+    assert _submission_state(passed, dict(passed, collected=["a"])) == "coverage_loss"
+    assert _submission_state(passed, {"state": "infrastructure_hold"}) == "infrastructure_hold"
+
+
+def test_scale_edit_shapes_detect_renamed_duplicates_and_preserve_operators():
+    def fingerprints(var, literal, operator="+"):
+        return _production_edit_fingerprints(
+            {
+                "source": {"production_paths": [var]},
+                "starter_files": {var: f"{var} = 0\n".encode()},
+                "reference_files": {var: f"{var} = {literal} {operator} 1\n".encode()},
+            }
+        )
+
+    exact, normalized = fingerprints("value", 3)
+    renamed, same_shape = fingerprints("output", 5)
+    assert exact != renamed
+    assert normalized == same_shape
+    assert normalized != fingerprints("output", 5, "-")[1]
+    assert _public_index_row(
+        7, {"origin": "org/name", "rejection": "invalid", "fix_commit": "private"}
+    ) == {"origin": "org/name", "candidate_index": 7, "rejection": "invalid"}
+
+
+def test_h_catalog_rejects_aliases_and_malformed_registrations():
+    spec = sources.H_EXTRA_SOURCES[0]
+    rejection = sources.H_FAILED_SOURCE_REGISTRATIONS[0]
+    catalog = {"schema_version": 1, "sources": [spec], "failed_registrations": [rejection]}
+    for change in (
+        {"origin": sources.OPEN[0]["origin"].upper()},
+        {"origin": "../project"},
+        {"revision": sources.OPEN[0]["revision"]},
+        {"roots": ["../foo"]},
+        {"license": ""},
+    ):
+        with pytest.raises(ValueError):
+            sources._h_catalog(dict(catalog, sources=[dict(spec, **change)]))
+    with pytest.raises(ValueError):
+        sources._h_catalog(dict(catalog, failed_registrations=[dict(rejection, reason=" ")]))
+
+
+def test_complexity_excludes_unchanged_bytes_and_unchanged_test_definitions():
+    padding = b"# existing line\n" * 2000
+    assert _edit_bytes(padding + b"x=1\n", padding + b"x=2\n") == 8
+    assert _edit_bytes(b"a\nb\na\n", b"b\na\n") == 2
+    assert _edit_bytes(b"", b"new\n") == 4
+    before = b"".join(f"def test_{i}(): assert True\n".encode() for i in range(50))
+    after = b"# heading\n" + before.replace(b"assert True", b"assert 1", 1)
+    after += b"class TestOther:\n    async def test_1(self): assert 2\n"
+    assert _test_changes(before, after, "test.py") == (51, 2, 2)
+    assert _test_changes(before, b"\n" + before, "test.py") == (50, 0, 0)
+    assert _test_changes(b"", after, "test.py") == (51, 51, 51)
+    with pytest.raises(Hold, match="cannot be parsed"):
+        _test_changes(b"def (", after, "test.py")
+
+
+def test_starter_needs_a_relevant_test_call_that_passed_on_the_same_reference():
+    task = {"source": {"test_paths": ["tests/changed.py"]}}
+    nodes = ["tests/changed.py::test_x", "tests/other.py::test_y"]
+    clean = {"state": "passed", "collected": nodes, "passed": nodes}
+    starter = {"state": "failed", "exit_code": 1, "collected": nodes, "call_failures": nodes[:1]}
+    assert _has_failure_witness(task, clean, starter)
+    for change in (
+        {"exit_code": 2},
+        {"call_failures": []},
+        {"call_failures": nodes[1:]},
+        {"collected": nodes[:1]},
+    ):
+        assert not _has_failure_witness(task, clean, dict(starter, **change))
+    assert not _has_failure_witness(task, dict(clean, passed=nodes[1:]), starter)
 
 
 def test_scale_summary_separates_candidate_attempts_from_reconstructed_tasks():
@@ -160,6 +307,12 @@ def test_scale_summary_separates_candidate_attempts_from_reconstructed_tasks():
     assert report["reconstructed_task_count"] == 1
     assert report["candidate_rejection_count"] == 1
     assert report["source_project_count"] == 1
+    assert _summarize(3, rows)["source_concentration"]["effective_count"] == 2
+    public = _public_index_row(
+        1, dict(rows[0], prompt="repair", reference_files={"secret": "value"})
+    )
+    assert "reference_files" not in public and "fix_commit" not in public
+    assert public["prompt"] == "repair" and public["candidate_index"] == 1
 
 
 def test_scale_overlap_count_is_exact_without_materializing_task_pairs():

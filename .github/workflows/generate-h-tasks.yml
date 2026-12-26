@@ -1,25 +1,48 @@
 name: Generate H source-grounded tasks
 
-on:
+"on":
   push:
     branches:
       - feature/coding-rl-v1
+    paths:
+      - .github/workflows/generate-h-tasks.yml
+      - tools/prepare_lg3_source_inputs.py
+      - tools/lg3_real_source_tasks.py
+      - tools/lg3_h_scale_probe.py
+      - experiments/full_application_rl/v12/sandbox.py
+      - experiments/full_application_rl/v12/sources.py
+      - experiments/full_application_rl/v13/history.py
+      - experiments/full_application_rl/v13/local_generation/*.py
+      - experiments/full_application_rl/v13/local_generation/h_source_pool.json
+      - experiments/full_application_rl/v13/local_generation_v3/*.py
+      - tests/full_application_rl/v13/local_generation/test_generators.py
+      - tests/full_application_rl/v13/local_generation_v3/test_source_tasks.py
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Preview ten fixed tasks or measure the full H candidate pool
+        type: choice
+        required: true
+        default: preview
+        options:
+          - preview
+          - scale
 
 permissions:
   contents: read
 
 concurrency:
-  group: generate-h-source-tasks
+  group: generate-h-source-tasks-${{ inputs.mode || 'preview' }}
   cancel-in-progress: false
 
 jobs:
   generate:
-    name: Build and preview the H task cohort
+    name: H source tasks (${{ inputs.mode || 'preview' }})
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
       PYTHONPATH: .
+      MODE: ${{ inputs.mode || 'preview' }}
     steps:
       - name: Check out the benchmark
         uses: actions/checkout@v4
@@ -37,16 +60,113 @@ jobs:
       - name: Fetch and verify pinned source histories
         run: >-
           python tools/prepare_lg3_source_inputs.py
+          --mode "$MODE"
           --report "$RUNNER_TEMP/h-source-input-report.json"
 
+      - name: Prepare the isolated source test runner
+        if: env.MODE == 'preview'
+        run: |
+          python -c "from experiments.full_application_rl.v12.sources import deps; deps(fetch=True, property_tests=True)"
+          docker pull python:3.12-slim@sha256:83a3d520b9b3bb2e3e81f8fec33f263e4f51c64f08673e16aba0830a2d4a5a4b
+          python -c "from experiments.full_application_rl.v12.sandbox import build; print('Built sandbox image', build())"
+
+      - name: Generate the ten fixed H tasks
+        if: env.MODE == 'preview'
+        run: >-
+          python tools/lg3_real_source_tasks.py --preview --skip-agents
+          --output-root "$RUNNER_TEMP/lg3-source-tasks"
+
+      - name: Verify source and hash replay
+        if: env.MODE == 'preview'
+        run: >-
+          python tools/lg3_real_source_tasks.py
+          --replay-root "$RUNNER_TEMP/lg3-source-tasks"
+
+      - name: Package public prompts and starter workspaces
+        if: env.MODE == 'preview'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          cd "$RUNNER_TEMP/lg3-source-tasks"
+          public_root="$RUNNER_TEMP/lg3-h-task-download"
+          mkdir "$public_root"
+          cp TASK_PREVIEW.md "$RUNNER_TEMP/h-source-input-report.json" "$public_root/"
+          python - <<'PY' > "$public_root/public_provenance.json"
+          import json
+          import os
+          from pathlib import Path
+
+          tasks = []
+          for path in sorted(Path("tasks").glob("*/task.json")):
+              task = json.loads(path.read_text())
+              source = task["source"]
+              tasks.append({
+                  "task_id": task["task_id"],
+                  "starter_root": task["starter_root"],
+                  "origin": source["origin"],
+                  "pinned_revision": source["pinned_revision"],
+                  "license_path": source["license_path"],
+                  "license_sha256": source["license_sha256"],
+              })
+          print(json.dumps({
+              "generator_commit": os.environ["GITHUB_SHA"],
+              "run_url": os.environ["RUN_URL"],
+              "tasks": tasks,
+          }, indent=2))
+          PY
+          # Keep dotfiles and executable bits without adding macOS metadata on local runs.
+          COPYFILE_DISABLE=1 tar -cf "$public_root/lg3-h-tasks.tar" \
+            TASK_PREVIEW.md summary.json diversity.json \
+            tasks/*/task.json tasks/*/starter \
+            -C "$public_root" h-source-input-report.json public_provenance.json
+
+      - name: Upload task preview and generated starters
+        id: preview
+        if: env.MODE == 'preview'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lg3-h-source-tasks-${{ github.run_number }}
+          path: ${{ runner.temp }}/lg3-h-task-download
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Show task prompts and download link
+        if: env.MODE == 'preview'
+        env:
+          ARTIFACT_URL: ${{ steps.preview.outputs.artifact-url }}
+        run: |
+          {
+            echo "[Download the ten task prompts, starter workspaces and provenance]($ARTIFACT_URL)"
+            echo
+            echo 'Extract `lg3-h-tasks.tar` to preserve hidden files and executable permissions.'
+            echo
+            cat "$RUNNER_TEMP/lg3-source-tasks/TASK_PREVIEW.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Measure H generation scale
+        if: env.MODE == 'scale'
         run: >-
           python tools/lg3_h_scale_probe.py
-          --scales 10 50 100 250 500 1000 10000 12000
+          --index "$RUNNER_TEMP/h-candidates.jsonl" --workers 4
           > "$RUNNER_TEMP/lg3-h-scale-report.json"
 
+      - name: Upload scale report and candidate index
+        id: scale
+        if: env.MODE == 'scale'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lg3-h-scale-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/lg3-h-scale-report.json
+            ${{ runner.temp }}/h-candidates.jsonl
+            ${{ runner.temp }}/h-source-input-report.json
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Show candidate-pool scale results
-        if: success()
+        if: env.MODE == 'scale'
+        env:
+          ARTIFACT_URL: ${{ steps.scale.outputs.artifact-url }}
         run: |
           python - <<'PY'
           import json
@@ -55,19 +175,36 @@ jobs:
 
           runner_temp = Path(os.environ["RUNNER_TEMP"])
           report = json.loads((runner_temp / "lg3-h-scale-report.json").read_text())
+          pool = report["full_pool"]
           lines = [
               "## H candidate-pool scale",
               "",
-              "These are reconstructed source-history candidates. They are not clean/starter admitted tasks or agent-run counts.",
+              f"[Download the scale report, candidate index and source input report]({os.environ['ARTIFACT_URL']})",
               "",
-              "| Requested candidate attempts | Attempts available | Reconstructed tasks | Source projects | Core | Advanced |",
-              "| ---: | ---: | ---: | ---: | ---: | ---: |",
+              f"**{report['candidate_pool_count_after_per_source_cap']:,} candidate attempts** · "
+              f"**{report['reconstructed_task_count']:,} reconstructed tasks** · "
+              f"**{report['distinct_starter_trees']:,} distinct starters**",
+              "",
+              "This measures source-history reconstruction only. Project tests and agents did not run.",
+              "",
+              f"Across the whole pool, {pool['distinct_exact_production_edits']:,} edits have different "
+              f"changed bytes. After normalizing names and literal values, "
+              f"{pool['distinct_normalized_production_edits']:,} different edit patterns remain. "
+              "Similar patterns may still require different behavior.",
+              "",
+              f"The largest source accounts for {pool['source_concentration']['top_1_share']:.1%} of tasks. "
+              f"Median changed production files per task is {pool['production_file_counts']['median']}. "
+              f"Median changed test functions per task is {pool['test_case_counts']['median']}.",
+              "",
+              "| Requested attempts | Attempts available | Reconstructed tasks | Distinct starters | Source projects | Core | Advanced |",
+              "| ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
           ]
           for row in report["scales"]:
               tiers = row["complexity_tiers"]
               lines.append(
                   f"| {row['requested_candidate_count']} | {row['candidate_attempt_count']} | "
-                  f"{row['reconstructed_task_count']} | {row['source_project_count']} | "
+                  f"{row['reconstructed_task_count']} | {row['distinct_starter_trees']} | "
+                  f"{row['source_project_count']} | "
                   f"{tiers.get('core', 0)} | {tiers.get('advanced', 0)} |"
               )
           unsafe_skips = sum(
@@ -77,95 +214,12 @@ jobs:
           lines.extend(
               [
                   "",
-                  f"Verified candidate source projects: {report['source_project_count']}.",
-                  f"Retained source registration rejections: {len(report['catalog_source_registration_rejections'])}.",
-                  f"History commits rejected for unsafe paths: {unsafe_skips}.",
+                  f"- Verified {report['source_project_count']} source projects",
+                  f"- Retained {len(report['catalog_source_registration_rejections'])} rejected registrations",
+                  f"- Skipped {unsafe_skips} commits with unsafe paths",
                   "",
               ]
           )
           with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
               summary.write("\n".join(lines))
           PY
-
-      - name: Prepare the isolated source test runner
-        run: |
-          python -c "from experiments.full_application_rl.v12.sources import deps; deps(fetch=True)"
-          docker pull python:3.12-slim@sha256:83a3d520b9b3bb2e3e81f8fec33f263e4f51c64f08673e16aba0830a2d4a5a4b
-          python -c "from experiments.full_application_rl.v12.sandbox import build; print('Built sandbox image', build())"
-
-      - name: Generate and validate H tasks
-        id: generate
-        run: >-
-          python tools/lg3_real_source_tasks.py
-          --output-root "$RUNNER_TEMP/lg3-source-tasks"
-          --skip-agents
-
-      - name: Show admitted cohort status
-        if: success()
-        run: |
-          python - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          runner_temp = Path(os.environ["RUNNER_TEMP"])
-          summary = json.loads((runner_temp / "lg3-source-tasks/summary.json").read_text())
-          lines = [
-              "## Ten-family cohort admission",
-              "",
-              f"- Admitted tasks: {summary['task_count']}",
-              f"- Distinct projects: {len(summary['source_projects'])}",
-              f"- Complexity mix: {summary['tier_counts']}",
-              f"- Agent runs in this workflow: {summary['agent_run_count']} (local diagnostics are recorded separately)",
-              "",
-          ]
-          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
-              output.write("\n".join(lines))
-          PY
-
-      - name: Prepare task-only download
-        if: success()
-        run: |
-          source_root="$RUNNER_TEMP/lg3-source-tasks"
-          public_root="$RUNNER_TEMP/lg3-h-task-download"
-          mkdir -p "$public_root/tasks"
-          cp "$source_root/TASK_PREVIEW.md" "$source_root/diversity.json" "$source_root/summary.json" "$source_root/cohort.json" "$source_root/candidate_attempts.json" "$source_root/baseline_validation.json" "$public_root/"
-          cp "$RUNNER_TEMP/h-source-input-report.json" "$public_root/"
-          cp "$RUNNER_TEMP/lg3-h-scale-report.json" "$public_root/"
-          for task_dir in "$source_root"/tasks/*; do
-            task_id="${task_dir##*/}"
-            mkdir -p "$public_root/tasks/$task_id"
-            cp "$task_dir/task.json" "$public_root/tasks/$task_id/"
-            cp -R "$task_dir/starter" "$public_root/tasks/$task_id/"
-          done
-
-      - name: Show generated task preview
-        if: success()
-        run: cat "$RUNNER_TEMP/lg3-source-tasks/TASK_PREVIEW.md" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload task preview and generated starters
-        id: upload
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lg3-h-source-tasks-${{ github.run_number }}
-          path: ${{ runner.temp }}/lg3-h-task-download
-          if-no-files-found: warn
-          retention-days: 14
-
-      - name: Link task artifact in run summary
-        if: success()
-        run: |
-          echo "[Download task preview, provenance, scale report, and starter workspaces](${{ steps.upload.outputs.artifact-url }})" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload source admission hold summary
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lg3-h-admission-hold-${{ github.run_number }}
-          path: |
-            ${{ runner.temp }}/lg3-source-tasks/generation_hold.json
-            ${{ runner.temp }}/lg3-source-tasks/candidate_attempts.json
-            ${{ runner.temp }}/h-source-input-report.json
-          if-no-files-found: warn
-          retention-days: 14

@@ -59,6 +59,13 @@ WHEELS = {
     "iniconfig/2.0.0": "b6a85871a79d2e3b22d2d1b94ac2824226a63c6b741c88f7ae975f18b6778374",
 }
 
+# Only for H snapshots whose upstream acceptance suite includes property tests.
+# Keep the original environment and its identity unchanged for other callers.
+PROPERTY_WHEELS = {
+    "hypothesis/6.151.9": "7b7220585c67759b1b1ef839b1e6e9e3d82ed468cfc1ece43c67184848d7edd9",
+    "sortedcontainers/2.4.0": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0",
+}
+
 
 def dump(x):
     return json.dumps(x, sort_keys=True, separators=(",", ":"), allow_nan=False)
@@ -143,9 +150,10 @@ def get(name, fixed=False, fetch=False):
     return tree
 
 
-def deps(fetch=False):
+def deps(fetch=False, *, property_tests=False):
     files = {}
-    for name, digest in WHEELS.items():
+    wheels = WHEELS | PROPERTY_WHEELS if property_tests else WHEELS
+    for name, digest in wheels.items():
         path = ROOT / "upstream" / (digest + ".whl")
         if fetch and not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)

@@ -64,16 +64,36 @@ def _read_workspace(task, workspace):
 
 
 def _task_preview(cohort):
+    counts = cohort["diversity"]["tier_counts"]
+    target = cohort["target_advanced_count"]
+    mix = "met" if cohort["tier_mix_met"] else "unmet"
     lines = [
-        "# Generated H task cohort",
+        "# H repository repair tasks",
         "",
-        f"Tasks: {len(cohort['tasks'])}",
-        f"Complexity mix: {cohort['diversity']['tier_counts']}",
+        f"**{len(cohort['tasks'])} projects** · {counts['core']} core · "
+        f"{counts['advanced']} advanced · Target of {target} advanced tasks **{mix}**",
         "",
-        "Each task below is reconstructed from a pinned upstream fix. The artifact contains the "
-        "starter workspace and task prompt. It does not contain reference source trees.",
+        "Each reference passed its project tests. Each starter failed at least one of those "
+        "tests in a file changed by the repair. Times show the allowed solve budgets.",
         "",
+        "| Project | Tier | Limit | Production files | Edited bytes | Changed tests |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
+    for task in cohort["tasks"]:
+        source = task["source"]
+        lines.append(
+            f"| {source['origin']} | {source['complexity_tier']} | "
+            f"{source['limits']['seconds'] // 60} min | {source['production_file_count']} | "
+            f"{source['production_edit_bytes']:,} | {source['changed_test_case_count']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "Edited bytes count added and removed lines. Changed tests count new or modified "
+            "test functions. Open the download for starter workspaces and task instructions.",
+            "",
+        ]
+    )
     for index, task in enumerate(cohort["tasks"], 1):
         source = task["source"]
         lines.extend(
@@ -82,27 +102,23 @@ def _task_preview(cohort):
                 "",
                 f"- Task ID: `{task['task_id']}`",
                 f"- Budget: {source['limits']['seconds']} seconds",
-                f"- Changed production files: {', '.join(source['production_paths'])}",
-                f"- Upstream test files: {', '.join(source['test_paths'])}",
-                f"- Acceptance test files: {', '.join(source['acceptance_test_paths'])}",
-                f"- Changed test cases: {source['changed_test_case_count']}",
                 "",
-                "### Task prompt",
-                "",
-                task["prompt"],
+                *["    " + line for line in task["prompt"].splitlines()],
                 "",
             ]
         )
     return "\n".join(lines)
 
 
-def run(output_root, *, run_agents=True):
+def run(output_root, *, run_agents=True, preview=False):
+    if preview and run_agents:
+        raise SystemExit("preview requires --skip-agents")
     root = output_root.expanduser().resolve()
     if root.exists():
         raise SystemExit(f"evidence destination already exists: {root}")
     root.mkdir(parents=True)
     try:
-        cohort = build_source_task_cohort()
+        cohort = build_source_task_cohort(preview=preview)
     except SourceCohortHold as exc:
         _dump(root / "candidate_attempts.json", exc.attempts)
         _dump(
@@ -146,6 +162,9 @@ def run(output_root, *, run_agents=True):
                     field: task["source"][field]
                     for field in (
                         "origin",
+                        "pinned_revision",
+                        "license_path",
+                        "license_sha256",
                         "production_paths",
                         "test_paths",
                         "registered_test_paths",
@@ -154,6 +173,8 @@ def run(output_root, *, run_agents=True):
                         "complexity_rule",
                         "complexity_tier",
                         "changed_test_case_count",
+                        "production_edit_bytes",
+                        "commands",
                         "limits",
                     )
                 },
@@ -168,7 +189,7 @@ def run(output_root, *, run_agents=True):
 
     agent_runs = []
     if run_agents:
-        for task in cohort["tasks"]:
+        for task, baseline in zip(cohort["tasks"], cohort["validation"], strict=True):
             run = run_source_codex_diagnostic(
                 task,
                 str(root / "agent-workspaces" / task["task_id"]),
@@ -180,9 +201,7 @@ def run(output_root, *, run_agents=True):
                 if files is not None:
                     tested = run_source_project_tests(task, files=files, timeout_seconds=180)
                     record["submission_tests"] = tested
-                    record["submission_state"] = (
-                        "passed" if tested["state"] == "passed" else "failed"
-                    )
+                    record["submission_state"] = _submission_state(baseline["reference"], tested)
                 else:
                     record["submission_state"] = "rejected"
             else:
@@ -191,6 +210,9 @@ def run(output_root, *, run_agents=True):
             _dump(root / "agent_runs.json", agent_runs)
 
     summary = {
+        "mode": "preview" if preview else "cohort",
+        "target_advanced_count": cohort["target_advanced_count"],
+        "tier_mix_met": cohort["tier_mix_met"],
         "task_count": len(cohort["tasks"]),
         "tier_counts": cohort["diversity"]["tier_counts"],
         "source_projects": cohort["diversity"]["source_projects"],
@@ -203,7 +225,7 @@ def run(output_root, *, run_agents=True):
     _dump(root / "summary.json", summary)
     manifest = []
     for path in sorted(item for item in root.rglob("*") if item.is_file()):
-        if path.name == "sha256_manifest.json":
+        if path == root / "sha256_manifest.json":
             continue
         manifest.append(
             {
@@ -217,16 +239,29 @@ def run(output_root, *, run_agents=True):
     return summary
 
 
+def _submission_state(reference, tested):
+    """Do not credit submissions which disable, skip or remove passing tests."""
+    if tested["state"] != "passed":
+        return tested["state"]
+    if reference["collected"] != tested["collected"] or not set(reference["passed"]) <= set(
+        tested["passed"]
+    ):
+        return "coverage_loss"
+    return "passed"
+
+
 def replay(evidence_root):
     """Rebuild every recorded task from its pinned Git history and compare bytes."""
     root = evidence_root.expanduser().resolve()
     cohort = json.loads((root / "cohort.json").read_text())
-    source_specs = {row["origin"]: row for row in sources.OPEN}
+    source_specs = {row["origin"]: row for row in sources.OPEN[:10]}
+    if sorted(task["source"]["origin"] for task in cohort["tasks"]) != sorted(source_specs):
+        raise SystemExit("source roster replay mismatch")
     rebuilt = []
     for record in cohort["tasks"]:
         origin = record["source"]["origin"]
         source = sources._read(source_specs[origin])
-        history = generators.history_leads(source)
+        history = generators.history_leads(source, max_production_files=8)
         lead = next(row for row in history["leads"] if row["fix"] == record["source"]["fix_commit"])
         restored = next(
             row for row in generators.restore(source, [lead]) if row["fix"] == lead["fix"]
@@ -236,6 +271,14 @@ def replay(evidence_root):
             if task[field] != record[field]:
                 raise SystemExit(f"task replay mismatch: {origin} field {field}")
         directory = root / "tasks" / task["task_id"]
+        for name, mode in task["starter_modes"].items():
+            path = directory / "starter" / name
+            if (
+                path.is_symlink()
+                or not path.is_file()
+                or bool(path.stat().st_mode & 0o111) != (mode == "100755")
+            ):
+                raise SystemExit(f"task mode replay mismatch: {origin} starter")
         expected_starter = {**task["starter_files"], **task.get("test_support_files", {})}
         actual = {
             path.relative_to(directory / "starter").as_posix(): path.read_bytes()
@@ -250,8 +293,17 @@ def replay(evidence_root):
         raise SystemExit("source diversity report replay mismatch")
     manifest_path = root / "sha256_manifest.json"
     manifest = json.loads(manifest_path.read_text())
+    paths = sorted(
+        path.relative_to(root).as_posix()
+        for path in root.rglob("*")
+        if path.is_file() and path != manifest_path
+    )
+    if sorted(item["path"] for item in manifest) != paths:
+        raise SystemExit("evidence manifest file list mismatch")
     for item in manifest:
         path = root / item["path"]
+        if path.is_symlink() or not path.resolve().is_relative_to(root):
+            raise SystemExit("evidence path escaped workspace")
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != item["sha256"] or len(raw) != item["size"]:
             raise SystemExit(f"evidence hash mismatch: {item['path']}")
@@ -272,13 +324,16 @@ def main():
     parser.add_argument("--output-root", type=Path)
     parser.add_argument("--replay-root", type=Path)
     parser.add_argument("--skip-agents", action="store_true")
+    parser.add_argument(
+        "--preview", action="store_true", help="Show ten tested tasks and report tier shortfalls"
+    )
     args = parser.parse_args()
     if bool(args.output_root) == bool(args.replay_root):
         parser.error("provide exactly one of --output-root or --replay-root")
     if args.replay_root:
         replay(args.replay_root)
     else:
-        run(args.output_root, run_agents=not args.skip_agents)
+        run(args.output_root, run_agents=not args.skip_agents, preview=args.preview)
 
 
 if __name__ == "__main__":
