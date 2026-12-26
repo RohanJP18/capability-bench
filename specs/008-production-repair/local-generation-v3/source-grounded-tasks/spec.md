@@ -21,6 +21,10 @@ Generate coding tasks from the real checked-in source, tests, and historical rep
 9. Keep the fixed ten-family final cohort separate from the H research pool. The pool may contain more pinned projects for scale measurement, but extra projects never create extra family seats or alter the approved ten-seat placement.
 10. Measure scale from a deterministic, interleaved stream of real source-history candidates. Report requested candidate attempts, reconstructed task count, source coverage, failed reconstructions, distinct fixes and starters, path-set diversity, complexity mix, and per-source scan skips. A rejected candidate stays rejected and does not refill a final-cohort seat.
 11. The manually triggered workflow must show the measured candidate scale and the ten-seat cohort separately, print the generated task preview, and attach the task workspaces and provenance as a downloadable artifact.
+12. Measure only added and removed production lines, cancelling identical moved lines within a file. Count changed or new Python test definitions by comparing their syntax with the parent, ignoring locations. The advanced threshold remains three production files, two test files, ten changed test functions and 8,192 edited production bytes. Require all four conditions.
+13. Give a diagnostic preview of all ten projects even when fewer than four independent projects pass the advanced rule. Show the shortage, forbid agent dispatch from preview mode and enforce the six-core, four-advanced mix on strict admission.
+14. Require matching test collections and at least one failed test body in a changed file that passed on the reference. Discard evidence from collection errors or environment failures. Check submissions for lost test coverage.
+15. Include a downloadable candidate index with each attempt's position, public prompt and measurements or rejection. Compare production changes by actual edits and again with identifiers and literal values normalized. Keep expected fixes, solutions, private receipts and agent transcripts out of artifacts.
 
 ## Success criteria
 

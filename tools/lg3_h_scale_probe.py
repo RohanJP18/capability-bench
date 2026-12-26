@@ -132,14 +132,14 @@ def _scan_source(spec):
     return spec["origin"], rows, history["skipped"]
 
 
-def _candidate_rows(workers=1):
+def _candidate_rows(specs, workers=1):
     by_source = []
     history_skips = {}
     executor = ProcessPoolExecutor(max_workers=workers) if workers > 1 else nullcontext()
     with executor as pool:
         # Both maps yield in catalog order, independent of scan completion times.
         scan = pool.map if pool else map
-        for origin, rows, skips in scan(_scan_source, sources.H_SOURCE_POOL):
+        for origin, rows, skips in scan(_scan_source, specs):
             print(
                 f"scanned {origin}: {len(rows)} candidates, "
                 f"{sum('rejection' not in row for row in rows)} reconstructed",
@@ -229,6 +229,7 @@ def _summarize(size, results):
             "max": max((row["production_file_count"] for row in rows), default=0),
         },
         "multi_file_large_change_candidates": len(large_change_rows),
+        "advanced_project_count": len({row["origin"] for row in large_change_rows}),
         "large_change_candidates_by_source": dict(
             sorted(Counter(row["origin"] for row in large_change_rows).items())
         ),
@@ -295,6 +296,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scales", nargs="+", type=int, default=SCALES)
     parser.add_argument(
+        "--fixed-roster",
+        action="store_true",
+        help="Measure the upper bound on advanced seats using only the ten approved projects.",
+    )
+    parser.add_argument(
         "--workers",
         type=int,
         choices=range(1, 5),
@@ -312,9 +318,11 @@ def main():
             parser.error(f"index already exists: {args.index}")
         if not args.index.parent.is_dir():
             parser.error(f"index directory does not exist: {args.index.parent}")
-    results, history_skips = _candidate_rows(args.workers)
+    specs = sources.OPEN[:10] if args.fixed_roster else sources.H_SOURCE_POOL
+    results, history_skips = _candidate_rows(specs, args.workers)
     full_pool = _summarize(len(results), results)
     result = {
+        "roster": "fixed" if args.fixed_roster else "research",
         "candidate_pool_count_after_per_source_cap": len(results),
         "reconstructed_task_count": full_pool["reconstructed_task_count"],
         "candidate_rejection_count": full_pool["candidate_rejection_count"],
@@ -323,14 +331,22 @@ def main():
         "candidate_counts_by_source": dict(
             sorted(Counter(row["origin"] for row in results).items())
         ),
-        "catalog_source_registration_rejections": sources.H_FAILED_SOURCE_REGISTRATIONS,
+        "catalog_source_registration_rejections": []
+        if args.fixed_roster
+        else sources.H_FAILED_SOURCE_REGISTRATIONS,
         "history_scan_skips_by_source": history_skips,
         "per_source_candidate_cap": MAX_CANDIDATES_PER_SOURCE,
-        "source_project_count": len(sources.H_SOURCE_POOL),
+        "source_project_count": len(specs),
         "scales": [
             full_pool if size == len(results) else _summarize(size, results) for size in args.scales
         ],
     }
+    if args.fixed_roster:
+        result["advanced_seat_screen"] = {
+            "required": 4,
+            "upper_bound_before_tests": full_pool["advanced_project_count"],
+            "minimum_shortage_before_tests": max(0, 4 - full_pool["advanced_project_count"]),
+        }
     if args.index is not None:
         _write_index(args.index, results)
     print(json.dumps(result, indent=2, sort_keys=True))

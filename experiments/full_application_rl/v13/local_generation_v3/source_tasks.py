@@ -355,7 +355,11 @@ def _may_be_advanced(metrics):
 def _select_advanced_origins(admitted, advanced_count):
     advanced_rows = [row for row in admitted if "advanced" in row["tiers"]]
     forced = {row["origin"] for row in advanced_rows if "core" not in row["tiers"]}
-    need(len(advanced_rows) >= advanced_count, "insufficient verified advanced source tasks")
+    need(
+        len(advanced_rows) >= advanced_count,
+        f"insufficient verified advanced source tasks: {len(advanced_rows)} of "
+        f"{advanced_count} required projects, short by {advanced_count - len(advanced_rows)}",
+    )
     need(
         len(forced) <= advanced_count,
         "too many source families lack a verified core task for the requested tier mix",
@@ -488,7 +492,11 @@ def build_source_task_cohort(
                 attempt["decision"] = "infrastructure_hold"
                 raise SourceCohortHold("reference runner unavailable", [*attempts, attempt])
             if reference["state"] != "passed":
-                attempt["decision"] = "reject_reference_not_clean"
+                attempt["decision"] = (
+                    "reject_reference_collection_error"
+                    if reference.get("exit_code") == 2
+                    else "reject_reference_not_clean"
+                )
                 attempts.append(attempt)
                 continue
             starter = run_source_project_tests(
@@ -499,7 +507,11 @@ def build_source_task_cohort(
                 attempt["decision"] = "infrastructure_hold"
                 raise SourceCohortHold("starter runner unavailable", [*attempts, attempt])
             if not _has_failure_witness(task, reference, starter):
-                attempt["decision"] = "reject_no_relevant_failure"
+                attempt["decision"] = (
+                    "reject_starter_collection_error"
+                    if starter.get("exit_code") == 2
+                    else "reject_no_relevant_failure"
+                )
                 attempts.append(attempt)
                 continue
             attempt["decision"] = "admitted"

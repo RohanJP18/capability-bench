@@ -308,6 +308,7 @@ def test_scale_summary_separates_candidate_attempts_from_reconstructed_tasks():
     assert report["candidate_rejection_count"] == 1
     assert report["source_project_count"] == 1
     assert _summarize(3, rows)["source_concentration"]["effective_count"] == 2
+    assert _summarize(4, [*rows, dict(rows[2], task_id="other")])["advanced_project_count"] == 1
     public = _public_index_row(
         1, dict(rows[0], prompt="repair", reference_files={"secret": "value"})
     )
@@ -371,5 +372,7 @@ def test_tier_selection_reserves_advanced_for_sources_without_core():
     selected = _select_advanced_origins(admitted, advanced_count=2)
 
     assert selected == {"org/forced", "org/preferred"}
+    with pytest.raises(Hold, match="3 of 4 required projects, short by 1"):
+        _select_advanced_origins(admitted, advanced_count=4)
     with pytest.raises(Hold, match="too many source families lack a verified core"):
         _select_advanced_origins(admitted[:1], advanced_count=0)
