@@ -668,3 +668,15 @@ The [follow-up](../../specs/010-h-difficulty/native-results.md) verified registe
 Five fresh Filelock attempts lasted 456 to 624 seconds. All fixed the same 24 starter failures and introduced a previously passing cancellation failure. Both grades agreed on each submission. The starter's failure set varied by one case. The public contract did not fully specify in-flight cancellation. The diagnostic has no admission authority. SC-005 remains open.
 
 The V13 run recorded 1,743 passes and 47 skips. The eight capacity and timing issues all passed separately. See the [verification notes](../../specs/010-h-difficulty/native-results.md#verification) for the environments and commands.
+
+### H6 independent behavior checks | 2026-12-26
+
+Both [shared-only repairs](../../specs/010-h-difficulty/contract-probes.md) received independent implementations and separately authored tests. Both alternative implementations passed the two control runs. Each run exposed three errors in the Boltons historical fix and one Click regression. All 24 control executions replayed consistently from disk. Neither problem entered the pilot.
+
+### H6 full multi-file coverage | December 26, 2026
+
+[The remaining 301 observations](../../specs/010-h-difficulty/remaining-files.md) brought accounted-for multi-file nominations to 413. One new SQLAlchemy repair produced joint and isolated native witnesses. The attrs converter repair required additional stage checks. Both subsequently received independent solutions, fresh challenges and two complete validation passes under the inherited classifier. A separate optimization search found no native case ready to calibrate. The public previews are [attrs](../../specs/010-h-difficulty/attrs-task.md) and [SQLAlchemy](../../specs/010-h-difficulty/sqlalchemy-task.md).
+
+A default macOS temporary path exposed a fixture problem. Tests now resolve their temporary root explicitly, and the proof-path checker continues to reject linked children. The [verification notes](../../specs/010-h-difficulty/remaining-files.md#software-verification) record the full-suite capacity failures and separate reruns.
+
+The separate agent checks solved attrs on all five attempts in a median of 68.48 seconds and SQLAlchemy on all five in a median of 141.98 seconds. Every pair of grades agreed. These results provide no new confirmation or efficiency failure. T010 remains open.

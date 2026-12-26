@@ -1,0 +1,29 @@
+{
+  "candidate_index": 9988,
+  "origin": "sqlalchemy/sqlalchemy",
+  "task_id": "4d14e449e6f380b4b5d701497bc6e8ea6d1d501a693d8230accbd8f78810c5cc",
+  "starter_root": "1d75bfd54e0c0651225ff9b3f5cd864a95134a7760858e4616f3d7a11922405d",
+  "fix": "63eeec396e5d180e11a342920e7c3e49be434eb1",
+  "production_paths": [
+    "lib/sqlalchemy/orm/evaluator.py",
+    "lib/sqlalchemy/sql/operators.py"
+  ],
+  "test_paths": [
+    "test/ext/test_hybrid.py",
+    "test/orm/test_evaluator.py",
+    "test/sql/test_operators.py"
+  ],
+  "production_edit_bytes": 11225,
+  "test_edit_bytes": 3566,
+  "changed_test_case_count": 8,
+  "request": "Extend SQLAlchemy's custom SQL operators to support optional python_impl on Operators.op, Operators.bool_op and operators.custom_op. Preserve SQL expression building for SQL operands, including hybrid properties and operator precedence, comparison status and return types. With plain Python values call the implementation with the original operands in order. A missing implementation must raise sqlalchemy.exc.InvalidRequestError with \"Custom operator '<op>' can't be used with plain Python objects unless it includes the 'python_impl' parameter.\" In ORM EvaluatorCompiler, evaluate custom operators with python_impl, including inside comparisons and combinations, propagate SQL nulls before calling Python implementations, and reject unsupported operators. For a missing implementation raise evaluator.UnevaluatableError when compiling with \"Custom operator '<op>' can't be evaluated in Python unless it specifies a callable using `.python_impl`.\" Support mapped string concatenation, startswith, endswith and hybrid expressions. EvaluatorCompiler.process should accept additional criteria as an implicit AND. Preserve the existing comparison, boolean, null, tuple and membership behavior and fail clearly on unsupported operations.",
+  "alternative_source": "Independent implementation from the two broken SQLAlchemy modules",
+  "mechanism": {
+    "rule": "sql_operator_evaluation",
+    "operation": "carrying a custom predicate from an expression to the ORM evaluator",
+    "failure": "missing or unsupported operator when computing a predicate in Python"
+  },
+  "blind_sha256": "82bdb1a793374161a03f1e912e200aecc2efb27f02c542e5a4ced3b7fa5d2fc3",
+  "alternative_root": "805294a62d9ab3b9ff723b49878212e738fe47429fde824374e7726b786dc51b",
+  "native_inventory": "82e84b193ec0eaf6c2ac2c1a448a508cfecf7969b26e9a85e9879f075d152412"
+}

@@ -1,0 +1,27 @@
+{
+  "candidate_index": 1860,
+  "origin": "python-attrs/attrs",
+  "task_id": "302a568c272513f6a2268c2949ce638ce1111d58726fef58621364e96b492dca",
+  "starter_root": "e8d239ef45ee146a671edf6c2bbea2824dbcaf4807df0e3110f6c2194baa3d3b",
+  "fix": "6fda0a4e086b56d7058855e4c15112c8f58de74c",
+  "production_paths": [
+    "src/attr/_make.py",
+    "src/attr/setters.py"
+  ],
+  "test_paths": [
+    "tests/test_converters.py",
+    "tests/test_setattr.py"
+  ],
+  "production_edit_bytes": 1633,
+  "test_edit_bytes": 1880,
+  "changed_test_case_count": 4,
+  "request": "Repair attrs converter pipelines on initialization and later assignment. A Converter instance must be callable with (value, instance, field). Its wrapped callable receives value, followed by the actual instance when takes_self is true and then the actual attribute when takes_field is true. Preserve argument order and identity and support all four combinations. Keep converter pickling, including a usable named __call__ method with the same name after round trip. Pipelines may interleave ordinary single-value callables and Converter objects. Apply them in order to each previous result, carrying the same context. A plain converter must still receive just the value. setters.convert must supply all three arguments to a Converter, including one provided by a custom adapter, and must still work with no converter. Preserve the normal validation order, user exceptions and the existing Python package API.",
+  "alternative_source": "Independent implementation from the two broken attrs modules",
+  "mechanism": {
+    "rule": "converter_argument_binding",
+    "operation": "invoking context-sensitive converters during assignment",
+    "failure": "missing or incorrect instance and field at the converter"
+  },
+  "blind_sha256": "06eed1d90660838139b575072a11808a4ee0849d11b82074b8b0ad00c7f7601c",
+  "alternative_root": "3fea79f58c9f0fddecc99d8612d4643eca4954e9aeab1921e4b604786813feaa"
+}

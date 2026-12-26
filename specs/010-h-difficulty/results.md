@@ -2,7 +2,7 @@
 
 [Open the ten tasks](tasks-preview.md) | [Plan and commands](plan.md) | [Study data](study.json) | [Discovery data](discovery.json) | [Checklist](tasks.md)
 
-The [follow-up on project environments and Filelock](native-results.md) is separate from this frozen pilot. Its agent attempts have their own denominator.
+The [follow-up on project environments and Filelock](native-results.md) is separate from this frozen pilot. Its agent attempts have their own denominator. The [complete multi-file screen](remaining-files.md) covers 413 nominations including the earlier 82. The two additional verified examples, [attrs](attrs-task.md) and [SQLAlchemy](sqlalchemy-task.md), were each solved on all five separate diagnostic attempts.
 
 **H is still open.** The agent solved all ten tasks on every attempt, including 20 of 20 advanced attempts. Every advanced task scored 5/5. Each needed 1/5 or 2/5 to qualify for confirmation. Zero qualified. The longest task, Packaging, took 255 to 347 seconds. More work did not produce a low solve rate.
 

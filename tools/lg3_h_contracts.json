@@ -1,0 +1,53 @@
+[
+  {
+    "candidate_index": 276,
+    "origin": "mahmoud/boltons",
+    "task_id": "75a9a705eab4251f88e2923750d4c04d849172b44c57fb975cd5b2a2d5a5d186",
+    "starter_root": "7626ddd3a3fd4ae1060cc40201e31b63655858efb032578e116edecc69eab11d",
+    "fix": "69a1214879f872c8d1ed9686444ec647fc7ab8d5",
+    "production_paths": [
+      "boltons/tbutils.py"
+    ],
+    "test_paths": [
+      "tests/test_tbutils_parsed_exc.py"
+    ],
+    "production_edit_bytes": 1892,
+    "test_edit_bytes": 1213,
+    "changed_test_case_count": 1,
+    "request": "Boltons ParsedException must handle Python 3.13+ tracebacks with multiline source expressions. For a normal frame, the first row after its header is source_line. If followed by an anchor of carets/tildes and spaces, preserve as source_line_anchor. Additional indented source rows and any corresponding pointers are a list of strings, source_line_continuations, in order, absent if none. Remove exactly the traceback four-space indent from continuation rows, preserving internal spacing. Do not consume the next frame or exception. Support existing normal tracebacks, whole-block indentation and UTF-8 bytes. Rendering must honor manually constructed frames with continuations, including their alignment, and round-trip canonical multiline tracebacks. Keep original exception info, existing APIs and syntax errors.",
+    "alternative_source": "Independent starter-only implementation",
+    "mechanism": {
+      "rule": "multiline_frame",
+      "operation": "parsing and displaying a traceback",
+      "failure": "lost source continuations"
+    },
+    "blind_sha256": "63dec142ef5493cbb6441cf351d9be1b3c689fa9cab64fd3ddcb504146b90683",
+    "alternative_root": "49ba24fd7353b60a1d5d98975d7cf55eaf52b1666cbf0ec3cc7d89082df04159"
+  },
+  {
+    "candidate_index": 5348,
+    "origin": "pallets/click",
+    "task_id": "36ee5787e4f53b047f558200ae6ec463bb757d02453d5cc49d13b3c12a1f2362",
+    "starter_root": "ae1334afa86c5fab163247e562ead8bc8ea37d2a70224649c92ca400c3227fb9",
+    "fix": "94cc293e1bc6899cead8f8051375969a41658cf3",
+    "production_paths": [
+      "src/click/core.py",
+      "src/click/types.py"
+    ],
+    "test_paths": [
+      "tests/test_options.py"
+    ],
+    "production_edit_bytes": 1587,
+    "test_edit_bytes": 1824,
+    "changed_test_case_count": 4,
+    "request": "Click repeated option defaults. For multiple=True infer the parameter from the first occurrence in tuple or list defaults. A scalar sequence of integer values means one INT per option. A sequence of rows means the first tuple/list determines field types and arity. Empty sequence should fall back to STRING. Explicit types remain authoritative. Preserve existing flag rules, scalar conversion, and normal options. Validate repeated composite values per occurrence, with any number of occurrences independent of field count. Accept correct repeated pairs for an explicit tuple type even with one or three occurrences. Use actual click.Context and click.Option, and command callback via click.testing.CliRunner for joint cases. Do not require undocumented error messages.",
+    "alternative_source": "Independent starter-only implementation",
+    "mechanism": {
+      "rule": "option_arity",
+      "operation": "inferring and validating repeated fields",
+      "failure": "wrong item type or count"
+    },
+    "blind_sha256": "6ec6bfe01c874b67869ec8fa8bbbce1ba10203fe2048a5537722e8f90c1f0419",
+    "alternative_root": "05a6a5d35d0e0380e55a92d65afeaafbc4988e7728ff0b07f3d3814baacd23f3"
+  }
+]

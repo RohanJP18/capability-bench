@@ -462,6 +462,23 @@ def test_fail_closed_lineage():
     p.validate_lineage(r)
 
 
+def test_proof_rejects_linked_subdirectory(tmp_path):
+    from experiments.full_application_rl.v13 import pipeline as p
+
+    # macOS may place the temporary root behind /var. Only resolve the test root.
+    root = tmp_path.resolve(strict=True)
+    real = root / "real"
+    real.mkdir()
+    link = root / "link"
+    try:
+        link.symlink_to(real, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("directory symlinks unavailable")
+    with pytest.raises(ValueError, match="linked proof path"):
+        p._write(link / "evidence.json", b"{}")
+    assert not list(real.iterdir())
+
+
 def test_receipt_dag(monkeypatch):
     from pathlib import Path
     from tempfile import TemporaryDirectory
@@ -470,7 +487,7 @@ def test_receipt_dag(monkeypatch):
 
     assert hasattr(p, "PROOF"), "no fixture-only registration"
     with TemporaryDirectory() as d:
-        monkeypatch.setattr(p, "PROOF", Path(d))
+        monkeypatch.setattr(p, "PROOF", Path(d).resolve(strict=True))
         for args in [
             ["execute", "T01", "--study", "fixture"],
             ["acquire", "T01", "--study", "fixture"],
@@ -544,7 +561,7 @@ def test_reject_readdressed_metrics(monkeypatch):
 
     assert hasattr(p, "validate_metrics"), "missing raw counter checks"
     with TemporaryDirectory() as d:
-        monkeypatch.setattr(p, "PROOF", Path(d))
+        monkeypatch.setattr(p, "PROOF", Path(d).resolve(strict=True))
         root = p.check("T13")
         obj = p.verify("T13", root)
         for field in ("wall_ns", "peak_bytes", "chronology", "timer", "rss"):
@@ -1871,7 +1888,7 @@ def test_trial_retains_failure(at, monkeypatch):
         return original(files, submitted, execution=execution)
 
     with TemporaryDirectory() as tmp:
-        monkeypatch.setattr(p, "PROOF", Path(tmp))
+        monkeypatch.setattr(p, "PROOF", Path(tmp).resolve(strict=True))
         monkeypatch.setattr(p.grading, "billing_grade", injected)
         with pytest.raises(ValueError, match="quarantined") as err:
             p.billing_lineage()
@@ -1969,7 +1986,7 @@ def test_trial_retains_mismatch(at, fault, monkeypatch):
         return value
 
     with TemporaryDirectory() as tmp:
-        monkeypatch.setattr(p, "PROOF", Path(tmp))
+        monkeypatch.setattr(p, "PROOF", Path(tmp).resolve(strict=True))
         monkeypatch.setattr(p.grading, "billing_grade", inject)
         with pytest.raises(ValueError, match="quarantined") as err:
             p.billing_lineage()
@@ -2011,7 +2028,7 @@ def test_trial_retains_interruption(operation, trigger, prior, monkeypatch):
         return ticket
 
     with TemporaryDirectory() as tmp:
-        monkeypatch.setattr(p, "PROOF", Path(tmp))
+        monkeypatch.setattr(p, "PROOF", Path(tmp).resolve(strict=True))
         monkeypatch.setattr(p, "schedule_job", interrupted)
         with pytest.raises(ValueError, match="interrupted") as err:
             p.billing_lineage()
@@ -2054,7 +2071,7 @@ def test_failure_between_studies(at, method, monkeypatch):
         return orig(db, *args, **kwargs)
 
     with TemporaryDirectory() as tmp:
-        monkeypatch.setattr(p, "PROOF", Path(tmp))
+        monkeypatch.setattr(p, "PROOF", Path(tmp).resolve(strict=True))
         monkeypatch.setattr(p.ledger.Ledger, method, broken)
         with pytest.raises(Exception) as stopped:
             p.billing_lineage()
@@ -2113,7 +2130,7 @@ def test_partial_evidence_after_object_loss(stream, damage, monkeypatch):
         return ticket
 
     with TemporaryDirectory() as tmp:
-        monkeypatch.setattr(p, "PROOF", Path(tmp))
+        monkeypatch.setattr(p, "PROOF", Path(tmp).resolve(strict=True))
         monkeypatch.setattr(p, "schedule_job", probe)
         with pytest.raises(p.TrialInterrupted) as err:
             p.billing_lineage()
@@ -2268,7 +2285,7 @@ def test_runtime_bound_producer(monkeypatch):
     from experiments.full_application_rl.v13 import pipeline as p
 
     with TemporaryDirectory() as d:
-        monkeypatch.setattr(p, "PROOF", Path(d))
+        monkeypatch.setattr(p, "PROOF", Path(d).resolve(strict=True))
         original = p._inputs()
         expected = p.content_id("producer", original)
         root = p.check("T13")

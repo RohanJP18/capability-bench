@@ -1,0 +1,103 @@
+{
+  "scope": "exploratory",
+  "admitted": 0,
+  "agent_attempts": 0,
+  "observations": 22,
+  "outcomes": {
+    "already_passed": 6,
+    "native_witness": 2,
+    "starter_collection_or_execution": 1,
+    "reference_failed": 1,
+    "reference_collection_or_execution": 1
+  },
+  "jobs": [
+    {
+      "index": 557,
+      "origin": "pypa/packaging",
+      "reference_failures": 0,
+      "reference_passes": 5509,
+      "state": "already_passed",
+      "starter_failures": 0
+    },
+    {
+      "index": 917,
+      "origin": "tkem/cachetools",
+      "reference_failures": 0,
+      "reference_passes": 254,
+      "state": "already_passed",
+      "starter_failures": 0
+    },
+    {
+      "index": 1376,
+      "origin": "pypa/packaging",
+      "reference_failures": 0,
+      "reference_passes": 7535,
+      "state": "native_witness",
+      "starter_failures": 8,
+      "exploratory_reference_checks": 2,
+      "added_checks": 4,
+      "extra_failures": 0
+    },
+    {
+      "index": 2032,
+      "origin": "tkem/cachetools",
+      "reference_failures": 0,
+      "reference_passes": 154,
+      "state": "already_passed",
+      "starter_failures": 0
+    },
+    {
+      "index": 3270,
+      "origin": "pypa/packaging",
+      "state": "starter_collection_or_execution",
+      "reference_passes": 7688
+    },
+    {
+      "index": 4987,
+      "origin": "mahmoud/boltons",
+      "reference_failures": 5,
+      "reference_passes": 5,
+      "state": "reference_failed"
+    },
+    {
+      "index": 5096,
+      "origin": "pypa/packaging",
+      "reference_failures": 0,
+      "reference_passes": 6594,
+      "state": "already_passed",
+      "starter_failures": 0
+    },
+    {
+      "index": 5165,
+      "origin": "pypa/packaging",
+      "reference_failures": 0,
+      "reference_passes": 6586,
+      "state": "already_passed",
+      "starter_failures": 0
+    },
+    {
+      "index": 5234,
+      "origin": "pypa/packaging",
+      "reference_failures": 0,
+      "reference_passes": 23480,
+      "state": "already_passed",
+      "starter_failures": 0
+    },
+    {
+      "index": 5585,
+      "origin": "mahmoud/boltons",
+      "state": "reference_collection_or_execution"
+    },
+    {
+      "index": 6409,
+      "origin": "mahmoud/boltons",
+      "reference_failures": 0,
+      "reference_passes": 4,
+      "state": "native_witness",
+      "starter_failures": 2,
+      "exploratory_reference_checks": 2,
+      "added_checks": 4,
+      "extra_failures": 2
+    }
+  ]
+}

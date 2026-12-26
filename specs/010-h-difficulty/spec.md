@@ -58,3 +58,7 @@ Apply [SC-001 through SC-006](../009-h-task-complexity/spec.md#measurable-outcom
 ## Edge cases and assumptions
 
 Treat startup failure, inconsistent timings, missing receipts and interruptions separately. The catalog contains real public histories with uneven environment support. The model route is a locally authenticated diagnostic. A new problem requires a new historical change or revised evidence. Repeatedly sampling an unchanged problem until a preferred rate appears would invalidate the study.
+
+## Follow-up after the runtime screen
+
+[Independent contract checks](contract-probes.md) apply FR-103 and FR-104 to the two repairs that had a shared failure without complete isolation. [The remaining multi-file screen](remaining-files.md) accounts for the distinct unused nominees. These studies leave the original pilot, confirmation eligibility and SC-005 unchanged.

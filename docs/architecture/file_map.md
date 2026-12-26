@@ -626,3 +626,23 @@ See [the specification and plan](../../specs/010-h-difficulty/plan.md). Paths wi
 | `tools/lg3_h_runtime.py`, `tools/lg3_h_runtime.json` | Verify wheel pins, build the SCM version file separately and load the registered test plugins in offline discovery guests. |
 | `tools/lg3_h_native.py`, `tools/lg3_h_layers.py` | Track all scheduled historical checks in SQLite. Compare ordinary files, exact functions and corresponding synchronous and asynchronous modules. |
 | `tools/lg3_h_wrapper.py`, `tools/lg3_h_wrapper_report.py` | Isolate the five Filelock attempts, check process evidence, repeat each grade and distinguish repaired starter failures from shared regressions. |
+
+### Additional H6 contract and history checks
+
+| Path | Responsibility |
+| --- | --- |
+| `tools/lg3_h_contracts.py`, `tools/lg3_h_contracts.json` | Bind two starter-only challenges and independent alternatives, execute all control variants and verify the saved run evidence. |
+| `tools/lg3_h_remaining_files.py` | Subtract already attempted IDs, run the remaining two- and three-file repairs and record outcomes in index order. |
+| `tests/full_application_rl/v13/local_generation_v3/test_h6_contracts.py`, `test_h6_remaining_files.py` | Exercise rejected controls, incomplete coverage, altered inputs, missing nominations and duplicate executions. |
+| `specs/010-h-difficulty/contract-probes.md`, `contract-results.json`, `remaining-files.md` | Scope, contracts, aggregate results and reproducibility notes. |
+
+### Verified development examples from the remaining screen
+
+| Path | Responsibility |
+| --- | --- |
+| `tools/lg3_h_attrs.py`, `tools/lg3_h_attrs.json` | Restore the attrs pipeline defect, isolate stages, bind independent inputs and export the public starter. |
+| `tools/lg3_h_sqlalchemy.py`, `tools/lg3_h_sqlalchemy.json` | Reconstruct the SQL operator case, support class-based collection, verify exact inventory and assess both units. |
+| `tools/lg3_h_attrs_diagnostic.py`, `tools/lg3_h_sqlalchemy_diagnostic.py` | Bind five standalone solver processes and grade each submission twice under the frozen development policy. |
+| `tests/full_application_rl/v13/local_generation_v3/test_h6_attrs.py`, `test_h6_sqlalchemy.py` | Cover independent changes, projection, collection, control and job integrity. |
+| `tests/full_application_rl/v13/test_pipeline.py` | Resolve only the temporary proof fixture root and test rejection of linked children. |
+| `specs/010-h-difficulty/remaining-files.md` | Protocol, links to aggregate evidence and exact solver requests for the additional diagnostics. |

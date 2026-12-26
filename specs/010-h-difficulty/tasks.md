@@ -25,3 +25,14 @@ Module paths below are relative to `experiments/full_application_rl/v13/local_ge
 - [x] T016 US4 Measure the four-file Filelock case with five fresh agents and two independent grading runs per submission.
 - [x] T017 US4 Preserve control drift and distinguish newly broken behavior from original failures. Document the contract ambiguity separately.
 - [x] T018 US3 Verify the 34-case screen, replay evidence and publish [the separate results](native-results.md).
+
+- [x] T019 US1 Commission independent challenge tests and implementations from starter-only views for both shared-only histories. Keep the original fixes even when they disagree with those tests.
+- [x] T020 US1 Replay all six controls twice per history and reject incomplete behavior. [Two historical fixes failed](contract-probes.md#measured-results).
+
+- [x] T021 US3 Complete the 301 remaining multi-file nominations and replay in index order with a single worker. [Results](remaining-files.md#measured-screen-results).
+- [x] T022 US2 Screen single-file optimization histories for native failure witnesses. Keep unsupported and already-passing cases separate. No efficiency admission.
+- [x] T023 US1 Restore the attrs and SQLAlchemy cases separately. Test exact partial repairs, shortcuts, independent challenges and solutions twice. Check the full executed inventory.
+- [x] T024 US4 Run five separate local attrs diagnostics and verify both grades of every submission. Five solved, zero pilot replacements.
+
+- [x] T025 US1 Verify that SQLAlchemy executes all 595 original identities and both extra panels. Detect filtering, setup errors, and omitted or replaced checks.
+- [x] T026 US4 Grade five separate SQLAlchemy submissions. [All five solved](remaining-files.md#measured-agent-behavior-on-sqlalchemy). The frozen difficulty criterion in T010 remains unmet.

@@ -1,0 +1,64 @@
+{
+  "run": {
+    "admitted": 0,
+    "decisions": "26470f6bd7a2aaa311f5b3d31c305a5c5dbbc2a2c4fc73e0d5fef18fcca1d466",
+    "elapsed_ns": 633549643708,
+    "outcomes": {
+      "already_passed": 2,
+      "joint_and_isolated": 1,
+      "partial_regression": 3,
+      "partial_unrelated_failure": 1,
+      "reference_collection_or_execution": 222,
+      "reference_failed": 4,
+      "reference_unavailable": 53,
+      "shared_only": 2,
+      "starter_collection_or_execution": 7,
+      "unnecessary_change": 5,
+      "unrelated_failure": 1
+    },
+    "policy": "33b84148719dfddaf977be490a94da3d5231df088abde12a1bd8fb4a5d1689c0",
+    "previous": 112,
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 29,
+    "receipts": 73,
+    "remaining": 301,
+    "resumed": 0,
+    "review": [
+      9988
+    ],
+    "scope": "discovery",
+    "sqlite_bytes": 47759360,
+    "uncapped": 413
+  },
+  "replay": {
+    "admitted": 0,
+    "decisions": "26470f6bd7a2aaa311f5b3d31c305a5c5dbbc2a2c4fc73e0d5fef18fcca1d466",
+    "elapsed_ns": 769407375,
+    "outcomes": {
+      "already_passed": 2,
+      "joint_and_isolated": 1,
+      "partial_regression": 3,
+      "partial_unrelated_failure": 1,
+      "reference_collection_or_execution": 222,
+      "reference_failed": 4,
+      "reference_unavailable": 53,
+      "shared_only": 2,
+      "starter_collection_or_execution": 7,
+      "unnecessary_change": 5,
+      "unrelated_failure": 1
+    },
+    "policy": "33b84148719dfddaf977be490a94da3d5231df088abde12a1bd8fb4a5d1689c0",
+    "previous": 112,
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 29,
+    "receipts": 73,
+    "remaining": 301,
+    "resumed": 301,
+    "review": [
+      9988
+    ],
+    "scope": "discovery",
+    "sqlite_bytes": 47759360,
+    "uncapped": 413
+  }
+}
