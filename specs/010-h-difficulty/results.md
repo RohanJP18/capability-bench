@@ -2,6 +2,8 @@
 
 [Open the ten tasks](tasks-preview.md) | [Plan and commands](plan.md) | [Study data](study.json) | [Discovery data](discovery.json) | [Checklist](tasks.md)
 
+The [follow-up on project environments and Filelock](native-results.md) is separate from this frozen pilot. Its agent attempts have their own denominator.
+
 **H is still open.** The agent solved all ten tasks on every attempt, including 20 of 20 advanced attempts. Every advanced task scored 5/5. Each needed 1/5 or 2/5 to qualify for confirmation. Zero qualified. The longest task, Packaging, took 255 to 347 seconds. More work did not produce a low solve rate.
 
 ## What changed

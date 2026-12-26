@@ -17,3 +17,11 @@ Module paths below are relative to `experiments/full_application_rl/v13/local_ge
 - [x] T011 US3 Verify all remaining local exact splits separately, test integrity and resume, and include the results alongside the capped search.
 - [x] T012 US3 Reproduce collection failures, isolate pinned project test dependencies in fresh containers, and report each recovered stage separately.
 - [x] T013 US3 Complete the remaining 42 exact splits from temporary histories as a separate diagnostic. Recompute every variant and preserve failing references.
+
+## Follow-up with the difficulty target unchanged
+
+- [x] T014 US3 Reproduce missing test dependencies, generate version metadata in a separate guest and activate registered async plugins.
+- [x] T015 US3 Check matching sync and async modules as one unit. Cover every mask and retain all failed runs.
+- [x] T016 US4 Measure the four-file Filelock case with five fresh agents and two independent grading runs per submission.
+- [x] T017 US4 Preserve control drift and distinguish newly broken behavior from original failures. Document the contract ambiguity separately.
+- [x] T018 US3 Verify the 34-case screen, replay evidence and publish [the separate results](native-results.md).

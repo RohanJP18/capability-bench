@@ -1,0 +1,638 @@
+{
+  "additional_controls": [
+    {
+      "index": 970,
+      "origin": "mahmoud/boltons",
+      "receipts": 4,
+      "reference_passes": 28,
+      "starter_failures": 8
+    },
+    {
+      "index": 210,
+      "origin": "pytest-dev/iniconfig",
+      "receipts": 4,
+      "reference_passes": 51,
+      "starter_failures": 13
+    },
+    {
+      "index": 1390,
+      "origin": "mahmoud/boltons",
+      "receipts": 4,
+      "reference_passes": 20,
+      "starter_failures": 3
+    },
+    {
+      "index": 2570,
+      "origin": "python-hyper/h11",
+      "receipts": 4,
+      "reference_passes": 49,
+      "starter_failures": 3
+    },
+    {
+      "index": 1006,
+      "origin": "dateutil/dateutil",
+      "receipts": 4,
+      "reference_passes": 2662,
+      "starter_failures": 4
+    },
+    {
+      "index": 1625,
+      "origin": "pypa/packaging",
+      "receipts": 4,
+      "reference_passes": 5481,
+      "starter_failures": 3
+    },
+    {
+      "index": 1092,
+      "origin": "encode/httpcore",
+      "receipts": 4,
+      "reference_passes": 57,
+      "starter_failures": 3
+    },
+    {
+      "index": 272,
+      "origin": "encode/httpcore",
+      "receipts": 4,
+      "reference_passes": 39,
+      "starter_failures": 3
+    },
+    {
+      "index": 247,
+      "origin": "python-hyper/hyper-h2",
+      "receipts": 4,
+      "reference_passes": 21,
+      "starter_failures": 9
+    },
+    {
+      "index": 276,
+      "origin": "mahmoud/boltons",
+      "receipts": 4,
+      "reference_passes": 6,
+      "starter_failures": 1
+    },
+    {
+      "index": 2910,
+      "origin": "mahmoud/boltons",
+      "receipts": 4,
+      "reference_passes": 41,
+      "starter_failures": 1
+    },
+    {
+      "index": 5348,
+      "origin": "pallets/click",
+      "receipts": 4,
+      "reference_passes": 77,
+      "starter_failures": 3
+    },
+    {
+      "index": 1869,
+      "origin": "pypa/packaging",
+      "receipts": 4,
+      "reference_passes": 8634,
+      "starter_failures": 6
+    }
+  ],
+  "admitted": 0,
+  "agent_diagnostic": {
+    "admitted": 0,
+    "attempts": [
+      {
+        "draw": 0,
+        "elapsed_ns": 456106936958,
+        "failures": [
+          1,
+          1
+        ],
+        "reason": "semantic"
+      },
+      {
+        "draw": 1,
+        "elapsed_ns": 623886553292,
+        "failures": [
+          2,
+          2
+        ],
+        "reason": "semantic"
+      },
+      {
+        "draw": 2,
+        "elapsed_ns": 527389187708,
+        "failures": [
+          1,
+          1
+        ],
+        "reason": "semantic"
+      },
+      {
+        "draw": 3,
+        "elapsed_ns": 488662583417,
+        "failures": [
+          1,
+          1
+        ],
+        "reason": "semantic"
+      },
+      {
+        "draw": 4,
+        "elapsed_ns": 566640216167,
+        "failures": [
+          1,
+          1
+        ],
+        "reason": "semantic"
+      }
+    ],
+    "calibration_eligible": false,
+    "controls": {
+      "change_count": 1,
+      "same_failure_set": false,
+      "starter_failures": [
+        24,
+        25
+      ]
+    },
+    "failure_review": {
+      "cleared_all_stable_failures": 5,
+      "common_regressions": 1,
+      "common_unfixed_defects": 0,
+      "needs_contract_review": true,
+      "reviewed_submissions": 5,
+      "stable_starter_failures": 24
+    },
+    "native_tests": 282,
+    "outcomes": {
+      "semantic": 5
+    },
+    "plan_id": "ba487ff3cd64e389e669da9f31a2cec9c07591a81614a8e43487d2b8bd640d82",
+    "production_authorized": false,
+    "recorded_executions": 14,
+    "scope": "diagnostic",
+    "task_id": "f57737b4ffd986c9a253e0ebf1dbaff06ee1ed86fb30c50237eeb1ab4ea6752a"
+  },
+  "interaction_screen": {
+    "admitted": 0,
+    "decisions": "da166ff53ba3db2eee547b91c6ac3d8878b7c61882d5857a276def41e837e5ed",
+    "entries": [
+      {
+        "failed_starter_with_witness": true,
+        "index": 247,
+        "origin": "python-hyper/hyper-h2",
+        "outcome": "partial_collection_or_execution",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 272,
+        "origin": "encode/httpcore",
+        "outcome": "isolated_only",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 276,
+        "origin": "mahmoud/boltons",
+        "outcome": "shared_only",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 1092,
+        "origin": "encode/httpcore",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 8
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 1390,
+        "origin": "mahmoud/boltons",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 1470,
+        "origin": "encode/httpcore",
+        "outcome": "reference_collection_or_execution",
+        "passed_reference": false,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 1552,
+        "origin": "encode/httpcore",
+        "outcome": "reference_collection_or_execution",
+        "passed_reference": false,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 2315,
+        "origin": "encode/httpcore",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 2570,
+        "origin": "python-hyper/h11",
+        "outcome": "partial_regression",
+        "passed_reference": true,
+        "receipts": 8
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 2910,
+        "origin": "mahmoud/boltons",
+        "outcome": "partial_regression",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 5348,
+        "origin": "pallets/click",
+        "outcome": "shared_only",
+        "passed_reference": true,
+        "receipts": 4
+      }
+    ],
+    "nominated": 11,
+    "outcomes": {
+      "isolated_only": 1,
+      "partial_collection_or_execution": 1,
+      "partial_regression": 2,
+      "reference_collection_or_execution": 2,
+      "reference_failed": 1,
+      "shared_only": 2,
+      "unnecessary_change": 2
+    },
+    "policy": "e1f82376269d066a359a2e9af80405163939656ce2d9419276973d4f77159dd6",
+    "receipts": 52,
+    "replayed": 11,
+    "resumed": 0,
+    "scope": "discovery",
+    "witnesses": 8,
+    "working_references": 8
+  },
+  "production_authorized": false,
+  "scope": "diagnostic",
+  "separate_fixture_diagnostic": {
+    "image": "sha256:8398fdca7a5ec92ffada08fab34696392e8d2ec50872b2a84fff4f268d64735c",
+    "outcomes": [
+      {
+        "index": 1511,
+        "receipts": 4,
+        "state": "isolated_only"
+      },
+      {
+        "index": 1838,
+        "receipts": 1,
+        "state": "test_setup"
+      },
+      {
+        "index": 2118,
+        "receipts": 1,
+        "state": "test_setup"
+      },
+      {
+        "index": 1470,
+        "receipts": 1,
+        "state": "reference_failed"
+      },
+      {
+        "index": 1552,
+        "receipts": 2,
+        "state": "already_passed"
+      }
+    ],
+    "platform": "linux/arm64",
+    "versions": {
+      "cffi": "1.17.1",
+      "click": "8.2.1",
+      "cryptography": "45.0.7",
+      "pycparser": "2.22",
+      "trustme": "1.2.1",
+      "uvicorn": "0.34.3",
+      "wsproto": "1.2.0"
+    }
+  },
+  "source_screen": {
+    "admitted": 0,
+    "decisions": "797647495243990643d00189efcb247ba8ac0cd4fc079cb37145fcef73c3b3ba",
+    "elapsed_ns": 1146689206958,
+    "entries": [
+      {
+        "failed_starter_with_witness": true,
+        "index": 202,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_regression",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 447,
+        "origin": "python-hyper/hyper-h2",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 496,
+        "origin": "python-hyper/hyper-h2",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 501,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_regression",
+        "passed_reference": true,
+        "receipts": 8
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 521,
+        "origin": "encode/httpcore",
+        "outcome": "isolated_only",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 1260,
+        "origin": "encode/httpcore",
+        "outcome": "isolated_only",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 1511,
+        "origin": "encode/httpcore",
+        "outcome": "reference_collection_or_execution",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 1838,
+        "origin": "encode/httpcore",
+        "outcome": "reference_collection_or_execution",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 1904,
+        "origin": "tox-dev/filelock",
+        "outcome": "noncall_failure",
+        "passed_reference": true,
+        "receipts": 2
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 2118,
+        "origin": "encode/httpcore",
+        "outcome": "reference_collection_or_execution",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 2184,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 2224,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_collection_or_execution",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 2419,
+        "origin": "tox-dev/filelock",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 2529,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 2704,
+        "origin": "tox-dev/filelock",
+        "outcome": "starter_unavailable",
+        "passed_reference": true,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 2769,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_regression",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 2993,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_regression",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 3356,
+        "origin": "tox-dev/filelock",
+        "outcome": "noncall_failure",
+        "passed_reference": true,
+        "receipts": 2
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 3960,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 4392,
+        "origin": "tox-dev/filelock",
+        "outcome": "isolated_only",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 4629,
+        "origin": "tox-dev/filelock",
+        "outcome": "starter_collection_or_execution",
+        "passed_reference": true,
+        "receipts": 2
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 4839,
+        "origin": "tox-dev/filelock",
+        "outcome": "noncall_failure",
+        "passed_reference": true,
+        "receipts": 2
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 5667,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_collection_or_execution",
+        "passed_reference": true,
+        "receipts": 6
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 5690,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 6209,
+        "origin": "tox-dev/filelock",
+        "outcome": "no_isolating_panel",
+        "passed_reference": true,
+        "receipts": 8
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 6401,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 6458,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 6496,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_collection_or_execution",
+        "passed_reference": true,
+        "receipts": 3
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 6591,
+        "origin": "tox-dev/filelock",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 8
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 7064,
+        "origin": "tox-dev/filelock",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 8
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 7223,
+        "origin": "tox-dev/filelock",
+        "outcome": "partial_unavailable",
+        "passed_reference": true,
+        "receipts": 5
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 7240,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      },
+      {
+        "failed_starter_with_witness": true,
+        "index": 7257,
+        "origin": "tox-dev/filelock",
+        "outcome": "unnecessary_change",
+        "passed_reference": true,
+        "receipts": 4
+      },
+      {
+        "failed_starter_with_witness": false,
+        "index": 7308,
+        "origin": "tox-dev/filelock",
+        "outcome": "reference_failed",
+        "passed_reference": false,
+        "receipts": 1
+      }
+    ],
+    "native_witnesses": 18,
+    "nominated": 34,
+    "outcomes": {
+      "isolated_only": 3,
+      "no_isolating_panel": 1,
+      "noncall_failure": 3,
+      "partial_collection_or_execution": 3,
+      "partial_regression": 4,
+      "partial_unavailable": 1,
+      "reference_collection_or_execution": 3,
+      "reference_failed": 8,
+      "starter_collection_or_execution": 1,
+      "starter_unavailable": 1,
+      "unnecessary_change": 6
+    },
+    "passed_references": 23,
+    "policy": "c86a71f8a2074c5507511840830cea4159e0ad900c95f638635676c0336ddc35",
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": {
+      "encode/httpcore": 5,
+      "python-hyper/hyper-h2": 2,
+      "tox-dev/filelock": 27
+    },
+    "receipts": 110,
+    "replayed": 34,
+    "resumed": 0,
+    "scope": "discovery",
+    "sqlite_bytes": 3305472,
+    "witnesses": 18,
+    "working_references": 23
+  },
+  "unresolved_controls": [
+    1397
+  ],
+  "verified_executions": 237
+}

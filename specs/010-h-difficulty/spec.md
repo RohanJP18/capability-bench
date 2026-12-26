@@ -2,6 +2,8 @@
 
 **Branch** `feature/coding-rl-v1` | **Created** 2026-12-26 | **Status** Implemented for development. [Measured results](results.md) leave SC-005 open.
 
+[Runtime follow-up](native-runtime.md) | [Additional measurements](native-results.md) | [Separate Filelock diagnostic](wrapper-diagnostic.md)
+
 **Input** Continue the historical generator until it produces complex, diverse, scalable tasks. Preserve the [original acceptance conditions](../009-h-task-complexity/spec.md#measurable-outcomes). The [previous experiment](../009-h-task-complexity/results.md) found comparable core and advanced completion times, undisclosed interface expectations and zero solver efficiency errors.
 
 ## User scenarios and testing

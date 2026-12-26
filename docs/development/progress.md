@@ -660,3 +660,11 @@ The [new development study](../../specs/010-h-difficulty/results.md) clarifies t
 Both ordered full scans reproduce 10,374 different starters. The separate [discovery evidence](../../specs/010-h-difficulty/discovery.json) accounts for 82 multi-file trials and all 100 exact function splits out of 412 nominations. No additional interaction passed all requirements. In a supplementary pinned environment eight of 28 previously blocked reference suites passed. The second run reproduced every decision. No solver attempt, discovery diagnosis or previously exposed history confers production approval.
 
 The full V13 suite passed 1,730 tests with 47 skipped after temporary project clones released disk space. All eight subsequent focused backlog and environment tests passed. The [handoff](handoff.md) lists preserved study directories. Raw submissions and grading inputs stay local.
+
+### December 26, 2026 | H6 native environments and longer repairs
+
+The [follow-up](../../specs/010-h-difficulty/native-results.md) verified registered offline dependencies and explicit plugin loading. In two discovery screens, 23 of 34 and eight of 11 references passed. Eighteen and eight starters respectively reproduced a defect. All 45 decisions replayed. No additional case supplied a full isolation and interaction proof.
+
+Five fresh Filelock attempts lasted 456 to 624 seconds. All fixed the same 24 starter failures and introduced a previously passing cancellation failure. Both grades agreed on each submission. The starter's failure set varied by one case. The public contract did not fully specify in-flight cancellation. The diagnostic has no admission authority. SC-005 remains open.
+
+The V13 run recorded 1,743 passes and 47 skips. The eight capacity and timing issues all passed separately. See the [verification notes](../../specs/010-h-difficulty/native-results.md#verification) for the environments and commands.

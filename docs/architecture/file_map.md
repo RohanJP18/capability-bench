@@ -623,3 +623,6 @@ See [the specification and plan](../../specs/010-h-difficulty/plan.md). Paths wi
 | `tools/lg3_h_review.py`, `tools/lg3_h_report.py` | Run the separate retired-contract diagnostic, reconcile submitted trees with fresh measurements and publish aggregate evidence. |
 | `tools/prepare_lg3_source_inputs.py`, `tools/lg3_h_profile.py` | Prepare the H6 histories or temporary project mirrors for discovery. |
 | `tests/full_application_rl/v13/local_generation_v3/test_h6_*.py` | Exercise partial repairs, workload validation, discovery, version separation, solver evidence and decision checks. |
+| `tools/lg3_h_runtime.py`, `tools/lg3_h_runtime.json` | Verify wheel pins, build the SCM version file separately and load the registered test plugins in offline discovery guests. |
+| `tools/lg3_h_native.py`, `tools/lg3_h_layers.py` | Track all scheduled historical checks in SQLite. Compare ordinary files, exact functions and corresponding synchronous and asynchronous modules. |
+| `tools/lg3_h_wrapper.py`, `tools/lg3_h_wrapper_report.py` | Isolate the five Filelock attempts, check process evidence, repeat each grade and distinguish repaired starter failures from shared regressions. |
