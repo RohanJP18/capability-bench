@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from collections import Counter
 from statistics import median
 
@@ -13,14 +14,17 @@ from experiments.full_application_rl.v13.local_generation_v3.source_tasks import
 )
 
 MAX_CANDIDATES_PER_SOURCE = 5000
-SCALES = (10, 50, 100, 250, 500, 1000, 10000)
+SCALES = (10, 50, 100, 250, 500, 1000, 10000, 12000)
 
 
 def _candidate_rows():
     by_source = []
-    for spec in sources.OPEN[:10]:
+    history_skips = {}
+    for spec in sources.H_SOURCE_POOL:
         source = sources._read(spec)
-        leads = generators.history_leads(source, max_production_files=8)["leads"]
+        history = generators.history_leads(source, max_production_files=8)
+        history_skips[spec["origin"]] = history["skipped"]
+        leads = history["leads"]
         restored = generators.restore(source, leads)
         restored_by_fix = {row["fix"]: row for row in restored}
         candidates = [
@@ -28,7 +32,43 @@ def _candidate_rows():
             for lead in leads
             if lead["tests"] and _lead_metrics(lead, restored) is not None
         ][:MAX_CANDIDATES_PER_SOURCE]
-        by_source.append((spec["origin"], candidates))
+        materialized = []
+        for _source, lead, restore_record in candidates:
+            try:
+                task = build_history_task(_source, lead, restore_record)
+            except Hold as exc:
+                materialized.append(
+                    {"origin": spec["origin"], "rejection": str(exc), "fix_commit": lead["fix"]}
+                )
+                continue
+            materialized.append(
+                {
+                    "origin": task["source"]["origin"],
+                    "task_id": task["task_id"],
+                    "fix_commit": task["source"]["fix_commit"],
+                    "starter_root": task["source"]["starter_root"],
+                    "test_path_set": tuple(task["source"]["test_paths"]),
+                    "production_path_set": tuple(task["source"]["production_paths"]),
+                    "test_paths": task["source"]["test_paths"],
+                    "production_paths": task["source"]["production_paths"],
+                    "production_file_count": task["source"]["production_file_count"],
+                    "changed_test_file_count": len(task["source"]["test_paths"]),
+                    "test_cases": task["source"]["changed_test_case_count"],
+                    "test_assertions": task["source"]["changed_test_assertion_count"],
+                    "production_bytes": task["source"]["production_edit_bytes"],
+                    "test_bytes": task["source"]["test_edit_bytes"],
+                    "tier": task["source"]["complexity_tier"],
+                    "seconds": task["source"]["limits"]["seconds"],
+                    "prompt_chars": len(task["prompt"]),
+                }
+            )
+        print(
+            f"scanned {spec['origin']}: {len(candidates)} candidates, "
+            f"{sum('rejection' not in row for row in materialized)} reconstructed",
+            file=sys.stderr,
+            flush=True,
+        )
+        by_source.append((spec["origin"], materialized))
 
     ordered = []
     depth = max(len(candidates) for _origin, candidates in by_source)
@@ -36,39 +76,7 @@ def _candidate_rows():
         for _origin, candidates in by_source:
             if index < len(candidates):
                 ordered.append(candidates[index])
-    return ordered
-
-
-def _materialize(candidate_rows):
-    results = []
-    for source, lead, restored in candidate_rows:
-        try:
-            task = build_history_task(source, lead, restored)
-        except Hold as exc:
-            results.append({"rejection": str(exc)})
-            continue
-        results.append(
-            {
-                "origin": task["source"]["origin"],
-                "task_id": task["task_id"],
-                "fix_commit": task["source"]["fix_commit"],
-                "starter_root": task["source"]["starter_root"],
-                "test_path_set": tuple(task["source"]["test_paths"]),
-                "production_path_set": tuple(task["source"]["production_paths"]),
-                "test_paths": task["source"]["test_paths"],
-                "production_paths": task["source"]["production_paths"],
-                "production_file_count": task["source"]["production_file_count"],
-                "changed_test_file_count": len(task["source"]["test_paths"]),
-                "test_cases": task["source"]["changed_test_case_count"],
-                "test_assertions": task["source"]["changed_test_assertion_count"],
-                "production_bytes": task["source"]["production_edit_bytes"],
-                "test_bytes": task["source"]["test_edit_bytes"],
-                "tier": task["source"]["complexity_tier"],
-                "seconds": task["source"]["limits"]["seconds"],
-                "prompt_chars": len(task["prompt"]),
-            }
-        )
-    return results
+    return ordered, history_skips
 
 
 def _summarize(size, results):
@@ -77,16 +85,8 @@ def _summarize(size, results):
     source_counts = Counter(row["origin"] for row in rows)
     test_path_sets = [row["test_path_set"] for row in rows]
     production_path_sets = [row["production_path_set"] for row in rows]
-    test_overlaps = sum(
-        bool(set(test_path_sets[left]) & set(test_path_sets[right]))
-        for left in range(len(rows))
-        for right in range(left + 1, len(rows))
-    )
-    production_overlaps = sum(
-        bool(set(production_path_sets[left]) & set(production_path_sets[right]))
-        for left in range(len(rows))
-        for right in range(left + 1, len(rows))
-    )
+    test_overlaps = _shared_pair_count(test_path_sets)
+    production_overlaps = _shared_pair_count(production_path_sets)
     large_change_rows = [
         row
         for row in rows
@@ -97,7 +97,10 @@ def _summarize(size, results):
     ]
     return {
         "requested_candidate_count": size,
+        "candidate_attempt_count": min(size, len(results)),
         "built_task_count": len(rows),
+        "reconstructed_task_count": len(rows),
+        "candidate_rejection_count": sum(rejections.values()),
         "rejected_without_refill": dict(sorted(rejections.items())),
         "source_project_count": len(source_counts),
         "tasks_per_source": dict(sorted(source_counts.items())),
@@ -131,22 +134,47 @@ def _summarize(size, results):
         },
         "time_budgets_seconds": dict(sorted(Counter(row["seconds"] for row in rows).items())),
         "candidate_gate": (
-            "source and history reconstruction only; no Docker admission or agent run"
+            "source and history reconstruction only; no project-test admission or agent run"
         ),
     }
+
+
+def _shared_pair_count(path_sets):
+    """Count task pairs sharing a path without materializing every pair."""
+    masks_by_path = {}
+    for index, paths in enumerate(path_sets):
+        task_bit = 1 << index
+        for path in paths:
+            masks_by_path[path] = masks_by_path.get(path, 0) | task_bit
+
+    shared_pairs = 0
+    for index, paths in enumerate(path_sets):
+        shared_tasks = 0
+        for path in paths:
+            shared_tasks |= masks_by_path[path]
+        later_tasks = shared_tasks >> (index + 1)
+        shared_pairs += later_tasks.bit_count()
+    return shared_pairs
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scales", nargs="+", type=int, default=SCALES)
     args = parser.parse_args()
-    if any(size <= 0 for size in args.scales) or max(args.scales) > 10000:
-        parser.error("scales must be between 1 and 10,000")
-    candidates = _candidate_rows()
-    results = _materialize(candidates)
+    if any(size <= 0 for size in args.scales) or max(args.scales) > 12000:
+        parser.error("scales must be between 1 and 12,000")
+    results, history_skips = _candidate_rows()
     result = {
-        "candidate_pool_count_after_per_source_cap": len(candidates),
+        "candidate_pool_count_after_per_source_cap": len(results),
+        "reconstructed_task_count": sum("rejection" not in row for row in results),
+        "candidate_rejection_count": sum("rejection" in row for row in results),
+        "candidate_counts_by_source": dict(
+            sorted(Counter(row["origin"] for row in results).items())
+        ),
+        "catalog_source_registration_rejections": sources.H_FAILED_SOURCE_REGISTRATIONS,
+        "history_scan_skips_by_source": history_skips,
         "per_source_candidate_cap": MAX_CANDIDATES_PER_SOURCE,
+        "source_project_count": len(sources.H_SOURCE_POOL),
         "scales": [_summarize(size, results) for size in args.scales],
     }
     print(json.dumps(result, indent=2, sort_keys=True))

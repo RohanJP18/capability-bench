@@ -114,3 +114,13 @@ The earlier direct-comparison screen found no eligible terminal on its sample. A
 LG3 uses a bounded SQLite evidence ledger for private operation bytes, and binds each task's core or advanced policy-time budget to two distinct external complexity-rater attestations. Core tasks receive 600 seconds and advanced tasks receive 1,200 seconds; the existing action, token, context, per-turn and command limits remain fixed. Availability and terminal events must share the run, task, budget, supervisor and monotonic clock, and submission at the deadline is late. Physical receipt bookkeeping rejects nonce reuse and request substitution.
 
 The repository does not provision authority keys or trust roots. The production adapter checks only the fixed host authority location and holds when its protected files are absent or unsafe. The V3 CLI remains blocked until the independent host authority and the remaining pipeline components are installed and verified. Local deterministic tests do not establish production trust or qualification.
+
+## ADR-030 | H source-history scale pool and visible workflow output
+
+**Status:** Accepted for the V13 local-generation-v3 H task-generation implementation.
+
+Preserve the approved ten-family final cohort and its placement rules. Give H a separate, deterministic pool of pinned and licensed source projects for measuring history-derived candidate scale. Additional projects can contribute source-history candidates, but they never create family seats or refill failed seats in the final cohort. Retain every failed source registration with its pin and the source-reader rejection reason.
+
+Keep the inherited source reader's path, object and tree-size safety checks. If a batch of history commits contains an unsafe path, retry that batch commit by commit, reject only unsafe commits, and report those skips by source. Preserve the existing candidate order and IDs. Report attempted candidates separately from reconstructed tasks, ten-seat admissions, and agent runs. Count path-sharing pairs exactly without materializing a quadratic pair list.
+
+The manual GitHub Actions workflow verifies pinned sources, runs the scale probe, runs ten-family clean-fix and defective-starter admission, prints both results in the workflow summary, and uploads task previews, workspaces and provenance. Workflow execution with agents skipped is not agent-run evidence. Reaching a requested candidate-attempt scale is not evidence of the same number of reconstructed or admitted tasks.

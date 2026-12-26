@@ -1,5 +1,6 @@
 import pytest
 
+from experiments.full_application_rl.v13.local_generation import sources
 from experiments.full_application_rl.v13.local_generation_v3 import Hold, key
 from experiments.full_application_rl.v13.local_generation_v3.source_tasks import (
     _may_be_advanced,
@@ -8,6 +9,7 @@ from experiments.full_application_rl.v13.local_generation_v3.source_tasks import
     source_task_diversity_report,
     write_source_tree,
 )
+from tools.lg3_h_scale_probe import _shared_pair_count, _summarize
 from tools.lg3_real_source_tasks import _read_workspace
 
 
@@ -96,6 +98,79 @@ def test_diversity_report_counts_source_and_behavioral_dimensions():
             "shared_production_paths": [],
         }
     ]
+
+
+def test_h_candidate_pool_is_pinned_and_keeps_the_ten_family_roster_separate():
+    assert sources.H_SOURCE_POOL[: len(sources.OPEN)] == sources.OPEN
+    assert len(sources.H_SOURCE_POOL) > len(sources.OPEN)
+    assert len({item["origin"] for item in sources.H_SOURCE_POOL}) == len(sources.H_SOURCE_POOL)
+    assert all(len(item["revision"]) == 40 for item in sources.H_SOURCE_POOL)
+    assert all(item["license"] for item in sources.H_SOURCE_POOL)
+
+
+def test_scale_summary_separates_candidate_attempts_from_reconstructed_tasks():
+    rows = [
+        {
+            "origin": "org/alpha",
+            "task_id": key("task", "alpha"),
+            "fix_commit": "1" * 40,
+            "starter_root": key("starter", "alpha"),
+            "test_path_set": ("tests/test_alpha.py",),
+            "production_path_set": ("src/alpha.py",),
+            "test_paths": ["tests/test_alpha.py"],
+            "production_paths": ["src/alpha.py"],
+            "production_file_count": 1,
+            "changed_test_file_count": 1,
+            "test_cases": 1,
+            "test_assertions": 1,
+            "production_bytes": 64,
+            "test_bytes": 32,
+            "tier": "core",
+            "seconds": 600,
+            "prompt_chars": 320,
+        },
+        {
+            "origin": "org/beta",
+            "rejection": "changed upstream tests contain no recognized test cases",
+        },
+        {
+            "origin": "org/gamma",
+            "task_id": key("task", "gamma"),
+            "fix_commit": "2" * 40,
+            "starter_root": key("starter", "gamma"),
+            "test_path_set": ("tests/test_gamma.py",),
+            "production_path_set": ("src/gamma.py",),
+            "test_paths": ["tests/test_gamma.py"],
+            "production_paths": ["src/gamma.py"],
+            "production_file_count": 3,
+            "changed_test_file_count": 2,
+            "test_cases": 10,
+            "test_assertions": 14,
+            "production_bytes": 8192,
+            "test_bytes": 512,
+            "tier": "advanced",
+            "seconds": 1200,
+            "prompt_chars": 900,
+        },
+    ]
+
+    report = _summarize(2, rows)
+
+    assert report["candidate_attempt_count"] == 2
+    assert report["reconstructed_task_count"] == 1
+    assert report["candidate_rejection_count"] == 1
+    assert report["source_project_count"] == 1
+
+
+def test_scale_overlap_count_is_exact_without_materializing_task_pairs():
+    path_sets = [
+        ("tests/shared.py", "tests/alpha.py"),
+        ("tests/shared.py",),
+        ("tests/beta.py",),
+        ("tests/shared.py", "tests/beta.py"),
+    ]
+
+    assert _shared_pair_count(path_sets) == 4
 
 
 def test_advanced_complexity_requires_large_code_and_test_changes():

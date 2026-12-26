@@ -18,6 +18,9 @@ Generate coding tasks from the real checked-in source, tests, and historical rep
 6. Bind source origin, source revision, parent and fix commits, changed paths, test paths, workspace hashes, task request, complexity evidence, time budget, and test results into replayable task identity.
 7. Produce an evidence-based diversity report. Count real source families, project revisions, distinct starter trees, test-file sets, changed production paths, issue or change records, route types, behavioral checks, and complexity tiers. Report overlaps and per-task measurements; do not infer diversity from task IDs or prompt wording.
 8. Build at least one task from each of ten approved family slots. If the archived evidence cannot support the required tasks or complexity mix, report the exact shortage and its cause. Never substitute an invented task or refill a failed source slot.
+9. Keep the fixed ten-family final cohort separate from the H research pool. The pool may contain more pinned projects for scale measurement, but extra projects never create extra family seats or alter the approved ten-seat placement.
+10. Measure scale from a deterministic, interleaved stream of real source-history candidates. Report requested candidate attempts, reconstructed task count, source coverage, failed reconstructions, distinct fixes and starters, path-set diversity, complexity mix, and per-source scan skips. A rejected candidate stays rejected and does not refill a final-cohort seat.
+11. The manually triggered workflow must show the measured candidate scale and the ten-seat cohort separately, print the generated task preview, and attach the task workspaces and provenance as a downloadable artifact.
 
 ## Success criteria
 
@@ -27,6 +30,7 @@ Generate coding tasks from the real checked-in source, tests, and historical rep
 - The diversity report is reproducible from the retained task records and shows its task-level counts.
 - Real local coding-agent runs use the generated source workspaces and fixed tier budgets. Results include the exact task root, elapsed time, changed files, test results, and hidden-check result.
 - No selected task is produced by finite prompt-template expansion.
+- The scale report distinguishes candidate attempts from reconstructed tasks and agent runs. Reaching 10,000 attempts does not imply 10,000 reconstructed, admitted, or agent-run tasks.
 
 ## Out of scope
 

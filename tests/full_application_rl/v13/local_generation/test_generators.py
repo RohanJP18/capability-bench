@@ -42,6 +42,23 @@ def test_history_restore():
         g.history_delta("a.py", b"a=3\n", b"(=\n")
 
 
+def test_history_batch_rejects_only_commits_with_unsafe_paths():
+    from collections import Counter
+
+    from experiments.full_application_rl.v13.local_generation import generators as g
+
+    def edit_reader(_repo, ids):
+        if "unsafe" in ids:
+            raise ValueError("unsafe path")
+        return {oid: [] for oid in ids}
+
+    skipped = Counter()
+    changes = g._history_edits("repo", ["safe-a", "unsafe", "safe-b"], edit_reader, skipped)
+
+    assert set(changes) == {"safe-a", "safe-b"}
+    assert skipped["unsafe_path"] == 1
+
+
 def test_mask_endpoint():
     from experiments.full_application_rl.v13.local_generation import generators as g
 

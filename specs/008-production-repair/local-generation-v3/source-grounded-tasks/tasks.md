@@ -21,7 +21,8 @@
 - [x] Use real project setup files and real test paths in each public workspace. Freeze each project's exact command and dependencies before any agent run.
 - [x] Require advanced tasks to span at least three production files, two changed test files, ten changed test cases, and 8 KiB of production edits. Bind the evidence and 600/1,200-second budget. Calibrate against real agent outcomes and report the observed time gap without claiming minute-long solves.
 - [x] Require distinct source projects, source tree roots, test evidence, and starter trees across the ten family slots. Report all remaining overlap directly.
-- [x] Probe deterministic H construction at 10, 50, 100, 250, 500, 1,000 and 10,000. Report the uncapped pinned-history ceiling, rejected candidates without refill, source coverage, task uniqueness, path overlap, complexity mix and prompt/budget ranges. Docker and agent admission remain separate.
+- [x] Keep the fixed ten-family cohort separate from the larger pinned H candidate pool. Verify every active project's revision, complete ancestry, license path and source-reader compatibility. Retain rejected registrations with reasons.
+- [x] Probe deterministic H construction at 10, 50, 100, 250, 500, 1,000, 10,000 and 12,000 candidate attempts. The verified 12,000 request reports the actual 10,849-attempt ceiling and 10,384 reconstructed tasks. Report rejected candidates without refill, source coverage, task uniqueness, path overlap, complexity mix, time budgets, and per-source history skips. Docker admission and agent runs remain separate.
 
 ## 4. End-to-end validation
 
@@ -32,4 +33,4 @@
 - [x] Run local coding agents on the stronger-threshold cohort after GitHub admits its clean fixes and defective starters. All ten exited successfully with no timeouts; retain the test and environment caveats in the plan.
 - [ ] Grade each submitted tree with the project tests and separate hidden behavior checks. Reject test edits and unrelated project-tree changes.
 - [x] Produce and replay the diversity report from source, task, test, repair, and complexity records. The ten-run diagnostic cohort spans ten projects and four advanced tasks; this small sample does not establish long-run outcome diversity.
-- [ ] Run the full V13 tests. Ruff, format, `git diff --check`, and the local LG3 suite were attempted; 86 tests passed and 12 storage-capacity tests held because the host had about 116 MiB free. Update the handoff with exact counts, timings, failures, and unresolved production gates.
+- [ ] Run the full V13 tests. Earlier LG3 verification had 86 passing tests and 12 storage-capacity holds when the host had about 116 MiB free. This broad production suite is separate from the H scale and workflow checks. Update the handoff with exact counts, timings, failures, and unresolved production gates.

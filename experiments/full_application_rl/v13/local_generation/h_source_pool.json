@@ -1,0 +1,469 @@
+{
+  "failed_registrations": [
+    {
+      "license": "LICENSE.txt",
+      "license_spdx": "Apache-2.0",
+      "origin": "aio-libs/aiohttp",
+      "reason": "Pinned tree contains a Git submodule at vendor/llhttp, which the inherited source reader rejects.",
+      "registration_state": "excluded_by_source_reader",
+      "revision": "8d67a9e4d5ab98ebb55a20f231537bf35a8fd6e4",
+      "roots": [
+        "aiohttp"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "mitmproxy/mitmproxy",
+      "reason": "Pinned tree contains a symlink, which the inherited source reader rejects.",
+      "registration_state": "excluded_by_source_reader",
+      "revision": "484d8a5b4f1354834435fcb6cb57e81d542a9e98",
+      "roots": [
+        "mitmproxy"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "Apache-2.0",
+      "origin": "psf/requests",
+      "reason": "Pinned tree contains symlinks, which the inherited source reader rejects.",
+      "registration_state": "excluded_by_source_reader",
+      "revision": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "roots": [
+        "src/requests"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pydantic/pydantic",
+      "reason": "Pinned tree contains symlinks at CONTRIBUTING.md and tests/pydantic_core, which the inherited source reader rejects.",
+      "registration_state": "excluded_by_source_reader",
+      "revision": "03159f44f5e11500cc40ab38037268be2c193eac",
+      "roots": [
+        "pydantic"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "python-hyper/hyperframe",
+      "reason": "Pinned tree contains a Git submodule at tests/http2-frame-test-case, which the inherited source reader rejects.",
+      "registration_state": "excluded_by_source_reader",
+      "revision": "f2b33e45dae189c1c79df50bd645782af4613f41",
+      "roots": [
+        "src/hyperframe"
+      ],
+      "suite": []
+    }
+  ],
+  "schema_version": 1,
+  "sources": [
+    {
+      "license": "LICENSE.md",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "Kludex/uvicorn",
+      "revision": "2a9369d442e16d565f51f70d3520dfd7cfcbc87b",
+      "roots": [
+        "uvicorn"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "PyCQA/isort",
+      "revision": "39cbc1ddfde67f09eef04e56c65e9363a4da697a",
+      "roots": [
+        "isort"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "Textualize/rich",
+      "revision": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+      "roots": [
+        "rich"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "asottile/pyupgrade",
+      "revision": "70a9e6b82ac53d06f166d3d8699f35610b4d73e6",
+      "roots": [
+        "pyupgrade"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "Apache-2.0",
+      "origin": "dateutil/dateutil",
+      "revision": "b06a4e661a5439e7214497413363c81686d8e1e0",
+      "roots": [
+        "src/dateutil"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "django/django",
+      "revision": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+      "roots": [
+        "django"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.md",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "encode/httpcore",
+      "revision": "10a658221deb38a4c5b16db55ab554b0bf731707",
+      "roots": [
+        "httpcore"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.md",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "encode/httpx",
+      "revision": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "roots": [
+        "httpx"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.md",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "encode/starlette",
+      "revision": "a82d6354056b4a4e6454d95868677077b7fbb60d",
+      "roots": [
+        "starlette"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "fastapi/fastapi",
+      "revision": "a2041abbd9a840b67d3e0567852ac548303bbdde",
+      "roots": [
+        "fastapi"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "mahmoud/boltons",
+      "revision": "d31d821d56c8f7756af9c30a864077f2e5855321",
+      "roots": [
+        "boltons"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.txt",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "pallets/flask",
+      "revision": "49943b5a94413a530761350f04e896f76e8d620e",
+      "roots": [
+        "src/flask"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.txt",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "pallets/jinja",
+      "revision": "b09c8735acaa4c2672efd24a254c417c161c0ded",
+      "roots": [
+        "src/jinja2"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.txt",
+      "license_spdx": "BSD-3-Clause",
+      "origin": "pallets/werkzeug",
+      "revision": "48d43973bb934b4dd918a071f88c59deea84fdf0",
+      "roots": [
+        "src/werkzeug"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pre-commit/pre-commit",
+      "revision": "e2d26b6868e6eeb7cced42d72e49efb5530876d4",
+      "roots": [
+        "pre_commit"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "psf/black",
+      "revision": "5f6ec2a2d0564e5c1a454da21db1ba2ce35ec96f",
+      "roots": [
+        "src/black"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "BSD-2-Clause",
+      "origin": "pygments/pygments",
+      "revision": "fa4f943139b88a6a304abb8ba5fd41955689754a",
+      "roots": [
+        "pygments"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pypa/build",
+      "revision": "411b371e82c095a8e9d7b4143f414eac3cf7a9b4",
+      "roots": [
+        "src/build"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pypa/installer",
+      "revision": "d8b9c446604811a3e3e3b2eec6d0223f51cd867a",
+      "roots": [
+        "src/installer"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.txt",
+      "license_spdx": "MIT",
+      "origin": "pypa/pip",
+      "revision": "4a58567566995695d5b3ca5c7699316cc92a30c0",
+      "roots": [
+        "src/pip"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pypa/setuptools",
+      "revision": "049ae8e3083514378aedb352a2017fbc306bd126",
+      "roots": [
+        "setuptools"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pypa/virtualenv",
+      "revision": "63129fe2c1a9afa0d84cca0aa991a803ff9d19ce",
+      "roots": [
+        "src/virtualenv"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/execnet",
+      "revision": "0bdcb28c205ef8e67fb69670ff4033a0ab82f705",
+      "roots": [
+        "src/execnet"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/pluggy",
+      "revision": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "roots": [
+        "src/pluggy"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/py",
+      "revision": "6b219734fcd8d2f6489c2f50585a435b34c029c2",
+      "roots": [
+        "py"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/pytest",
+      "revision": "b252dc21da10c669486b2ace7b052a6b049b7e4b",
+      "roots": [
+        "src/_pytest",
+        "src/pytest"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/pytest-cov",
+      "revision": "a8cb1260170754f2aff9022cfd252c488098e813",
+      "roots": [
+        "src/pytest_cov"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/pytest-mock",
+      "revision": "6d6bd9fc1ec65f06a30303d27da4ecfc551e3a78",
+      "roots": [
+        "src/pytest_mock"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/pytest-subtests",
+      "revision": "1e5760131dd7cc0376b86f4499aef15d51e28ea6",
+      "roots": [
+        "src/pytest_subtests"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "pytest-dev/pytest-xdist",
+      "revision": "a0764f3e6c86183a5549b040295ba0e8b326e087",
+      "roots": [
+        "src/xdist"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "python-attrs/attrs",
+      "revision": "bc28ba9b990378ae74de9243aba5adcad562f9f7",
+      "roots": [
+        "src/attr",
+        "src/attrs"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "python-hyper/hpack",
+      "revision": "f9cbb52db2c19670d22da53c6d6694191b13c9e0",
+      "roots": [
+        "src/hpack"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "python-hyper/hyper-h2",
+      "revision": "c5d3b6513330a842b8cbe829494d1d7a982a5c06",
+      "roots": [
+        "src/h2"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "python-hyper/wsproto",
+      "revision": "5e0685d0740ec30716897442f336de1118f5f40a",
+      "roots": [
+        "src/wsproto"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "python/mypy",
+      "revision": "cf6a17086cfc3bd04e939e9b13969a1faa24d8f9",
+      "roots": [
+        "mypy"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.rst",
+      "license_spdx": "BSD-2-Clause",
+      "origin": "sphinx-doc/sphinx",
+      "revision": "456bf308c6fdf530a7f3e03098462470381bca93",
+      "roots": [
+        "sphinx"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "sqlalchemy/sqlalchemy",
+      "revision": "2f22510e534e46d6260074955fa6bbc3701dcf80",
+      "roots": [
+        "lib/sqlalchemy"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "tox-dev/filelock",
+      "revision": "0abb92cf9e7529e9fce6d876fbe94ee08f680cac",
+      "roots": [
+        "src/filelock"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE",
+      "license_spdx": "MIT",
+      "origin": "tox-dev/tox",
+      "revision": "9b921f9cf49d0760f2b0281d2c639dd11ae9b79d",
+      "roots": [
+        "src/tox"
+      ],
+      "suite": []
+    },
+    {
+      "license": "LICENSE.txt",
+      "license_spdx": "MIT",
+      "origin": "urllib3/urllib3",
+      "revision": "31cfc875c52eafbbebc467673c4945fc5381d1db",
+      "roots": [
+        "src/urllib3"
+      ],
+      "suite": []
+    }
+  ]
+}

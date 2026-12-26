@@ -122,6 +122,11 @@ OPEN = [
         "suite": ["tests/test_conversion.py", "tests/test_html5.py", "tests/test_normalization.py"],
     },
 ]
+H_SOURCE_POOL_PATH = Path(__file__).with_name("h_source_pool.json")
+H_SOURCE_POOL_DOCUMENT = json.loads(H_SOURCE_POOL_PATH.read_text(encoding="utf-8"))
+H_EXTRA_SOURCES = H_SOURCE_POOL_DOCUMENT["sources"]
+H_FAILED_SOURCE_REGISTRATIONS = H_SOURCE_POOL_DOCUMENT["failed_registrations"]
+H_SOURCE_POOL = OPEN + H_EXTRA_SOURCES
 OID = re.compile("[a-f0-9]{40}")
 HEX = re.compile("[a-f0-9]{64}")
 
@@ -129,6 +134,52 @@ HEX = re.compile("[a-f0-9]{64}")
 def require(ok, why="invalid record"):
     if not ok:
         raise ValueError(why)
+
+
+require(type(H_EXTRA_SOURCES) is list, "invalid H source catalog")
+require(
+    type(H_SOURCE_POOL_DOCUMENT) is dict
+    and set(H_SOURCE_POOL_DOCUMENT) == {"schema_version", "sources", "failed_registrations"}
+    and H_SOURCE_POOL_DOCUMENT["schema_version"] == 1
+    and type(H_FAILED_SOURCE_REGISTRATIONS) is list,
+    "invalid H source catalog envelope",
+)
+require(
+    len({row.get("origin") for row in H_SOURCE_POOL if type(row) is dict}) == len(H_SOURCE_POOL),
+    "duplicate H source origin",
+)
+for _h_source in H_EXTRA_SOURCES:
+    require(
+        type(_h_source) is dict
+        and set(_h_source) == {"origin", "revision", "license", "license_spdx", "roots", "suite"}
+        and type(_h_source["origin"]) is str
+        and type(_h_source["revision"]) is str
+        and OID.fullmatch(_h_source["revision"]) is not None
+        and _h_source["license_spdx"] in {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause"}
+        and type(_h_source["roots"]) is list
+        and _h_source["roots"]
+        and type(_h_source["suite"]) is list,
+        "invalid H source catalog row",
+    )
+for _h_rejection in H_FAILED_SOURCE_REGISTRATIONS:
+    require(
+        type(_h_rejection) is dict
+        and set(_h_rejection)
+        == {
+            "origin",
+            "revision",
+            "license",
+            "license_spdx",
+            "roots",
+            "suite",
+            "registration_state",
+            "reason",
+        }
+        and _h_rejection["registration_state"] == "excluded_by_source_reader"
+        and _h_rejection["origin"] not in {row["origin"] for row in H_SOURCE_POOL}
+        and OID.fullmatch(_h_rejection["revision"]) is not None,
+        "invalid H source registration rejection",
+    )
 
 
 def sha(raw):
@@ -185,7 +236,7 @@ def regular(path):
 
 
 def repo(origin):
-    require(origin in [x["origin"] for x in OPEN], "outside development roster")
+    require(origin in [x["origin"] for x in H_SOURCE_POOL], "outside development roster")
     return regular(regular(regular(ROOT) / "inputs") / (origin.replace("/", "--") + ".git"))
 
 
@@ -274,7 +325,7 @@ def subset(files, roots, suite):
 
 
 def _read(item):
-    require(item in OPEN + REGRESSION, "not a reviewed package and suite")
+    require(item in H_SOURCE_POOL + REGRESSION, "not a reviewed package and suite")
     p = repo(item["origin"])
     for name in ("shallow", "info/grafts", "objects/info/alternates"):
         require(not (p / name).exists(), "incomplete history")

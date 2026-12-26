@@ -192,6 +192,24 @@ def masks(n, rows):
     )
 
 
+def _history_edits(repo_path, commit_ids, edit_reader, skipped):
+    try:
+        return edit_reader(repo_path, commit_ids)
+    except ValueError as exc:
+        if str(exc) != "unsafe path":
+            raise
+
+    changes = {}
+    for oid in commit_ids:
+        try:
+            changes.update(edit_reader(repo_path, [oid]))
+        except ValueError as exc:
+            if str(exc) != "unsafe path":
+                raise
+            skipped["unsafe_path"] += 1
+    return changes
+
+
 def history_leads(src, *, max_production_files=3):
     """Inspect whole topological windows with a caller-selected source edit bound.
 
@@ -211,8 +229,10 @@ def history_leads(src, *, max_production_files=3):
         ids = commits[i : i + 200]
         singles = [c for c in ids if len(src.ancestry[c]) == 1]
         skipped["root_or_merge"] += len(ids) - len(singles)
-        changes = _edits(p, singles)
+        changes = _history_edits(p, singles, _edits, skipped)
         for oid, raw in _objects(p, singles, "commit").items():
+            if oid not in changes:
+                continue
             heads, _, msg = raw.partition(b"\n\n")
             parent = src.ancestry[oid][0]
             require(
