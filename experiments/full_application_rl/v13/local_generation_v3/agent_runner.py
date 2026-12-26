@@ -143,7 +143,7 @@ def run_codex_diagnostic(package, workspace, *, executable="codex"):
     }
 
 
-def run_source_codex_diagnostic(task, workspace, *, executable="codex"):
+def run_source_codex_diagnostic(task, workspace, *, executable="codex", policy=None):
     """Run a local agent on an actual upstream repair reconstructed as a task."""
     from .source_tasks import write_source_task
 
@@ -186,9 +186,28 @@ def run_source_codex_diagnostic(task, workspace, *, executable="codex"):
         "--json",
         prompt,
     ]
+    if policy is not None:
+        from .h5_study import POLICY
+
+        require(policy == POLICY, "unknown development agent configuration")
+        args[2:2] = [
+            "--ignore-user-config",
+            "--model",
+            policy["model"],
+            "--effort",
+            policy["effort"],
+        ]
+        args[-1] += (
+            " The workspace contains source only. Work from these files alone. "
+            "Do not access other folders, search upstream history, or install packages. "
+            "Leave just the source edits. Verification runs separately."
+        )
     started = time.monotonic_ns()
     timed_out = False
     child_env = os.environ.copy()
+    if policy is not None:
+        for name in ("OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"):
+            child_env.pop(name, None)
     child_env["PYTHONDONTWRITEBYTECODE"] = "1"
     child_env["PYTEST_ADDOPTS"] = "-p no:cacheprovider"
     try:

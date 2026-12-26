@@ -593,3 +593,18 @@ For B serialized input bytes and N projected rows the counting pass is O(B), inc
 | `experiments/full_application_rl/v13/local_generation/h_source_pool.json` | Separate pinned, licensed candidate pool and retained rejected registrations for H scale measurement. | Extra projects do not create or replace the fixed ten LG3 family seats. |
 | `tools/prepare_lg3_source_inputs.py` | Fetches full, non-shallow mirrors for the H candidate pool and verifies pins, ancestry, licenses and source-reader compatibility. | Network access and complete Git histories are required; failed registrations remain reported. |
 | `.github/workflows/generate-h-tasks.yml` | Manual preview and scale modes with separate summaries and 14-day artifacts. | Preview uses Docker and preserves dotfiles and executable bits in a tar archive. Scale emits JSON and JSONL. |
+
+### H V5.1 | Historical source tasks
+
+The [specification](../../specs/009-h-task-complexity/spec.md) and [implementation plan](../../specs/009-h-task-complexity/plan.md) cover the separate development pilot. The generator modules below live in `experiments/full_application_rl/v13/local_generation_v3/`.
+
+| Path | Responsibility |
+| --- | --- |
+| `h5_discovery.py`, `tools/lg3_h_profile.py` | Rejoin the ordered discovery export to Git blobs, measure code changes, resume SQLite profiles, and nominate unseen candidates for contract review. |
+| `tools/lg3_h_screen.py` | Check one native project regression per queued origin separately from admission. |
+| `h5_catalog.json`, `h5_release.json` | Versioned behavior contracts, private input commitments and solver-only release commitments. |
+| `h5_validation.py`, `h5_design.py`, `h5_headers.py`, `h5_lfu.py`, `h5_workloads.py` | Build source-only workspaces, isolate real repairs and partial controls, and run independent checks and cache performance workloads in V12. |
+| `h5_evaluation.py`, `h5_proof.py` | Convert observed tests into R22 fixtures and evidence, validate coverage, and select the development pilot. |
+| `h5_study.py`, `h5_calibration.py`, `agent_runner.py` | Bind control replays and edition IDs, freeze agent slots, request the configured CLI policy and separate terminal outcomes. |
+| `tools/lg3_h_v5.py`, `tools/lg3_h_report.py` | Recreate public previews, validate protected evidence, maintain the job ledger, launch development trials and export aggregate results. |
+| `tests/full_application_rl/v13/local_generation_v3/test_h5_*.py` | Regression coverage for profiles, workload controls, selection, replay, calibration and public views. |

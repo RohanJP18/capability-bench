@@ -1,0 +1,52 @@
+{
+  "be62cdd2e728a988e27d3430dae53d0d70e40b5f8209f2c0385e787f260fd8d1": {
+    "tier": "core",
+    "edition_id": "31551bfaa91679f759bbc279e2ec68baadbf68398dc5cb2ac3aba259afd826b2",
+    "public_id": "db5b9c1383cfedd87a68d461124c6a74c53a2838e45dfad8035227764cd4c381"
+  },
+  "96a7deebff8a2b06363db93b415ea3b1d1d48182998d22640ab4e861ebba1353": {
+    "tier": "core",
+    "edition_id": "6d8f2c29521b28e9fa653daeef88a0e88ea49d3354302dedf75103caee522f1d",
+    "public_id": "1d87ebec7adc6a577def9010a25bf89736e59f33dbfe091b14e4348adaafe394"
+  },
+  "0653696aa34342afb2e3621bd1d5b5bd0fab33c0ac0444232f1236a8e47b6b5c": {
+    "tier": "advanced",
+    "edition_id": "7e27580c641abbc229575b5aa3b8d05bb56b76db60279f97802b1b150b2156b5",
+    "public_id": "b2764aacdd34f9c0c43f78c81f89f806b15399890eebb07088317e76bbaf455d"
+  },
+  "6368c7606b0fe280d02e21a9307c0a85f802c8ae30437ff65587019069f12743": {
+    "tier": "core",
+    "edition_id": "ebab35e7d71ca8b7d1f5fed7f776b7e16139694690fb0caf34a10c639011ed13",
+    "public_id": "fa18bfd01f0b7c1949f85e885ea4a275b628fcc42beea58fdee11fa9f1c6c7aa"
+  },
+  "21b16ebf6a76e316b194e10bfaee529657da84a4becb4fcc0d016d7538504169": {
+    "tier": "core",
+    "edition_id": "714414e1d19cb8b418d16d7d1eab830db659864f657095abd373611b284521c3",
+    "public_id": "f8d068f17d6df650376b38c4f7c59d55c342b11d4ce04e60ea411af427cf8e65"
+  },
+  "fa652eb77518c527ae12468510195e22fd073e9eb1d73c3ec6c9d9cb7401e3d7": {
+    "tier": "advanced",
+    "edition_id": "5c0dfe2121d633216ede5c330fafe05a3429561017445c915b26a82af593f9ad",
+    "public_id": "21faff082bc83410c76ae04fabbfc437f0acf6ec09c28773dc4ceeedefc2b9a3"
+  },
+  "7669ef78b983a2862711ab48b34a87bb044c240b7b76b52e6715af50ef697701": {
+    "tier": "advanced",
+    "edition_id": "5193080b66e80621ca3428a95262d3a3b04eb34f697f252b37e7f1fa5b535860",
+    "public_id": "3347f9185120bddcf03fd716084b58c0b408872375efea6b42e9f398d567fc86"
+  },
+  "3b635aca174f03c7165a32d7550dc3c69e5d4bf5d593a560cf5792515e697c41": {
+    "tier": "advanced",
+    "edition_id": "e83c6f63bf2774f43af5ad39d84b312689b65b7e30bc126503772d61b4fb243e",
+    "public_id": "3e7c05d0d9ec95e5f10b3615c635ba0f95b568f6546462376049f6474fa1bcb9"
+  },
+  "d9c4dab2804789a681cb2a3b4940b886c3c3001d8e47a73603c96e6e544fd0f9": {
+    "tier": "core",
+    "edition_id": "108bc9517bb90e858132cf4367c32eacd10d91e77db0a8fb4d8c3dbfbb66d21c",
+    "public_id": "f1f8fc3f87d5168a3286a7f83e46cef39170fd17939c94aad8fc9de0854ef778"
+  },
+  "231fc865fa1338bbcce3eb2303909b58499f1db4824375aa9098d29c1c7097c1": {
+    "tier": "core",
+    "edition_id": "f5a81b45b736cda1074029ff9d0b10e05d9947c0339e30f3dae4ad15ec7eeefc",
+    "public_id": "b9afae9f965ee5bf5495bcf3527129935c85265193467961bcacbe9b82e63a1d"
+  }
+}

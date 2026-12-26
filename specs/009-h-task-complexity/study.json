@@ -1,0 +1,501 @@
+{
+  "confirmation": {
+    "advanced_failure_counts": {
+      "performance": 0,
+      "semantic": 5
+    },
+    "complete": true,
+    "confirmed_task_ids": [],
+    "elapsed_ns_by_tier": {
+      "advanced": {
+        "count": 5,
+        "max": 62200613000,
+        "median": 54527397583,
+        "min": 47816653875,
+        "p90": 62200613000
+      },
+      "core": {
+        "count": 0,
+        "max": null,
+        "median": null,
+        "min": null,
+        "p90": null
+      }
+    },
+    "expected_attempts": 5,
+    "plan_id": "273dbef4d7261e60d981c3ad07bac5833bc28138a80670ef0038fbc9ffae35c2",
+    "reason_counts": {
+      "semantic": 5
+    },
+    "sc005_met": false,
+    "screened_task_ids": [
+      "3b635aca174f03c7165a32d7550dc3c69e5d4bf5d593a560cf5792515e697c41"
+    ],
+    "summary_id": "176bbdc2e91a265a8e21cb53c37a1fb6c97393a1c77ff186a7a030dde0c6ab11",
+    "valid_attempt_count": 5
+  },
+  "index_sha256": "eba18bd7c2418c1c5cf4adcd90a25c59adeaa6f681614042639d13a395912248",
+  "pilot": {
+    "advanced_failure_counts": {
+      "performance": 0,
+      "semantic": 9
+    },
+    "complete": true,
+    "confirmed_task_ids": [],
+    "elapsed_ns_by_tier": {
+      "advanced": {
+        "count": 20,
+        "max": 106539548000,
+        "median": 48334945021,
+        "min": 34117396375,
+        "p90": 96674296042
+      },
+      "core": {
+        "count": 30,
+        "max": 280898608375,
+        "median": 48047057666,
+        "min": 25548542375,
+        "p90": 232074580291
+      }
+    },
+    "expected_attempts": 50,
+    "plan_id": "85726f183250509f68d9983a72c601b04af273c5c115617571cbeaef9939553d",
+    "reason_counts": {
+      "semantic": 14,
+      "success": 36
+    },
+    "sc005_met": false,
+    "screened_task_ids": [
+      "3b635aca174f03c7165a32d7550dc3c69e5d4bf5d593a560cf5792515e697c41"
+    ],
+    "summary_id": "20b7c53369475cfbf4f350b3f5ac63806f7331dbe5a064ebc84d7fa7a55f36eb",
+    "valid_attempt_count": 50
+  },
+  "policy": {
+    "effort": "medium",
+    "model": "gpt-6.3-astra",
+    "tools": [
+      "codex-cli-0.180.0",
+      "workspace-write",
+      "ephemeral",
+      "web-search-disabled",
+      "no-subagents"
+    ]
+  },
+  "posthoc_h11_request": {
+    "example_passed_direct_call_failed": 5,
+    "passed_direct_call": 0,
+    "passed_example": 5,
+    "submissions": 5
+  },
+  "posthoc_query": {
+    "example_passed_direct_call_failed": 4,
+    "passed_direct_call": 1,
+    "passed_example": 5,
+    "submissions": 5
+  },
+  "posthoc_query_confirmation": {
+    "example_passed_direct_call_failed": 5,
+    "passed_direct_call": 0,
+    "passed_example": 5,
+    "submissions": 5
+  },
+  "prefixes": {
+    "100": {
+      "admitted_seats": 0,
+      "agent_runs": 0,
+      "attempts": 100,
+      "demonstrated_mechanisms": 0,
+      "distinct_edits": 98,
+      "distinct_profiled_starters": 98,
+      "distinct_shapes": 98,
+      "distinct_starters": 98,
+      "eligible_profiles": 98,
+      "largest_project": 2,
+      "linked_suggestions": 0,
+      "observed_outcomes": {},
+      "possible_dependencies": 26,
+      "projects": 51,
+      "reconstructions": 98,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 2
+      },
+      "signals": {
+        "boundary": 70,
+        "iteration": 47,
+        "state_write": 46
+      },
+      "size_screen": 0,
+      "valid_attempts": 0,
+      "verified_tasks": 0
+    },
+    "1000": {
+      "admitted_seats": 6,
+      "agent_runs": 30,
+      "attempts": 1000,
+      "demonstrated_mechanisms": 6,
+      "distinct_edits": 975,
+      "distinct_profiled_starters": 977,
+      "distinct_shapes": 968,
+      "distinct_starters": 977,
+      "eligible_profiles": 977,
+      "largest_project": 22,
+      "linked_suggestions": 0,
+      "observed_outcomes": {
+        "success": 30
+      },
+      "possible_dependencies": 305,
+      "projects": 51,
+      "reconstructions": 977,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 23
+      },
+      "signals": {
+        "boundary": 778,
+        "iteration": 554,
+        "state_write": 497
+      },
+      "size_screen": 3,
+      "valid_attempts": 30,
+      "verified_tasks": 6
+    },
+    "10000": {
+      "admitted_seats": 10,
+      "agent_runs": 50,
+      "attempts": 10000,
+      "demonstrated_mechanisms": 10,
+      "distinct_edits": 9511,
+      "distinct_profiled_starters": 9550,
+      "distinct_shapes": 9318,
+      "distinct_starters": 9550,
+      "eligible_profiles": 9552,
+      "largest_project": 522,
+      "linked_suggestions": 4,
+      "observed_outcomes": {
+        "semantic": 14,
+        "success": 36
+      },
+      "possible_dependencies": 2952,
+      "projects": 51,
+      "reconstructions": 9552,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 446,
+        "upstream changed test file cannot be parsed": 2
+      },
+      "signals": {
+        "boundary": 7525,
+        "iteration": 5574,
+        "state_write": 5038
+      },
+      "size_screen": 32,
+      "valid_attempts": 50,
+      "verified_tasks": 10
+    },
+    "10849": {
+      "admitted_seats": 10,
+      "agent_runs": 50,
+      "attempts": 10849,
+      "demonstrated_mechanisms": 10,
+      "distinct_edits": 10332,
+      "distinct_profiled_starters": 10374,
+      "distinct_shapes": 10095,
+      "distinct_starters": 10374,
+      "eligible_profiles": 10376,
+      "largest_project": 850,
+      "linked_suggestions": 5,
+      "observed_outcomes": {
+        "semantic": 14,
+        "success": 36
+      },
+      "possible_dependencies": 3184,
+      "projects": 51,
+      "reconstructions": 10376,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 471,
+        "upstream changed test file cannot be parsed": 2
+      },
+      "signals": {
+        "boundary": 8178,
+        "iteration": 6068,
+        "state_write": 5488
+      },
+      "size_screen": 36,
+      "valid_attempts": 50,
+      "verified_tasks": 10
+    },
+    "500": {
+      "admitted_seats": 5,
+      "agent_runs": 25,
+      "attempts": 500,
+      "demonstrated_mechanisms": 5,
+      "distinct_edits": 483,
+      "distinct_profiled_starters": 485,
+      "distinct_shapes": 479,
+      "distinct_starters": 485,
+      "eligible_profiles": 485,
+      "largest_project": 10,
+      "linked_suggestions": 0,
+      "observed_outcomes": {
+        "success": 25
+      },
+      "possible_dependencies": 122,
+      "projects": 51,
+      "reconstructions": 485,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 15
+      },
+      "signals": {
+        "boundary": 381,
+        "iteration": 261,
+        "state_write": 246
+      },
+      "size_screen": 1,
+      "valid_attempts": 25,
+      "verified_tasks": 5
+    }
+  },
+  "profile_digest": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+  "registration_exclusions": 5,
+  "review_queue": {
+    "candidates": 668,
+    "deferred": {
+      "duplicate_shape": 2,
+      "duplicate_starter": 110,
+      "exposed_project": 737,
+      "insufficient_signals": 8859
+    },
+    "projects": 38,
+    "queue_id": "83fdc4e35d77efe3ec3ab3ae06f57b19a1a1f56d31bb3c9646b69cf2f80618dd",
+    "verified": 0
+  },
+  "scans": [
+    {
+      "elapsed_ns": 739886792958,
+      "policy": "366d348f8039a4743fbabaacbfc0856681b99069b5e282dcd9cd702ea5c09217",
+      "resumed_projects": 0,
+      "sqlite_bytes": 14221312,
+      "workers": 4
+    },
+    {
+      "elapsed_ns": 810927927250,
+      "policy": "07839f17eade2acfe9f95dbdef59cfe968e822de21b389da56f95b2590755102",
+      "resumed_projects": 0,
+      "sqlite_bytes": 14221312,
+      "workers": 3
+    }
+  ],
+  "scope": "development",
+  "tasks": [
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "edition_id": "31551bfaa91679f759bbc279e2ec68baadbf68398dc5cb2ac3aba259afd826b2",
+      "executed": 24,
+      "origin": "hukkin/tomli",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "44fb79456d283387df5e0301f2e01b3dfd66686c3aaf06c2860820dac3d6348f",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "be62cdd2e728a988e27d3430dae53d0d70e40b5f8209f2c0385e787f260fd8d1",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "edition_id": "6d8f2c29521b28e9fa653daeef88a0e88ea49d3354302dedf75103caee522f1d",
+      "executed": 26,
+      "origin": "tartley/colorama",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "4204dab32eff89a121c20ee275ff73cdfd65e893c3b6be369123d7437f983908",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "96a7deebff8a2b06363db93b415ea3b1d1d48182998d22640ab4e861ebba1353",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": "b",
+      "controls": 10,
+      "edition_id": "7e27580c641abbc229575b5aa3b8d05bb56b76db60279f97802b1b150b2156b5",
+      "executed": 230,
+      "origin": "python-validators/validators",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "e76b1816fd5c562dc275133f0e437af573ee13311d13dd2a9192852ff8a0c128",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "0653696aa34342afb2e3621bd1d5b5bd0fab33c0ac0444232f1236a8e47b6b5c",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "edition_id": "ebab35e7d71ca8b7d1f5fed7f776b7e16139694690fb0caf34a10c639011ed13",
+      "executed": 49,
+      "origin": "pytest-dev/iniconfig",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "2ff92585c6f151949e8f1ec4ded8964f4dbf9b33bb436eb340bb35ee4320ae87",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "6368c7606b0fe280d02e21a9307c0a85f802c8ae30437ff65587019069f12743",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "edition_id": "714414e1d19cb8b418d16d7d1eab830db659864f657095abd373611b284521c3",
+      "executed": 37,
+      "origin": "pallets/markupsafe",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "9ee4582f51dd1dbe6b8ace40bf2ff7a01ba5f229637e3dcb63f3c9034b1c4363",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 15,
+      "task_id": "21b16ebf6a76e316b194e10bfaee529657da84a4becb4fcc0d016d7538504169",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": "a",
+      "controls": 7,
+      "edition_id": "5c0dfe2121d633216ede5c330fafe05a3429561017445c915b26a82af593f9ad",
+      "executed": 263,
+      "origin": "tkem/cachetools",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "4597aec2a908af309e3483f72004087c63eb45f59c9925fa45b3c1f5815c4380",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "fa652eb77518c527ae12468510195e22fd073e9eb1d73c3ec6c9d9cb7401e3d7",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": "a",
+      "controls": 6,
+      "edition_id": "5193080b66e80621ca3428a95262d3a3b04eb34f697f252b37e7f1fa5b535860",
+      "executed": 73,
+      "origin": "python-hyper/h11",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "5b25be41e8459a03eab8f6287fca9441002289aaa2ea770dc795e2fe0bbd62fc",
+        "reason_counts": {
+          "semantic": 5
+        },
+        "successes": 0,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "7669ef78b983a2862711ab48b34a87bb044c240b7b76b52e6715af50ef697701",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": "a",
+      "controls": 6,
+      "edition_id": "e83c6f63bf2774f43af5ad39d84b312689b65b7e30bc126503772d61b4fb243e",
+      "executed": 35,
+      "origin": "jmespath/jmespath.py",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "dd10f6b4111717f674cd4fee1061a6a439b4539fe5231d75a28ee6f396837883",
+        "reason_counts": {
+          "semantic": 4,
+          "success": 1
+        },
+        "successes": 1,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "3b635aca174f03c7165a32d7550dc3c69e5d4bf5d593a560cf5792515e697c41",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "edition_id": "108bc9517bb90e858132cf4367c32eacd10d91e77db0a8fb4d8c3dbfbb66d21c",
+      "executed": 5622,
+      "origin": "pypa/packaging",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "e073047b1d28c90c46dc1d4aa73c6594ec5fc3f7d89de20f3f26d1f6d0f8a551",
+        "reason_counts": {
+          "semantic": 5
+        },
+        "successes": 0,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "d9c4dab2804789a681cb2a3b4940b886c3c3001d8e47a73603c96e6e544fd0f9",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "edition_id": "f5a81b45b736cda1074029ff9d0b10e05d9947c0339e30f3dae4ad15ec7eeefc",
+      "executed": 167,
+      "origin": "pallets/click",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "37a61f1ac38c1dbd4e7027ff3566a9cc1ddce639073a6174f5f8a05cb43b3c4a",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "231fc865fa1338bbcce3eb2303909b58499f1db4824375aa9098d29c1c7097c1",
+      "tier": "core"
+    }
+  ]
+}
