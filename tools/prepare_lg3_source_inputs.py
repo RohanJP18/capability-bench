@@ -11,11 +11,18 @@ from experiments.full_application_rl.v13.local_generation import sources
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("preview", "scale"), default="preview")
+    parser.add_argument("--mode", choices=("preview", "scale", "h6"), default="preview")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     # Seat order is fixed by OPEN, before any sorting for deterministic reporting.
     roster = sources.OPEN[:10] if args.mode == "preview" else sources.H_SOURCE_POOL
+    if args.mode == "h6":
+        from experiments.full_application_rl.v13.local_generation_v3.h6_study import catalog
+
+        selected = {row["origin"] for row in catalog()}
+        roster = [spec for spec in roster if spec["origin"] in selected]
+        if len(roster) != len(selected):
+            raise SystemExit("Missing H6 project registration")
     specs = sorted(roster, key=lambda row: row["origin"])
     exclusions = sources.H_FAILED_SOURCE_REGISTRATIONS if args.mode == "scale" else []
 

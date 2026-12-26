@@ -608,3 +608,18 @@ The [specification](../../specs/009-h-task-complexity/spec.md) and [implementati
 | `h5_study.py`, `h5_calibration.py`, `agent_runner.py` | Bind control replays and edition IDs, freeze agent slots, request the configured CLI policy and separate terminal outcomes. |
 | `tools/lg3_h_v5.py`, `tools/lg3_h_report.py` | Recreate public previews, validate protected evidence, maintain the job ledger, launch development trials and export aggregate results. |
 | `tests/full_application_rl/v13/local_generation_v3/test_h5_*.py` | Regression coverage for profiles, workload controls, selection, replay, calibration and public views. |
+
+### H6 historical task difficulty
+
+See [the specification and plan](../../specs/010-h-difficulty/plan.md). Paths without a prefix are under `experiments/full_application_rl/v13/local_generation_v3/`.
+
+| Path | Responsibility |
+| --- | --- |
+| `h6_study.py`, `h6_catalog.json`, `h6_release.json` | Register the development roster and private commitments, reconstruct speed verdicts, and distinguish structural admission from measured solve bands. |
+| `h6_query.py`, `h6_packaging.py`, `h6_efficiency.py` | Test plugin default propagation, prerelease scope and the first cache evictions after many updates. |
+| `h6_units.py`, `tools/lg3_h_interactions.py`, `tools/lg3_h_functions.py`, `tools/lg3_h_recover.py` | Search whole-file and same-file historical edits, compare partial implementations, resume project receipts and fetch missing mirrors temporarily. |
+| `tools/lg3_h_backlog.py`, `tools/lg3_h_remaining.py`, `tools/lg3_h_environment.py` | Check the remaining exact splits in local and temporary mirrors and retry reference failures with pinned test dependencies inside V12. Preserve the original survey. |
+| `h5_study.py`, `h5_evaluation.py`, `tools/lg3_h_v5.py`, `tools/lg3_h_v6.py` | Share control execution, test identity, calibration binding and dispatch while preserving earlier editions. |
+| `tools/lg3_h_review.py`, `tools/lg3_h_report.py` | Run the separate retired-contract diagnostic, reconcile submitted trees with fresh measurements and publish aggregate evidence. |
+| `tools/prepare_lg3_source_inputs.py`, `tools/lg3_h_profile.py` | Prepare the H6 histories or temporary project mirrors for discovery. |
+| `tests/full_application_rl/v13/local_generation_v3/test_h6_*.py` | Exercise partial repairs, workload validation, discovery, version separation, solver evidence and decision checks. |

@@ -1,0 +1,577 @@
+{
+  "confirmation": null,
+  "difficulty": {
+    "advanced": {
+      "7669ef78b983a2862711ab48b34a87bb044c240b7b76b52e6715af50ef697701": {
+        "confirmation": null,
+        "screen": 5,
+        "status": "above_solve_band"
+      },
+      "9bc6c40cc19d62d4f49d7758bf8c5e1713f4784ae88e7853bbbb80ba8f67831f": {
+        "confirmation": null,
+        "screen": 5,
+        "status": "above_solve_band"
+      },
+      "d9c4dab2804789a681cb2a3b4940b886c3c3001d8e47a73603c96e6e544fd0f9": {
+        "confirmation": null,
+        "screen": 5,
+        "status": "above_solve_band"
+      },
+      "fa652eb77518c527ae12468510195e22fd073e9eb1d73c3ec6c9d9cb7401e3d7": {
+        "confirmation": null,
+        "screen": 5,
+        "status": "above_solve_band"
+      }
+    },
+    "advanced_failures": {
+      "performance": 0,
+      "semantic": 0
+    },
+    "evidence": "9ac4b685d62fbe43f0a4c4e430378b59a98e8619354fac44add802e74edca5cb",
+    "production_authorized": false,
+    "sc005_met": false,
+    "scope": "development"
+  },
+  "index_sha256": "eba18bd7c2418c1c5cf4adcd90a25c59adeaa6f681614042639d13a395912248",
+  "pilot": {
+    "advanced_failure_counts": {
+      "performance": 0,
+      "semantic": 0
+    },
+    "complete": true,
+    "confirmed_task_ids": [],
+    "elapsed_ns_by_tier": {
+      "advanced": {
+        "count": 20,
+        "max": 346563176917,
+        "median": 75709734833,
+        "min": 59268318375,
+        "p90": 295345646833
+      },
+      "core": {
+        "count": 30,
+        "max": 115644916583,
+        "median": 39299814083,
+        "min": 26142100000,
+        "p90": 104752836542
+      }
+    },
+    "expected_attempts": 50,
+    "plan_id": "a73c5a34aec8291ae851846268aa2ccaddd63021820c3ba87c3b98116c6720ea",
+    "reason_counts": {
+      "success": 50
+    },
+    "sc005_met": false,
+    "screened_task_ids": [],
+    "summary_id": "a6d6fef76fba051ff455a71230aeae3a8341f2bf62545118e6ce00faad4cb30d",
+    "valid_attempt_count": 50
+  },
+  "policy": {
+    "effort": "medium",
+    "model": "gpt-6.3-astra",
+    "tools": [
+      "codex-cli-0.180.0",
+      "workspace-write",
+      "ephemeral",
+      "web-search-disabled",
+      "no-subagents"
+    ]
+  },
+  "posthoc_h11_request": {
+    "example_passed_direct_call_failed": 0,
+    "passed_direct_call": 5,
+    "passed_example": 5,
+    "submissions": 5
+  },
+  "posthoc_query": null,
+  "posthoc_query_confirmation": null,
+  "prefixes": {
+    "100": {
+      "admitted_seats": 0,
+      "agent_runs": 0,
+      "attempts": 100,
+      "demonstrated_mechanisms": 0,
+      "distinct_edits": 98,
+      "distinct_profiled_starters": 98,
+      "distinct_shapes": 98,
+      "distinct_starters": 98,
+      "eligible_profiles": 98,
+      "largest_project": 2,
+      "linked_suggestions": 0,
+      "observed_outcomes": {},
+      "possible_dependencies": 26,
+      "projects": 51,
+      "reconstructions": 98,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 2
+      },
+      "signals": {
+        "boundary": 70,
+        "iteration": 47,
+        "state_write": 46
+      },
+      "size_screen": 0,
+      "valid_attempts": 0,
+      "verified_tasks": 0
+    },
+    "1000": {
+      "admitted_seats": 5,
+      "agent_runs": 25,
+      "attempts": 1000,
+      "demonstrated_mechanisms": 5,
+      "distinct_edits": 975,
+      "distinct_profiled_starters": 977,
+      "distinct_shapes": 968,
+      "distinct_starters": 977,
+      "eligible_profiles": 977,
+      "largest_project": 22,
+      "linked_suggestions": 0,
+      "observed_outcomes": {
+        "success": 25
+      },
+      "possible_dependencies": 305,
+      "projects": 51,
+      "reconstructions": 977,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 23
+      },
+      "signals": {
+        "boundary": 778,
+        "iteration": 554,
+        "state_write": 497
+      },
+      "size_screen": 3,
+      "valid_attempts": 25,
+      "verified_tasks": 5
+    },
+    "10000": {
+      "admitted_seats": 10,
+      "agent_runs": 50,
+      "attempts": 10000,
+      "demonstrated_mechanisms": 10,
+      "distinct_edits": 9511,
+      "distinct_profiled_starters": 9550,
+      "distinct_shapes": 9318,
+      "distinct_starters": 9550,
+      "eligible_profiles": 9552,
+      "largest_project": 522,
+      "linked_suggestions": 4,
+      "observed_outcomes": {
+        "success": 50
+      },
+      "possible_dependencies": 2952,
+      "projects": 51,
+      "reconstructions": 9552,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 446,
+        "upstream changed test file cannot be parsed": 2
+      },
+      "signals": {
+        "boundary": 7525,
+        "iteration": 5574,
+        "state_write": 5038
+      },
+      "size_screen": 32,
+      "valid_attempts": 50,
+      "verified_tasks": 10
+    },
+    "10849": {
+      "admitted_seats": 10,
+      "agent_runs": 50,
+      "attempts": 10849,
+      "demonstrated_mechanisms": 10,
+      "distinct_edits": 10332,
+      "distinct_profiled_starters": 10374,
+      "distinct_shapes": 10095,
+      "distinct_starters": 10374,
+      "eligible_profiles": 10376,
+      "largest_project": 850,
+      "linked_suggestions": 5,
+      "observed_outcomes": {
+        "success": 50
+      },
+      "possible_dependencies": 3184,
+      "projects": 51,
+      "reconstructions": 10376,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 471,
+        "upstream changed test file cannot be parsed": 2
+      },
+      "signals": {
+        "boundary": 8178,
+        "iteration": 6068,
+        "state_write": 5488
+      },
+      "size_screen": 36,
+      "valid_attempts": 50,
+      "verified_tasks": 10
+    },
+    "500": {
+      "admitted_seats": 4,
+      "agent_runs": 20,
+      "attempts": 500,
+      "demonstrated_mechanisms": 4,
+      "distinct_edits": 483,
+      "distinct_profiled_starters": 485,
+      "distinct_shapes": 479,
+      "distinct_starters": 485,
+      "eligible_profiles": 485,
+      "largest_project": 10,
+      "linked_suggestions": 0,
+      "observed_outcomes": {
+        "success": 20
+      },
+      "possible_dependencies": 122,
+      "projects": 51,
+      "reconstructions": 485,
+      "rejections": {
+        "changed upstream tests contain no recognized test cases": 15
+      },
+      "signals": {
+        "boundary": 381,
+        "iteration": 261,
+        "state_write": 246
+      },
+      "size_screen": 1,
+      "valid_attempts": 20,
+      "verified_tasks": 4
+    }
+  },
+  "profile_digest": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+  "registered_tasks": 10,
+  "registration_exclusions": 5,
+  "retired_query_review": {
+    "complete": true,
+    "outcomes": {
+      "success": 5
+    },
+    "plan_id": "e586b26888cbd92da889cf6400f7072bf923afa87e443ca4aef8b17ed39525ae",
+    "valid": 5
+  },
+  "review_queue": {
+    "candidates": 662,
+    "deferred": {
+      "duplicate_shape": 2,
+      "duplicate_starter": 114,
+      "exposed_project": 773,
+      "insufficient_signals": 8825
+    },
+    "projects": 38,
+    "queue_id": "2399950227b32a5c360a6123fdaba240933b476710ca10a4acf6a78630e673b8",
+    "verified": 0
+  },
+  "scans": [
+    {
+      "elapsed_ns": 739886792958,
+      "policy": "366d348f8039a4743fbabaacbfc0856681b99069b5e282dcd9cd702ea5c09217",
+      "resumed_projects": 0,
+      "sqlite_bytes": 14221312,
+      "workers": 4
+    },
+    {
+      "elapsed_ns": 810927927250,
+      "policy": "07839f17eade2acfe9f95dbdef59cfe968e822de21b389da56f95b2590755102",
+      "resumed_projects": 0,
+      "sqlite_bytes": 14221312,
+      "workers": 3
+    }
+  ],
+  "scope": "development",
+  "speed_limits_ns_per_pair": [
+    11800,
+    14594
+  ],
+  "tasks": [
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "dispatch_id": "31551bfaa91679f759bbc279e2ec68baadbf68398dc5cb2ac3aba259afd826b2",
+      "edition_id": "31551bfaa91679f759bbc279e2ec68baadbf68398dc5cb2ac3aba259afd826b2",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 31539025958,
+        "median": 29029751584,
+        "min": 28469070958,
+        "p90": 31539025958
+      },
+      "executed": 24,
+      "origin": "hukkin/tomli",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "44fb79456d283387df5e0301f2e01b3dfd66686c3aaf06c2860820dac3d6348f",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "be62cdd2e728a988e27d3430dae53d0d70e40b5f8209f2c0385e787f260fd8d1",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "dispatch_id": "6d8f2c29521b28e9fa653daeef88a0e88ea49d3354302dedf75103caee522f1d",
+      "edition_id": "6d8f2c29521b28e9fa653daeef88a0e88ea49d3354302dedf75103caee522f1d",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 43404737458,
+        "median": 42239121333,
+        "min": 40573781208,
+        "p90": 43404737458
+      },
+      "executed": 26,
+      "origin": "tartley/colorama",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "4204dab32eff89a121c20ee275ff73cdfd65e893c3b6be369123d7437f983908",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "96a7deebff8a2b06363db93b415ea3b1d1d48182998d22640ab4e861ebba1353",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "dispatch_id": "ebab35e7d71ca8b7d1f5fed7f776b7e16139694690fb0caf34a10c639011ed13",
+      "edition_id": "ebab35e7d71ca8b7d1f5fed7f776b7e16139694690fb0caf34a10c639011ed13",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 48956436792,
+        "median": 44323725084,
+        "min": 37477938083,
+        "p90": 48956436792
+      },
+      "executed": 49,
+      "origin": "pytest-dev/iniconfig",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "2ff92585c6f151949e8f1ec4ded8964f4dbf9b33bb436eb340bb35ee4320ae87",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "6368c7606b0fe280d02e21a9307c0a85f802c8ae30437ff65587019069f12743",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "dispatch_id": "714414e1d19cb8b418d16d7d1eab830db659864f657095abd373611b284521c3",
+      "edition_id": "714414e1d19cb8b418d16d7d1eab830db659864f657095abd373611b284521c3",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 30492126333,
+        "median": 27618646791,
+        "min": 26142100000,
+        "p90": 30492126333
+      },
+      "executed": 37,
+      "origin": "pallets/markupsafe",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "9ee4582f51dd1dbe6b8ace40bf2ff7a01ba5f229637e3dcb63f3c9034b1c4363",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 15,
+      "task_id": "21b16ebf6a76e316b194e10bfaee529657da84a4becb4fcc0d016d7538504169",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": "a",
+      "controls": 7,
+      "dispatch_id": "62da9f29198e8e0c3ffa5371d1d3c0ca863a07c4ddaf2afb5e890c6b67246c55",
+      "edition_id": "61abd03c3cfaf0987350485f9a764f965a08c1d9a7a67176594dc7a63faafb8b",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 68082646042,
+        "median": 61029231583,
+        "min": 59268318375,
+        "p90": 68082646042
+      },
+      "executed": 263,
+      "origin": "tkem/cachetools",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "4597aec2a908af309e3483f72004087c63eb45f59c9925fa45b3c1f5815c4380",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "fa652eb77518c527ae12468510195e22fd073e9eb1d73c3ec6c9d9cb7401e3d7",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": "a",
+      "controls": 6,
+      "dispatch_id": "6e940c12ec799415a985ce195361d6c5addb9fed34f03a0051a2d94504abd143",
+      "edition_id": "6e940c12ec799415a985ce195361d6c5addb9fed34f03a0051a2d94504abd143",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 71935558000,
+        "median": 63529275792,
+        "min": 59596088000,
+        "p90": 71935558000
+      },
+      "executed": 36,
+      "origin": "pytest-dev/pluggy",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "5eeb229a4df116124a86558e74cc8de63c0c47af7da348d0b0ce716082ddd4df",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "9bc6c40cc19d62d4f49d7758bf8c5e1713f4784ae88e7853bbbb80ba8f67831f",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": "a",
+      "controls": 6,
+      "dispatch_id": "4319b4bd933750b00398f7dae88739b6d2777f540054ce126cbd0fb16a29fc4d",
+      "edition_id": "4319b4bd933750b00398f7dae88739b6d2777f540054ce126cbd0fb16a29fc4d",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 122726843666,
+        "median": 84707567250,
+        "min": 79483911667,
+        "p90": 122726843666
+      },
+      "executed": 73,
+      "origin": "python-hyper/h11",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "5b25be41e8459a03eab8f6287fca9441002289aaa2ea770dc795e2fe0bbd62fc",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "7669ef78b983a2862711ab48b34a87bb044c240b7b76b52e6715af50ef697701",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "dispatch_id": "db8d9eb2763b4e4989dbbd1e657e0802d7ad2878d59131cea48a8117c3e87d00",
+      "edition_id": "db8d9eb2763b4e4989dbbd1e657e0802d7ad2878d59131cea48a8117c3e87d00",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 41225686500,
+        "median": 37176375250,
+        "min": 35105648791,
+        "p90": 41225686500
+      },
+      "executed": 89,
+      "origin": "python-validators/validators",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "e76b1816fd5c562dc275133f0e437af573ee13311d13dd2a9192852ff8a0c128",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "c6a211248a46e7303b57c156d2ce74ccf912c8e8281c747bf62f40c9abfc27bb",
+      "tier": "core"
+    },
+    {
+      "advanced_rule": "a",
+      "controls": 6,
+      "dispatch_id": "b373bd0dd8a21dc3cb0b63db3a1b6099e2b0c3dce57873546299d8ab8375536b",
+      "edition_id": "b373bd0dd8a21dc3cb0b63db3a1b6099e2b0c3dce57873546299d8ab8375536b",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 346563176917,
+        "median": 295345646833,
+        "min": 254960195208,
+        "p90": 346563176917
+      },
+      "executed": 5625,
+      "origin": "pypa/packaging",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "e073047b1d28c90c46dc1d4aa73c6594ec5fc3f7d89de20f3f26d1f6d0f8a551",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "advanced",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "d9c4dab2804789a681cb2a3b4940b886c3c3001d8e47a73603c96e6e544fd0f9",
+      "tier": "advanced"
+    },
+    {
+      "advanced_rule": null,
+      "controls": 4,
+      "dispatch_id": "f5a81b45b736cda1074029ff9d0b10e05d9947c0339e30f3dae4ad15ec7eeefc",
+      "edition_id": "f5a81b45b736cda1074029ff9d0b10e05d9947c0339e30f3dae4ad15ec7eeefc",
+      "elapsed_ns": {
+        "count": 5,
+        "max": 115644916583,
+        "median": 106831730417,
+        "min": 104116445917,
+        "p90": 115644916583
+      },
+      "executed": 167,
+      "origin": "pallets/click",
+      "outcomes": {
+        "attempt_count": 5,
+        "complete": true,
+        "family": "37a61f1ac38c1dbd4e7027ff3566a9cc1ddce639073a6174f5f8a05cb43b3c4a",
+        "reason_counts": {
+          "success": 5
+        },
+        "successes": 5,
+        "tier": "core",
+        "valid_attempt_count": 5
+      },
+      "skipped": 0,
+      "task_id": "231fc865fa1338bbcce3eb2303909b58499f1db4824375aa9098d29c1c7097c1",
+      "tier": "core"
+    }
+  ],
+  "verified_submissions": 50
+}

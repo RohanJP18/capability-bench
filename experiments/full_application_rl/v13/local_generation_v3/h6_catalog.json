@@ -1,0 +1,270 @@
+[
+  {
+    "candidate_index": 103,
+    "origin": "hukkin/tomli",
+    "task_id": "be62cdd2e728a988e27d3430dae53d0d70e40b5f8209f2c0385e787f260fd8d1",
+    "starter_root": "d650c71c6b1db449066575b11d4c8f5dccc14c81fdc7a39dfd5c575a21ebf9aa",
+    "fix": "e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4",
+    "production_paths": [
+      "src/tomli/_parser.py"
+    ],
+    "test_paths": [
+      "tests/test_misc.py"
+    ],
+    "production_edit_bytes": 482,
+    "test_edit_bytes": 589,
+    "changed_test_case_count": 1,
+    "mechanism": {
+      "rule": "key_depth",
+      "operation": "parsing a dotted key",
+      "failure": "excessive paths accepted"
+    },
+    "request": "Tomli accepts dotted keys of unbounded depth. The maximum number of parts is the Python recursion limit. Apply it independently to each key, including table headers, arrays of tables and inline tables. An enclosing table does not contribute to the depth of an individual key. Quoted dots stay inside a single part. For example 'a.b' in quotes is one part. Accept a key exactly at the limit. Above it raise RecursionError with the message \"TOML key has more than the allowed N parts\", substituting the numeric limit for N.",
+    "blind_sha256": "9c631b82cd6215c28ad28ce7da8b5fac04f1364787547fabbfe479befa96fb05",
+    "alternative_root": "b8568950c5506d3409b3c39213dac99d603ebb700ef9061fb429731fd09994e8",
+    "alternative_source": "V4 diagnostic solver"
+  },
+  {
+    "candidate_index": 162,
+    "origin": "tartley/colorama",
+    "task_id": "96a7deebff8a2b06363db93b415ea3b1d1d48182998d22640ab4e861ebba1353",
+    "starter_root": "b165e91e5fd461cc6279a0415c2b3c825c87555783fcf8421140269565a191d8",
+    "fix": "bfa8c22e8f9b51ad3428c165087540cea5d44a1f",
+    "production_paths": [
+      "colorama/ansi.py",
+      "colorama/ansitowin32.py"
+    ],
+    "test_paths": [
+      "colorama/tests/ansitowin32_test.py"
+    ],
+    "production_edit_bytes": 1097,
+    "test_edit_bytes": 794,
+    "changed_test_case_count": 1,
+    "mechanism": {
+      "rule": "title_fields",
+      "operation": "writing a terminal stream",
+      "failure": "malformed titles interrupt output"
+    },
+    "request": "Colorama can interrupt output when a terminal title command is missing its title field. An incomplete OSC sequence must leave surrounding plain text readable and later writes usable. In strip mode remove the incomplete control sequence and color controls without swallowing adjacent text. For example, a missing title followed by red text and reset should leave the text. When conversion is enabled with a terminal backend, keep valid title updates for commands 0 and 2. Ignore missing arguments, invalid terminators and unsupported commands.",
+    "blind_sha256": "82effb210c0de2e058cfceabdf4a2685aa4a63dd9f69674292ead59790e649fd",
+    "alternative_root": "6161913e2b1c6dbae2c81401314e5651fa4fe3cddc030b26926751041c44dc00",
+    "alternative_source": "V4 diagnostic solver"
+  },
+  {
+    "candidate_index": 310,
+    "origin": "pytest-dev/iniconfig",
+    "task_id": "6368c7606b0fe280d02e21a9307c0a85f802c8ae30437ff65587019069f12743",
+    "starter_root": "ffdece1a077689ad9ff79e95cd0146f2a868ed890fc0c47352ec77f182fb3084",
+    "fix": "e2d89f5283cbeb4b4ca55fe88b1c353c343b4972",
+    "production_paths": [
+      "src/iniconfig/__init__.py",
+      "src/iniconfig/_parse.py"
+    ],
+    "test_paths": [
+      "testing/test_iniconfig.py"
+    ],
+    "production_edit_bytes": 5483,
+    "test_edit_bytes": 2500,
+    "changed_test_case_count": 4,
+    "mechanism": {
+      "rule": "comment_scope",
+      "operation": "parsing a value",
+      "failure": "comment text counted as data"
+    },
+    "request": "IniConfig currently treats inline comments as data. Support IniConfig.parse(path, data=text, strip_inline_comments=True). By default strip comments beginning with # or ; even without preceding spaces, on both assignment and continuation lines. For example x=2;old becomes 2. Accept both = and : separators, remove whitespace before comments, keep empty values, and separate continued lines with newlines. Preserve typed access and original section and option line numbers. Both the existing constructor and the new method with stripping disabled retain literal inline comments.",
+    "blind_sha256": "7e306380eb224e32e2a790edb1938bcec610447ed7e920e491a76225478c3792",
+    "alternative_root": "c2a46b721f8499aa585925e0d3d3869e1ed3ebc2f2844a4e92bac46b8e4a4f30",
+    "alternative_source": "V4 diagnostic solver"
+  },
+  {
+    "candidate_index": 358,
+    "origin": "pallets/markupsafe",
+    "task_id": "21b16ebf6a76e316b194e10bfaee529657da84a4becb4fcc0d016d7538504169",
+    "starter_root": "42f80df4e028ecd5b998796fb43fe983cde9e7b8ad8105a6fdbfb5aa01f5aaf3",
+    "fix": "e49d257126d09937b1bf5e2b2173238df729fb13",
+    "production_paths": [
+      "src/markupsafe/__init__.py"
+    ],
+    "test_paths": [
+      "tests/test_markupsafe.py"
+    ],
+    "production_edit_bytes": 192,
+    "test_edit_bytes": 99,
+    "changed_test_case_count": 1,
+    "mechanism": {
+      "rule": "multiline_markup",
+      "operation": "stripping HTML",
+      "failure": "internal markup leaks into text"
+    },
+    "request": "Markup.striptags leaves parts of multiline tags and comments in the returned text. Remove whole tags and comments even across line breaks and when comments contain >. Preserve adjacent text, collapse whitespace and unescape entities as before. For example a<!-- x -->b should become ab. Trim the ends, collapse internal whitespace to single spaces and decode entities exactly once. Escaped markup remains visible as text.",
+    "blind_sha256": "9429a0311a08acf43916d1760b7e166e14414adeb09136dbd9a9d1329ecfe585",
+    "alternative_root": "88eb4f7743d44b433118fbca0c24e298606e8bf783023728badd40b9c97ad9b1",
+    "alternative_source": "independent markup implementation"
+  },
+  {
+    "candidate_index": 748,
+    "origin": "tkem/cachetools",
+    "task_id": "fa652eb77518c527ae12468510195e22fd073e9eb1d73c3ec6c9d9cb7401e3d7",
+    "starter_root": "8c7ed99dcc538a638134eb9781acf56aadac4fe4caf919e812bef27c552f4e02",
+    "fix": "e96310286ed0f5a8bcb5a2f52adc1bab7ebe8634",
+    "production_paths": [
+      "src/cachetools/__init__.py"
+    ],
+    "test_paths": [
+      "tests/test_lfu.py"
+    ],
+    "production_edit_bytes": 442,
+    "test_edit_bytes": 1694,
+    "changed_test_case_count": 3,
+    "mechanism": {
+      "rule": "frequency_ties",
+      "operation": "evicting a cache entry",
+      "failure": "wrong surviving item"
+    },
+    "request": "LFUCache should evict the least frequently used item and break ties by oldest use. A new item starts at one, successful reads and overwrites increase frequency and membership checks do not. Delete resets usage. Check popitem as well as capacity eviction, including survivor contents and order after deletion and reinsertion. For example with capacity two, insert A then B, read B then A and insert C. B should leave.",
+    "blind_sha256": "5743ce955c1a1aa88834631199529b88d0330098e1afd3ebd02854c83f3a5bdc",
+    "alternative_root": "5d72371a05bdbaa816b4289a43f3bb8c6df49ecfd9eec36d17a1bcd22804aef9",
+    "alternative_source": "independent indexed heap control"
+  },
+  {
+    "candidate_index": 1024,
+    "origin": "pytest-dev/pluggy",
+    "task_id": "9bc6c40cc19d62d4f49d7758bf8c5e1713f4784ae88e7853bbbb80ba8f67831f",
+    "starter_root": "986d2fc23da3272405baec263dc4100509efb9622dba3fc8c38ed07168cd279f",
+    "fix": "a031c1c91fdd5e4c684f97c2a0e96cbc7e18835f",
+    "production_paths": [
+      "src/pluggy/_hooks.py",
+      "src/pluggy/_manager.py"
+    ],
+    "test_paths": [
+      "testing/test_invocations.py"
+    ],
+    "production_edit_bytes": 1024,
+    "test_edit_bytes": 5454,
+    "changed_test_case_count": 8,
+    "request": "Pluggy rejects plugins that require a parameter declared with a default in the hook specification. Accept them whether the plugin or the spec is registered first. Still reject required parameters absent from the spec. For example, with a spec send(item, copies=2), an implementation send(item, copies) should receive 2 when called with only item. Honor multiple positional-or-keyword defaults independently. Explicit arguments override spec defaults, including falsey values such as None, False, 0 and the empty string. Apply these rules to direct hook calls, call_extra (including temporary methods), and call_historic for current plugins and later replay. Keep implementations that take fewer arguments working. An implementation's own optional parameters still use its own defaults even when the caller supplies a value.",
+    "mechanism": {
+      "rule": "hookspec_defaults",
+      "operation": "registering and invoking a plugin that requires a defaulted spec argument",
+      "failure": "valid implementations rejected or missing arguments at dispatch"
+    },
+    "alternative_root": "17530482075006b3d09b9ab456c72085beee4a24ab0c5c0bc0c8a46aeb584b2e",
+    "alternative_source": "fresh solver working only from the user request and starter",
+    "blind_sha256": "526d02f699f089f6f16710f28eaa754efc19fbf4ba07336180727e9080850a0a"
+  },
+  {
+    "candidate_index": 1083,
+    "origin": "python-hyper/h11",
+    "task_id": "7669ef78b983a2862711ab48b34a87bb044c240b7b76b52e6715af50ef697701",
+    "starter_root": "871336ebf18ac7b0331f46178abe2cc78489f72f748bf75c6d3181c30e495102",
+    "fix": "ce515c5a9a5113646754bdb7aee3625821c9fd50",
+    "production_paths": [
+      "h11/_connection.py",
+      "h11/_headers.py",
+      "h11/_writers.py"
+    ],
+    "test_paths": [
+      "h11/tests/test_connection.py",
+      "h11/tests/test_io.py"
+    ],
+    "production_edit_bytes": 1018,
+    "test_edit_bytes": 1522,
+    "changed_test_case_count": 7,
+    "mechanism": {
+      "rule": "header_spelling",
+      "operation": "forwarding an HTTP message",
+      "failure": "wire spelling lost"
+    },
+    "request": "h11 loses original header name casing on the wire. Preserve each supplied spelling and the order of duplicates when sending and forwarding requests, responses and trailers. Keep case-insensitive lookup and lowercase byte names during iteration. On requests send Host first, preserving its spelling. For example, X-Tag and x-tag must retain their separate spellings. Preserve unrelated fields during automatic reframing. Use Transfer-Encoding: chunked and Connection: close when generating those fields. Preserve existing protocol validation.\n\nPreserve Host-first ordering when write_headers is called directly as well as when a request is sent. Keep the supplied spelling in both cases.",
+    "blind_sha256": "35247bdabbf36c0c387db004d9169cf4d7e37324e52009259425f24c66c909a8",
+    "alternative_root": "42920f26c4c8f3762707f0ffaac2c3ae0dde8beac0705b87089b22f2206cab76",
+    "alternative_source": "V4 diagnostic solver"
+  },
+  {
+    "candidate_index": 2535,
+    "origin": "python-validators/validators",
+    "task_id": "c6a211248a46e7303b57c156d2ce74ccf912c8e8281c747bf62f40c9abfc27bb",
+    "starter_root": "5b4d9ff695848b024090bf666eaa02e8e099b72158dfd2b9ee34831e02bc9a06",
+    "fix": "91dad61d4cfe458a2e3cb4a10adce660dd4ca3de",
+    "production_paths": [
+      "src/validators/__init__.py",
+      "src/validators/ip_address.py"
+    ],
+    "test_paths": [
+      "tests/test_ip_address.py"
+    ],
+    "production_edit_bytes": 2228,
+    "test_edit_bytes": 2957,
+    "changed_test_case_count": 8,
+    "request": "The IPv4 and IPv6 validators conflate requiring a CIDR prefix with rejecting host bits. Support the same independent keyword options on both validators. With cidr=True (the default), accept bare addresses and networks. strict=True requires exactly one prefix separator. host_bit=False rejects addresses with nonzero host bits inside a network. host_bit defaults to True. For example, 192.0.2.15/24 passes with strict=True and fails when host_bit=False. With cidr=False, accept only a single address and ignore both options. Reject invalid prefixes and mismatched address families through the existing false-valued ValidationError. Preserve the True result on success and all other APIs.",
+    "mechanism": {
+      "rule": "independent_prefix_and_host_validation",
+      "operation": "validate an IP address with CIDR options",
+      "failure": "network membership confused with requiring a prefix"
+    },
+    "alternative_root": "c3df47106a81987b8df366c8954b60890f5c048e65d9a54d1dd545cff3b16415",
+    "alternative_source": "fresh solver working only from the user request and starter",
+    "blind_sha256": "4e6829d4afc4964e6c0c76cbe3427a2cf1d3f8876e0f284d127e175d2e58b076"
+  },
+  {
+    "candidate_index": 3330,
+    "origin": "pypa/packaging",
+    "task_id": "d9c4dab2804789a681cb2a3b4940b886c3c3001d8e47a73603c96e6e544fd0f9",
+    "starter_root": "67c285759503138d566c78922d7df160e509767a90e1dc9489e2ce6e46396799",
+    "fix": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+    "production_paths": [
+      "src/packaging/_ranges.py",
+      "src/packaging/ranges.py",
+      "src/packaging/specifiers.py"
+    ],
+    "test_paths": [
+      "tests/property/strategies.py",
+      "tests/property/test_ranges_pep440_extended.py",
+      "tests/property/test_ranges_set_algebra.py",
+      "tests/property/test_ranges_set_relations.py",
+      "tests/test_ranges.py"
+    ],
+    "production_edit_bytes": 25824,
+    "test_edit_bytes": 33239,
+    "changed_test_case_count": 63,
+    "mechanism": {
+      "rule": "prerelease_scope",
+      "operation": "combining version ranges",
+      "failure": "preview eligibility lost or spread"
+    },
+    "request": "Packaging loses prerelease policy when combining version ranges. Preserve explicit opt-in within the contributing intervals through union, intersection, subtraction and filtering. For example, removing then re-adding a stable-only minor interval keeps previews off there. Complement clears opt-in, even on double complement. A literal preview pin, including ===, must not opt in neighboring builds.\n\nApply default fallback over the whole combined range. If no final release matches, emit explicitly admitted previews before deferred ones, preserving input order within each group. Keep duplicates, key functions, iterators, epochs and empty ranges working. Honor explicit overrides. Combining incompatible configured policies raises ValueError containing \"different\".\n\nKeep equality and hashing sensitive to policy. Subset and disjointness compare membership. Expose the effective opt-in intervals for compatibility as VersionRange._pre_region, a tuple in the same format as _bounds, clipped to membership. It is empty when nothing opts in. Preserve the existing APIs for specifiers, conversion, ranges and filtering.\n\nAn explicitly configured prerelease policy overrides the opt-in region. Keep that region empty under a configured policy and match SpecifierSet. Membership includes arbitrary non-version strings when admitted by full(). Account for those strings in subset checks. Complementing full retains its arbitrary flag while empty for the round trip. Union of two empty ranges retains that flag, intersection at empty clears it, and widening cannot reactivate an inert flag. A difference that removes nothing preserves its left operand exactly. A difference that shrinks the bounds drops arbitrary admission. Preserve canonical equality at the minimum version 0.dev0 under union and double complement, subject to the stated prerelease rules.",
+    "blind_sha256": "d9cc10a27529ead8772a369e58df8aef4698e817b882e92d1a8306520231e4d8",
+    "alternative_root": "2f6245502b8c9c62f8fad0f6dd074f197f497fe1ff12490df27d2cb559e24401",
+    "alternative_source": "V4 diagnostic solver"
+  },
+  {
+    "candidate_index": 3473,
+    "origin": "pallets/click",
+    "task_id": "231fc865fa1338bbcce3eb2303909b58499f1db4824375aa9098d29c1c7097c1",
+    "starter_root": "c6d6c46d9ae5fc42286b80ded9bc3507456e3e6275aafb2c88efd7e6b43e522e",
+    "fix": "43c2e7f331e78684d2549439c3338335f0ddb854",
+    "production_paths": [
+      "src/click/_compat.py",
+      "src/click/exceptions.py",
+      "src/click/types.py",
+      "src/click/utils.py"
+    ],
+    "test_paths": [
+      "tests/conftest.py",
+      "tests/test_types.py",
+      "tests/test_utils.py"
+    ],
+    "production_edit_bytes": 5854,
+    "test_edit_bytes": 4267,
+    "changed_test_case_count": 5,
+    "mechanism": {
+      "rule": "filename_decoding",
+      "operation": "displaying invalid bytes",
+      "failure": "surrogates leak into errors"
+    },
+    "request": "Click can leak surrogate escapes when displaying filenames. For bytes, strings with filesystem surrogates and path-like values show valid text and replace undecodable sequences with U+FFFD, including errors and shortened basenames. For example an isolated byte 0xff in a path should display as a single replacement character. Preserve original paths for I/O and error hints. Apply this to format_filename, Path, eager and lazy File conversion, and FileError.format_message(). Accept path-like objects returning bytes or text. Preserve original exception attributes, single quotes around the displayed name, system explanations, and the default 'unknown error' hint.",
+    "blind_sha256": "34a150859caa0a1cd6dabc23efff4f8f768c7818a259975fbc5a92a885292611",
+    "alternative_root": "c1d0e181e2cbb93cc1b88299fbf594208142e2aaced14d8e2a9b8c2e8069d1a5",
+    "alternative_source": "V4 diagnostic solver"
+  }
+]

@@ -106,7 +106,7 @@ def _check_grade(attempt, grade, reference):
     require(attempt["reason"] == reason, "grade classification drift")
 
 
-def _attempts(plan, folder, first, seen):
+def _attempts(plan, folder, first, seen, *, review=False):
     require(encode(_read(folder / "plan.json")) == encode(plan), "foreign plan")
     attempts = []
     with closing(
@@ -127,7 +127,8 @@ def _attempts(plan, folder, first, seen):
             )
             if attempt["reason"] in ("success", "semantic", "performance"):
                 _check_response(evidence, run, seen)
-                control = _read(first / run["task_id"] / "validation.json")
+                path = first if review else first / run["task_id"]
+                control = _read(path / "validation.json")
                 reference = control["proof"]["masks"][-1]
                 reference = dict(
                     reference, collected=sorted(reference["collected"] + control["skipped"])
@@ -152,7 +153,11 @@ def _attempts(plan, folder, first, seen):
                         "replay drift",
                     )
             attempts.append(attempt)
-    summary = h5_calibration.summarize(plan, attempts)
+    if review:
+        from tools.lg3_h_review import summarize
+    else:
+        summarize = h5_calibration.summarize
+    summary = summarize(plan, attempts)
     require(encode(summary) == encode(_read(folder / "summary.json")), "different attempt totals")
     return summary
 
@@ -234,7 +239,61 @@ def _compare_interfaces(folder, attempts, origin, probe, name, native):
     return dict(observed)
 
 
-def report(private, first, second, pool, replay, pilot, confirmation=None, audit=False):
+def _audit_submissions(folder, attempts, catalog, first, seen):
+    """Restore each scored submission, including any fresh cost replay, from local bytes."""
+    from experiments.full_application_rl.v13.local_generation_v3 import h6_study
+    from experiments.full_application_rl.v13.local_generation_v3.source_tasks import _tree_root
+
+    inspected = 0
+    for spec in catalog:
+        tid = spec["task_id"]
+        draws = [
+            a
+            for a in attempts
+            if a["slot"]["task_id"] == tid and a["submission_id"] and a["score"] is not None
+        ]
+        if not draws:
+            continue
+        task = h5_discovery.hydrate(spec)
+        for attempt in draws:
+            evidence = folder / attempt["slot"]["slot_id"]
+            root = evidence / "changes"
+            edits = {}
+            for path in root.rglob("*"):
+                require(not path.is_symlink(), "symlink in recorded submission")
+                if path.is_file():
+                    edits[path.relative_to(root).as_posix()] = path.read_bytes()
+            files = h5_validation.overlay(task, edits)
+            require(
+                _tree_root(files, task["starter_modes"]) == attempt["submission_id"],
+                "recorded submission changed",
+            )
+            for name in ("grade", "replay") if attempt["replay"] else ("grade",):
+                grade = _read(evidence / (name + ".json"))
+                require(grade["run_id"] not in seen, "reused grader run")
+                seen.add(grade["run_id"])
+                if "cost" in grade:
+                    require(attempt["slot"]["performance"] and not grade["failed"])
+                    h6_study.verify_cost(
+                        task, files, _read(first / tid / "timing.json"), grade["cost"], seen
+                    )
+            inspected += 1
+    return inspected
+
+
+def report(
+    private,
+    first,
+    second,
+    pool,
+    replay,
+    pilot,
+    confirmation=None,
+    audit=False,
+    *,
+    protocol=h5_study.V5,
+    review_private=None,
+):
     require(pool.resolve() != replay.resolve(), "same discovery scan")
     rows, archive = _pool(pool)
     _, repeat = _pool(replay)
@@ -244,7 +303,7 @@ def report(private, first, second, pool, replay, pilot, confirmation=None, audit
         and archive["resumed_projects"] == repeat["resumed_projects"] == 0,
         "incomplete fresh replay",
     )
-    plan = h5_study.freeze(first, second, private)
+    plan = h5_study.freeze(first, second, private, protocol)
     seen = set()
     summary = _attempts(plan, pilot, first, seen)
     confirmed = None
@@ -255,7 +314,7 @@ def report(private, first, second, pool, replay, pilot, confirmation=None, audit
         confirmed = _attempts(cplan, confirmation, first, seen)
     selection = _read(first / "report.json")
     verified = {s["task_id"]: s for s in selection["seats"]}
-    tickets = h5_validation.catalog()
+    tickets = protocol.catalog()
     for spec in tickets:
         row = rows[spec["candidate_index"] - 1]
         for field in ("task_id", "origin", "fix", "starter_root"):
@@ -291,12 +350,59 @@ def report(private, first, second, pool, replay, pilot, confirmation=None, audit
         "complete",
         "sc005_met",
     )
+    extra = {}
+    if protocol is not h5_study.V5:
+        from experiments.full_application_rl.v13.local_generation_v3.h6_study import (
+            calibration_decision,
+        )
+        from tools.lg3_h_review import prepare
+
+        extra["difficulty"] = calibration_decision(summary, confirmed)
+        require(review_private is not None, "the separate review needs the prior private bundle")
+        root = pilot.parent
+        require((root / "review-a").is_dir() and (root / "review-b").is_dir(), "missing review")
+        review_plan, _ = prepare(review_private, root)
+        review = _attempts(review_plan, root / "review", root / "review-a", seen, review=True)
+        extra["retired_query_review"] = {k: review[k] for k in ("valid", "outcomes", "plan_id")}
+        extra["retired_query_review"]["complete"] = not review["missing"] and review["valid"] == 5
+        extra["registered_tasks"] = len(tickets)
+        for folder in (first, second):
+            for path in folder.glob("*/timing.json"):
+                seen.update(row["run_id"] for row in _read(path)["evidence"]["controls"].values())
+        extra["verified_submissions"] = _audit_submissions(
+            pilot, summary["attempts"], tickets, first, seen
+        )
+        if confirmed:
+            extra["verified_submissions"] += _audit_submissions(
+                confirmation, confirmed["attempts"], tickets, first, seen
+            )
+        by_id = {s["task_id"]: s for s in plan["manifest"]["tasks"]}
+        for row in groups:
+            tid = row["task_id"]
+            row["dispatch_id"] = by_id[tid]["edition_id"]
+            row["elapsed_ns"] = h5_calibration._timing(
+                [
+                    a["elapsed_ns"]
+                    for a in summary["attempts"]
+                    if a["slot"]["task_id"] == tid and a["score"] is not None
+                ]
+            )
+            if by_id[tid]["performance"]:
+                extra["speed_limits_ns_per_pair"] = [
+                    _read(folder / tid / "timing.json")["evidence"]["limit_ns_per_pair"]
+                    for folder in (first, second)
+                ]
     return dict(
+        **extra,
         scope="development",
         posthoc_h11_request=audit_request(pilot, summary["attempts"]) if audit else None,
-        posthoc_query=audit_query(pilot, summary["attempts"]) if audit else None,
+        posthoc_query=audit_query(pilot, summary["attempts"])
+        if audit and protocol is h5_study.V5
+        else None,
         posthoc_query_confirmation=(
-            audit_query(confirmation, confirmed["attempts"]) if audit and confirmed else None
+            audit_query(confirmation, confirmed["attempts"])
+            if audit and confirmed and protocol is h5_study.V5
+            else None
         ),
         policy=plan["policy"],
         index_sha256=h5_discovery.INDEX_SHA256,
@@ -331,8 +437,14 @@ def main():
     parser.add_argument(
         "--audit", action="store_true", help="Check HTTP and query interfaces separately"
     )
-    args = parser.parse_args()
-    print(json.dumps(report(**vars(args)), indent=2, sort_keys=True))
+    parser.add_argument("--review-private", type=Path, help="V5 private inputs for H6 query review")
+    parser.add_argument("--study", choices=("v5", "v6"), default="v5")
+    args = vars(parser.parse_args())
+    if args.pop("study") == "v6":
+        from experiments.full_application_rl.v13.local_generation_v3.h6_study import V6
+
+        args["protocol"] = V6
+    print(json.dumps(report(**args), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

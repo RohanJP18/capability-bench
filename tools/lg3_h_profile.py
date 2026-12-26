@@ -9,7 +9,7 @@ import tempfile
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from experiments.full_application_rl.v13.local_generation import generators, sources
@@ -25,11 +25,13 @@ from experiments.full_application_rl.v13.local_generation_v3 import h5_discovery
 from tools import lg3_h_scale_probe as v4
 
 
-def _worker(spec, rows, fetch):
+@contextmanager
+def project_history(spec, fetch):
     # Workers have independent processes. Restrict the lifetime of any new bare
     # mirror to one project and never check out or execute project code.
     if not fetch or sources.repo(spec["origin"]).exists():
-        return discovery.profile(spec, rows, v4._production_edit_fingerprints)
+        yield
+        return
     root = sources.ROOT
     with tempfile.TemporaryDirectory(prefix="h5-mirror-") as tmp:
         try:
@@ -49,9 +51,14 @@ def _worker(spec, rows, fetch):
                 check=True,
                 timeout=900,
             )
-            return discovery.profile(spec, rows, v4._production_edit_fingerprints)
+            yield
         finally:
             sources.ROOT = root
+
+
+def _worker(spec, rows, fetch):
+    with project_history(spec, fetch):
+        return discovery.profile(spec, rows, v4._production_edit_fingerprints)
 
 
 def _policy():

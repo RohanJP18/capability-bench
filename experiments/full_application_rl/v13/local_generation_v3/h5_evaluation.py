@@ -30,16 +30,21 @@ def _inputs(task, checks, nodes):
     modules = {}
     inputs = {}
     for node in sorted(nodes):
-        path, *parts = node.split("::")
+        # A parametrized test ID may itself contain "::", for example an IPv6 address.
+        qualified, _, parameter = node.partition("[")
+        path, *parts = qualified.split("::")
         if path not in modules:
             data = checks[path] if path in checks else task["starter_files"][path]
             modules[path] = ast.parse(data)
         scope = modules[path]
-        for part in parts:
-            name = part.partition("[")[0]
-            scope = next(x for x in scope.body if getattr(x, "name", None) == name)
+        for name in parts:
+            scope = next((x for x in scope.body if getattr(x, "name", None) == name), None)
+            need(
+                isinstance(scope, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)),
+                "cannot identify collected test body",
+            )
         # Exclude names, locations and comments, retain literals, invocation and parameters.
-        inputs[node] = key("h5-input", [ast.dump(x) for x in scope.body] + [node.partition("[")[2]])
+        inputs[node] = key("h5-input", [ast.dump(x) for x in scope.body] + [parameter])
     return inputs
 
 

@@ -60,12 +60,12 @@ _CLARIFICATIONS = {
 }
 
 
-def export_public(root, catalog_path=None, *, review=False):
+def export_public(root, catalog_path=None, *, review=False, protocol=study.V5):
     """Replay the published, solver-only projection on a clean checkout."""
     if catalog_path is None:
-        catalog_path = Path(study.__file__).with_name("h5_release.json")
+        catalog_path = Path(study.__file__).with_name(protocol.release)
     release = _json(catalog_path)
-    catalog = validation.catalog()
+    catalog = validation.catalog() if protocol is study.V5 else protocol.catalog()
     require(list(release) == [row["task_id"] for row in catalog], "release roster mismatch")
     candidates = {}
     for spec in catalog:
@@ -74,7 +74,7 @@ def export_public(root, catalog_path=None, *, review=False):
         entry = release[tid]
         prompt = spec["request"]
         if spec["fix"] == h5_workloads.FIX:
-            prompt = h5_workloads.profile(task)["public_prompt"]
+            prompt = protocol.workload.profile(task)["public_prompt"]
         solver = validation.public_task(task, prompt, entry["tier"])
         workspace_root = _tree_root(solver["starter_files"], solver["starter_modes"])
         require(
@@ -145,7 +145,7 @@ def _submission(task, public, workspace):
     return validation.overlay(task, edits)
 
 
-def _grade(task, files, checks, reference, timing):
+def _grade(task, files, checks, reference, timing, protocol=study.V5):
     run = validation.execute(task, files, checks)
     if (
         run["collected"] != reference["collected"]
@@ -157,7 +157,7 @@ def _grade(task, files, checks, reference, timing):
     if run["failed"]:
         return "semantic", run
     if timing is not None:
-        cost = h5_workloads.grade(task, files, timing)
+        cost = protocol.workload.grade(task, files, timing)
         run["cost"] = cost
         if not cost["passed"]:
             return ("inconclusive" if cost["state"] == "held" else cost["reason"]), run
@@ -169,7 +169,7 @@ def _start(db, slot):
         db.execute("INSERT INTO jobs(id,slot) VALUES (?,?)", (slot["slot_id"], encode(slot)))
 
 
-def _launch(slot, prepared, root):
+def _launch(slot, prepared, root, protocol=study.V5):
     task, solver, checks, reference, timing = prepared
     folder = root / slot["slot_id"]
     folder.mkdir(mode=0o700)
@@ -205,11 +205,11 @@ def _launch(slot, prepared, root):
                     path = folder / "changes" / p
                     path.parent.mkdir(exist_ok=True, parents=True)
                     path.write_bytes(raw)
-                reason, grade = _grade(task, files, checks, reference, timing)
+                reason, grade = _grade(task, files, checks, reference, timing, protocol)
                 study.save(folder / "grade.json", grade)
                 evidence = key("h5-grade", [run["run_id"], grade])
                 if reason in ("semantic", "performance"):
-                    repeated, receipt = _grade(task, files, checks, reference, timing)
+                    repeated, receipt = _grade(task, files, checks, reference, timing, protocol)
                     study.save(folder / "replay.json", receipt)
                     if repeated == reason and grade["failed"] == receipt["failed"]:
                         replay = dict(
@@ -239,19 +239,22 @@ def _launch(slot, prepared, root):
         )
 
 
-def _packages(private, first, plan):
+def _packages(private, first, plan, protocol=study.V5):
     packages = {}
-    for spec in validation.catalog():
+    for spec in protocol.catalog():
         tid = spec["task_id"]
         slots = [s for s in plan["slots"] if s["task_id"] == tid]
         if not slots:
             continue
         folder = first / tid
         proof = _json(folder / "validation.json")
-        task, design, checks, variants = study.prepare(spec, private)
-        edition = study._edition(spec, task, checks, proof["decision"], proof["observations"])
+        task, design, checks, variants = study.prepare(spec, private, protocol)
+        edition = study._edition(
+            spec, task, checks, proof["decision"], proof["observations"], protocol
+        )
         require(
-            edition == proof["edition"] and edition["edition_id"] == slots[0]["edition_id"],
+            edition == proof["edition"]
+            and study.dispatch_id(edition, folder, protocol) == slots[0]["edition_id"],
             "task edition changed after freeze",
         )
         request = edition["workload"].get("public_prompt", spec["request"])
@@ -264,7 +267,7 @@ def _packages(private, first, plan):
     return packages
 
 
-def dispatch(plan, packages, root, workers):
+def dispatch(plan, packages, root, workers, *, summarize=calibration.summarize, protocol=study.V5):
     """A committed job is never launched again, even following process interruption."""
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = root / "plan.json"
@@ -280,7 +283,7 @@ def dispatch(plan, packages, root, workers):
         def run(slot):
             with closing(sqlite3.connect(root / "jobs.sqlite")) as conn:
                 _start(conn, slot)
-                row = _launch(slot, packages[slot["task_id"]], root)
+                row = _launch(slot, packages[slot["task_id"]], root, protocol)
                 with conn:
                     conn.execute(
                         "UPDATE jobs SET result=? WHERE id=?", (encode(row), slot["slot_id"])
@@ -292,13 +295,22 @@ def dispatch(plan, packages, root, workers):
         rows = [
             json.loads(r) for (r,) in db.execute("SELECT result FROM jobs WHERE result IS NOT NULL")
         ]
-        result = calibration.summarize(plan, rows)
+        result = summarize(plan, rows)
         (root / "summary.json").write_bytes(encode(result))
         return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def check_cli():
+    version = subprocess.check_output(["codex", "--version"], text=True).strip()
+    auth = subprocess.run(["codex", "login", "status"], capture_output=True, text=True, check=True)
+    need(
+        version == "codex-cli 0.180.0" and "using ChatGPT" in auth.stdout + auth.stderr,
+        "requires the frozen local signed-in CLI",
+    )
+
+
+def main(protocol=study.V5):
+    parser = argparse.ArgumentParser(description="Run historical repair studies in development.")
     parser.add_argument(
         "stage",
         choices=(
@@ -320,23 +332,25 @@ def main():
     parser.add_argument("--workers", type=int, choices=range(1, 7), default=2)
     args = parser.parse_args()
     if args.stage in ("public-preview", "review-preview"):
-        export_public(args.output, review=args.stage == "review-preview")
+        if protocol is not study.V5 and args.stage == "review-preview":
+            parser.error("Use the V5 CLI for its ungraded reviews")
+        export_public(args.output, review=args.stage == "review-preview", protocol=protocol)
         return
     if args.private is None:
         parser.error("private input directory required")
     if args.stage == "validate":
-        result = study.evaluate(args.private, args.output, args.workers)
+        result = study.evaluate(args.private, args.output, args.workers, protocol)
         print(result["state"])
         return
     if not args.first or not args.second:
         parser.error("two fresh control directories required")
-    plan = study.freeze(args.first, args.second, args.private)
+    plan = study.freeze(args.first, args.second, args.private, protocol)
     if args.stage == "confirmation":
         require(args.pilot is not None, "missing pilot summary")
         plan = calibration.freeze(
             plan["manifest"], plan["policy"], "confirmation", pilot=_json(args.pilot)
         )
-    packages = _packages(args.private, args.first, plan)
+    packages = _packages(args.private, args.first, plan, protocol)
     if args.stage == "freeze":
         study.save(args.output, plan)
     elif args.stage == "publish-manifest":
@@ -347,15 +361,8 @@ def main():
             write_source_task(solver, folder / "source")
             (folder / "TASK.md").write_text(solver["prompt"] + "\n")
     else:
-        version = subprocess.check_output(["codex", "--version"], text=True).strip()
-        auth = subprocess.run(
-            ["codex", "login", "status"], capture_output=True, text=True, check=True
-        )
-        need(
-            version == "codex-cli 0.180.0" and "using ChatGPT" in auth.stdout + auth.stderr,
-            "requires the frozen local signed-in CLI",
-        )
-        report = dispatch(plan, packages, args.output, args.workers)
+        check_cli()
+        report = dispatch(plan, packages, args.output, args.workers, protocol=protocol)
         print(report["reason_counts"])
 
 

@@ -1,0 +1,191 @@
+{
+  "backlog": {
+    "admitted": 0,
+    "decisions": "e60875c906479b137dd202820e281eab275c448ec62d87629c30743e61602dd8",
+    "elapsed_ns": 133816852875,
+    "nominated": 29,
+    "outcomes": {
+      "already_passed": 1,
+      "isolated_only": 1,
+      "partial_collection_or_execution": 1,
+      "partial_regression": 2,
+      "reference_collection_or_execution": 21,
+      "reference_failed": 1,
+      "shared_only": 1,
+      "unnecessary_change": 1
+    },
+    "policy": "526cadf5b48faacf04dde7f3a0636175d85300942a67fecef60407bc1db4ef3e",
+    "prior": "e4064536b3b6faa1c03cdcbabc3bc2933169682759a7c3fe5043ec225b1a71fa",
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 9,
+    "receipts": 29,
+    "resumed": 0,
+    "rows_or_projects_replayed": 29,
+    "scope": "discovery",
+    "sqlite_bytes": 9043968
+  },
+  "dependency_study": {
+    "admitted": 0,
+    "decisions": "fea4b849045b8b9b48e615c5819b3c567a0d80cfbe958041761ea34af0768686",
+    "elapsed_ns": 111135281250,
+    "nominated": 28,
+    "outcomes": {
+      "already_passed": 3,
+      "partial_regression": 3,
+      "reference_collection_or_execution": 18,
+      "reference_failed": 2,
+      "shared_only": 1,
+      "starter_collection_or_execution": 1
+    },
+    "policy": "68abd24f4017c80fe6ef00b1872ffc5daf6dab47a0d97ea8b138173f5b2cd27a",
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 8,
+    "receipts": 29,
+    "reference_passes": 8,
+    "repeat_elapsed_ns": 110954032250,
+    "repeat_receipts": 29,
+    "scope": "diagnostic"
+  },
+  "function_census": {
+    "admitted": 0,
+    "attempts": 100,
+    "nominated": 412,
+    "origins": 29,
+    "outcomes": {
+      "already_passed": 1,
+      "isolated_only": 2,
+      "partial_collection_or_execution": 1,
+      "partial_regression": 5,
+      "reference_collection_or_execution": 73,
+      "reference_failed": 3,
+      "reference_runner_unavailable": 12,
+      "shared_only": 1,
+      "unnecessary_change": 2
+    },
+    "receipts": 63,
+    "split_counts": {
+      "added_removed_or_renamed": 252,
+      "ambiguous_definition": 13,
+      "exact": 100,
+      "unrelated_edits": 47
+    }
+  },
+  "functions": {
+    "admitted": 0,
+    "decisions": "e4064536b3b6faa1c03cdcbabc3bc2933169682759a7c3fe5043ec225b1a71fa",
+    "elapsed_ns": 171946909875,
+    "indexed": 10849,
+    "nominated": 412,
+    "outcomes": {
+      "isolated_only": 1,
+      "partial_regression": 3,
+      "reference_collection_or_execution": 8,
+      "reference_failed": 1,
+      "unnecessary_change": 1
+    },
+    "policy": "5f89756a7fb99ef592f3e701aabcc11abfac721e24fef8768e3cc78b4cc5c303",
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 43,
+    "receipts": 33,
+    "resumed": 0,
+    "rows_or_projects_replayed": 412,
+    "scope": "discovery",
+    "splits": {
+      "added_removed_or_renamed": 70,
+      "ambiguous_definition": 3,
+      "exact": 43,
+      "missing_mirror": 281,
+      "unrelated_edits": 15
+    },
+    "sqlite_bytes": 15302656
+  },
+  "local_collection_diagnostic": {
+    "attempts": 55,
+    "missing_module_reports": 50,
+    "origins": 16,
+    "pytest_exit_codes": {
+      "2": 13,
+      "3": 2,
+      "4": 40
+    }
+  },
+  "recovered": {
+    "admitted": 0,
+    "decisions": "ca8c28fdaec69420e7b8790caa347605a3d0420dbaca0cb5093e5509b2afe9c0",
+    "elapsed_ns": 576396133041,
+    "local_policy": "5f89756a7fb99ef592f3e701aabcc11abfac721e24fef8768e3cc78b4cc5c303",
+    "nominated": 281,
+    "outcomes": {
+      "reference_collection_or_execution": 12,
+      "reference_runner_unavailable": 3
+    },
+    "policy": "87ab581131adb7a9de253b652714bdf3591049036a5868666fd55c0dcf0ff5d0",
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 20,
+    "receipts": 0,
+    "resumed": 0,
+    "rows_or_projects_replayed": 20,
+    "scope": "discovery",
+    "splits": {
+      "added_removed_or_renamed": 182,
+      "ambiguous_definition": 10,
+      "exact": 57,
+      "unrelated_edits": 32
+    },
+    "sqlite_bytes": 98304
+  },
+  "remaining": {
+    "admitted": 0,
+    "decisions": "8e687ee288840ee10cf40e6b80598c8084b78a3dc286ae046a8d2010e823fd80",
+    "elapsed_ns": 103106397875,
+    "nominated": 42,
+    "outcomes": {
+      "reference_collection_or_execution": 32,
+      "reference_failed": 1,
+      "reference_runner_unavailable": 9
+    },
+    "policy": "b0a8005d89c1ae2cf4a36b6072532365da931ed3ddfae5950b316c471c194a12",
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 12,
+    "receipts": 1,
+    "resumed": 0,
+    "rows_or_projects_replayed": 12,
+    "scope": "discovery",
+    "sqlite_bytes": 57344
+  },
+  "search": {
+    "admitted": 0,
+    "decisions": "7f4d2e01c72ca813edbfad6732f28d2c078066d0b9fe54858f5c0d59bb64381a",
+    "elapsed_ns": 796642849209,
+    "excluded": {
+      "duplicate": 1,
+      "excluded_at_reconstruction": 473,
+      "insufficient_static_signals": 2172,
+      "outside_file_window": 7790,
+      "over_project_cap": 331
+    },
+    "indexed": 10849,
+    "nominated": 82,
+    "outcomes": {
+      "already_passed": 2,
+      "isolated_only": 2,
+      "partial_collection_or_execution": 2,
+      "partial_regression": 4,
+      "reference_collection_or_execution": 56,
+      "reference_failed": 4,
+      "reference_unavailable": 6,
+      "starter_collection_or_execution": 3,
+      "unnecessary_change": 2,
+      "unrelated_failure": 1
+    },
+    "per_project": 2,
+    "policy": "ea58754d7f7d49a86b1f42c64f442facbcef65a9d1fc27a42fec89c334895a6b",
+    "profile": "7d6b53d04c14edba0844c4fbf45055242e5b5d9a0b6ec6b4a47bba97c4ea0335",
+    "projects": 44,
+    "receipts": 54,
+    "resumed": 0,
+    "rows_or_projects_replayed": 44,
+    "scope": "discovery",
+    "sqlite_bytes": 3284992
+  }
+}
