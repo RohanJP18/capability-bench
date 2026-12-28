@@ -19,9 +19,11 @@ from experiments.full_application_rl.v13.local_generation_v3 import (
 )
 from experiments.full_application_rl.v13.local_generation_v3 import h11_report as report
 from experiments.full_application_rl.v13.local_generation_v3 import h11_store as store
+from experiments.full_application_rl.v13.local_generation_v3 import h12_proof as proof
 from tools import lg3_h11_agent as agent
 from tools import lg3_h11_grade as grade
 from tools import lg3_h11_sources as src
+from tools import lg3_h12 as history
 
 DEFAULT = Path("results/full-application-rl/v13/local-generation-v3/h-v11")
 SECRET = "CAPABILITY_BENCH_OPENAI_API_KEY"
@@ -67,7 +69,12 @@ def _config(args):
         "budget and attempts must be enabled together",
     )
     require(
-        not os.getenv("GITHUB_ACTIONS") or (args.source == "preview" and not args.repeat),
+        not os.getenv("GITHUB_ACTIONS")
+        or (
+            args.source in ("preview", "history-chain")
+            and not args.repeat
+            and getattr(args, "chain_origin", None) in (None, *history.PUBLIC)
+        ),
         "private source",
     )
     require(
@@ -75,6 +82,22 @@ def _config(args):
         or (re.fullmatch("[a-z0-9-]+/[1-9][0-9]?", args.repeat) and args.count == 1),
         "repeat format",
     )
+    origin = getattr(args, "chain_origin", None)
+    issue_limit = getattr(args, "issue_limit", 0)
+    require(
+        not issue_limit
+        or (
+            args.source == "history-chain"
+            and not os.getenv("GITHUB_ACTIONS")
+            and not args.repeat
+            and 0 < issue_limit <= 50
+        ),
+        "invalid issue limit",
+    )
+    require(
+        not origin or args.source == "history-chain" and not args.repeat, "invalid chain project"
+    )
+    require(args.source != "history-chain" or args.attempts in (0, 6), "six attempts required")
     budget = args.budget_cents * 10000
     if args.attempts:
         need(budget >= agent.reserve_max(args.model), "one call exceeds budget")
@@ -86,6 +109,11 @@ def _config(args):
         seconds=args.seconds,
         budget_micros=budget,
         source=args.source,
+        **(
+            dict(chain_origin=origin, issue_limit=issue_limit)
+            if args.source == "history-chain"
+            else {}
+        ),
         offset=args.offset,
         scan_limit=args.scan_limit,
         repeat=args.repeat,
@@ -96,7 +124,7 @@ def _config(args):
 
 def _grade(task, role, code, receipts, reference, seen, *, replay):
     if not replay:
-        for _ in range(2):
+        for _ in range(len(receipts), 2):
             receipts.append(grade.run(code, task["suite"], roots=task["roots"]))
     require(len(receipts) == 2, "missing physical grade")
     for row in receipts:
@@ -131,12 +159,25 @@ def controls(task, raw, seen, *, replay):
         "no target witness",
     )
     witness(raw["noop"][0], task["changed"])
-    return dict(oracle=oracle, noop=noop)
+    result = dict(oracle=oracle, noop=noop)
+    if "chain" in task:
+        chain = task["chain"]
+        partial = src.submission(task, raw["partial"])
+        require(src.fingerprint(partial) == chain["first_tree"], "partial fix drift")
+        first = _grade(task, "submission", partial, raw["first"], oracle, seen, replay=replay)
+        counts = proof.check(task, noop, first, oracle)
+        witness(raw["first"][0], chain["late_tests"])
+        need(not src.requires_internals(task, first["witness_nodes"]), "implementation detail")
+        result["chain"] = dict(first=first, signal=chain["signal"], changes=2, **counts)
+    return result
 
 
 def _reason(error):
     text = str(error).lower()
     for pattern, slug in (
+        ("intervening", "overlap"),
+        ("earlier witnessed", "no_early_fix"),
+        ("witnessed late", "no_late_failure"),
         ("implementation detail", "implementation_detail"),
         ("license", "license"),
         ("terms", "license"),
@@ -173,9 +214,12 @@ def _rows(db, config):
             old["config"]["source"] == config["source"] and int(number) <= len(old["admitted"]),
             "wrong parent",
         )
-        parent = store.get(db, edition, old["admitted"][int(number) - 1])["task"]
+        record = store.get(db, edition, old["admitted"][int(number) - 1])
+        parent = record["task"]
         _verify_task(parent)
-        return [dict(parent=parent)]
+        return [dict(parent=parent, partial=record.get("partial"))]
+    if config["source"] == "history-chain":
+        return history.catalog(config.get("chain_origin"), config.get("issue_limit", 0))
     return src.archive() if config["source"] == "h10" else src.preview()
 
 
@@ -191,13 +235,26 @@ def prepare(db, name, config):
             break
         scanned += 1
         record = dict(
-            revision=row["parent"]["revision"] if "parent" in row else src.candidate_id(row),
+            revision=row["parent"]["revision"]
+            if "parent" in row
+            else row["late"]["revision"]
+            if "late" in row
+            else src.candidate_id(row),
             oracle=[],
             noop=[],
         )
         slot = f"candidate/{index}"
         try:
-            t = row["parent"] if "parent" in row else src.materialize(row)
+            if config["source"] == "history-chain":
+                if "parent" in row:
+                    t, partial = row["parent"], row["partial"]
+                else:
+                    record["proposal"] = row
+                    t, partial = history.materialize(row)
+                record.update(partial=partial, first=[])
+                need(report.visible_prompt(t["prompt"]), "unpublishable request")
+            else:
+                t = row["parent"] if "parent" in row else src.materialize(row)
             _verify_task(t)
             need(t["hashes"][0] not in starters, "duplicate starter")
             if config["source"] == "preview":
@@ -237,6 +294,9 @@ def verified(db, name, freeze, seen):
             continue
         t = raw["task"]
         _verify_task(t)
+        require(
+            ("chain" in t) == (freeze["config"]["source"] == "history-chain"), "chain source drift"
+        )
         require(t["revision"] == raw["revision"], "revision drift")
         if os.getenv("GITHUB_ACTIONS"):
             require(t["arm"] == "preview", "private publication")
@@ -375,6 +435,22 @@ def _draw(t, oracle, record, raw, seen, *, replay):
     return result
 
 
+def _interrupted(raw):
+    return raw.get("hold") == "sandbox unavailable or timed out" and len(raw["submission"]) < 2
+
+
+def _recovery(original, recovered):
+    """Copy complete results and retain the exact prefix of interrupted pairs."""
+    if not _interrupted(original):
+        require(recovered is None or recovered == original, "cannot replace a grade")
+        return original
+    prefix = original["submission"]
+    if recovered is None:
+        return dict(submission=list(prefix))
+    require(recovered["submission"][: len(prefix)] == prefix, "cannot replace a receipt")
+    return recovered
+
+
 def evaluate(db, name, freeze, tasks, seen, *, replay, recover=False):
     prefix = "recovery/" if recover else ""
     config = freeze["config"]
@@ -428,7 +504,12 @@ def evaluate(db, name, freeze, tasks, seen, *, replay, recover=False):
                 require(token not in responses, "reused model output")
                 responses.add(token)
         raw = store.get(db, name, prefix + "grade/" + slot) if replay else dict(submission=[])
-        draw = _draw(t, checks["oracle"], record, raw, seen, replay=replay)
+        existing = False
+        if recover and config["source"] == "history-chain":
+            original = store.get(db, name, "grade/" + slot)
+            existing = not _interrupted(original)
+            raw = _recovery(original, raw if replay else None)
+        draw = _draw(t, checks["oracle"], record, raw, seen, replay=replay or existing)
         if config.get("screen_private_state") and draw["status"] == "failed":
             issues = raw["submission"][0]["issues"]
             if src.requires_internals(t, issues, seeded=config.get("screen_seeded", False)) or any(
@@ -452,10 +533,24 @@ def evaluate(db, name, freeze, tasks, seen, *, replay, recover=False):
 
 
 def _outage(db, name, freeze, tasks, seen):
-    """Only a total infrastructure outage before any physical grade qualifies."""
+    """Check the original ledger before filling missing infrastructure receipts."""
     config = freeze["config"]
     require(config["attempts"] and tasks, "no attempts")
     evaluate(db, name, freeze, tasks, seen.copy(), replay=True)
+    if config["source"] == "history-chain":
+        missing = [
+            slot
+            for slot, _, _, _ in slots(config, tasks)
+            if _interrupted(store.get(db, name, "grade/" + slot))
+        ]
+        require(
+            missing
+            and all(
+                store.get(db, name, "attempt/" + s)["terminal"] == "submitted" for s in missing
+            ),
+            "cannot replace a grade",
+        )
+        return
     for slot, _, _, _ in slots(config, tasks):
         require(
             store.get(db, name, "attempt/" + slot)["terminal"] == "submitted"
@@ -489,7 +584,9 @@ def main(argv=None):
     parser.add_argument("stage", choices=("prepare", "solve", "grade", "replay", "bundle"))
     parser.add_argument("--root", type=Path, default=DEFAULT)
     parser.add_argument("--edition", default="pilot")
-    parser.add_argument("--source", choices=("preview", "h10"), default="preview")
+    parser.add_argument("--source", choices=("preview", "h10", "history-chain"), default="preview")
+    parser.add_argument("--chain-origin")
+    parser.add_argument("--issue-limit", type=int, default=0)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--attempts", type=int, default=0)
     parser.add_argument("--offset", type=int, default=0)

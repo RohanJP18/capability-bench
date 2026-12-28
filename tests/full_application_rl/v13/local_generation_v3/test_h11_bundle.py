@@ -41,3 +41,14 @@ def test_h10_never_leaves_local_checkout(tmp_path):
     with pytest.raises(Reject):
         bundle.publish(tmp_path, "sample", None, {"config": {"source": "h10"}}, [], {})
     assert not list(tmp_path.iterdir())
+
+
+def test_spdx_name_is_not_a_token_but_other_sequences_still_block():
+    from experiments.full_application_rl.v13.local_generation_v3 import Hold
+
+    name = b"Asterisk-linking-protocols-exception"
+    raw = name + b" " + name.lower()
+    assert bundle._safe(raw) == raw
+    for malformed in (name + b"x", raw + b" sk-" + b"X" * 35, b"prefixsk-" + b"y" * 20):
+        with pytest.raises(Hold):
+            bundle._safe(malformed)

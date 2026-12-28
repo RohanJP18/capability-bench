@@ -1,9 +1,25 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 
 from experiments.full_application_rl.v13.local_generation_v3 import Hold, Reject
 from tools import lg3_h11 as cli
+
+
+@pytest.fixture(autouse=True)
+def available_disk(monkeypatch):
+    # Unit tests use tiny fixtures. Exercise the production floor explicitly below.
+    monkeypatch.setattr(
+        cli, "shutil", SimpleNamespace(disk_usage=lambda root: SimpleNamespace(free=1 << 30))
+    )
+
+
+def test_low_disk_blocks_before_discovery(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli.shutil, "disk_usage", lambda root: SimpleNamespace(free=512 << 20))
+    monkeypatch.setattr(cli, "_rows", lambda *args: pytest.fail("must not scan"))
+    with pytest.raises(Hold, match="low disk"):
+        cli.main(["prepare", "--source", "history-chain", "--root", str(tmp_path)])
 
 
 def test_manual_cost_and_exposure_guards(tmp_path, monkeypatch):

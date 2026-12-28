@@ -1,8 +1,9 @@
-"""Public Actions artifacts for synthetic H11 diagnostic runs."""
+"""Public Actions artifacts for synthetic H11 and H12 diagnostic runs."""
 
 import html
 import json
 from copy import deepcopy
+from hashlib import sha256
 
 import pytest
 
@@ -352,3 +353,184 @@ def test_all_unscored_cost_is_preserved_without_a_solve_rate():
     assert data["overall"]["unscored_usage"]["cost_micros"] == data["overall"]["cost_micros"]
     assert data["tasks"][0]["stats"]["variance"] is None
     assert "0.0%" not in h11_report.markdown(data)
+
+
+def test_h11_snapshot_matches_pre_chain_replay():
+    raw = run(
+        task(*([draw("solved")] * 3 + [draw("failed")] * 3)),
+        task(draw("unscored"), number=2, arm="preview"),
+        attempts=6,
+    )
+    data = h11_report.public(raw)
+    # Fingerprint of the canonical JSON produced by H11 before chain support.
+    expected = "d33747c3ff56aab38efbfae9f89f9641a036e851e243df869f5b689e818a0d95"
+    assert sha256(encode(data)).hexdigest() == expected
+    assert h11_report.public(json.loads(encode(data))) == data
+    assert all("chain" not in row for row in data["tasks"])
+    assert "H12" not in h11_report.markdown(raw)
+
+
+def chain_task(*draws, signal="reopened", number=1):
+    row = task(*draws, arm="preview", number=number)
+    row["noop"].update(passed=5, failed=3)
+    row["chain"] = dict(
+        first=dict(pair(False), witness_nodes=["tests/test_private.py::test_hidden"]),
+        signal=signal,
+        changes=2,
+        late_failures=1,
+        early_fixed=2,
+        source="private",
+    )
+    return row
+
+
+@pytest.mark.parametrize(
+    ("signal", "description"),
+    [
+        ("reopened", "reopened issue"),
+        ("linked", "shared issue"),
+        ("regression", "regression"),
+        ("followup", "follow-up"),
+        ("shared_behavior", "shared behavior"),
+    ],
+)
+def test_chain_projection_keeps_only_public_counts_and_signal(signal, description):
+    raw = run(chain_task(draw("solved"), signal=signal), attempts=1)
+    original = deepcopy(raw)
+    data = h11_report.public(raw)
+    chain = data["tasks"][0]["chain"]
+    assert chain == dict(
+        first={k: v for k, v in pair(False).items() if k != "evidence"},
+        signal=signal,
+        changes=2,
+        late_failures=1,
+        early_fixed=2,
+    )
+    assert data["overall"]["attempts"] == data["overall"]["solved"] == 1
+    assert h11_report.public(json.loads(encode(data))) == data
+    md = h11_report.markdown(raw)
+    assert md == h11_report.markdown(data)
+    assert description in md
+    for marker in ("private", "witness_nodes", "test_hidden"):
+        assert marker not in md and marker not in encode(data).decode()
+    chain["first"]["passed"] = 0
+    assert raw == original
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"changes": 1},
+        {"changes": 2.0},
+        {"changes": 2**63},
+        {"late_failures": 0},
+        {"late_failures": True},
+        {"early_fixed": -1},
+        {"early_fixed": 0},
+        {"early_fixed": "private"},
+        {"signal": "reopened\n::error::private"},
+        {"signal": ["private"]},
+        {"first": None},
+        {"first": dict(pair(False), status="private")},
+        {"first": dict(pair(False), failed=False)},
+    ],
+)
+def test_invalid_chain_fails_closed_without_echo(change):
+    raw = run(chain_task())
+    raw["tasks"][0]["chain"].update(change)
+    for project in (h11_report.public, h11_report.markdown):
+        with pytest.raises(ValueError, match="^Invalid H11 report$"):
+            project(raw)
+
+
+def test_chain_if_present_must_be_a_complete_record():
+    row = chain_task()
+    fields = ("first", "signal", "changes", "late_failures", "early_fixed")
+    incomplete = [{k: v for k, v in row["chain"].items() if k != field} for field in fields]
+    for invalid in (None, [], "private", *incomplete):
+        with pytest.raises(ValueError, match="^Invalid H11 report$"):
+            h11_report.public(run(dict(row, chain=invalid)))
+
+
+def test_controls_compare_all_three_versions_in_order_using_the_same_tests():
+    raw = run(chain_task(signal="shared_behavior"), attempts=0, mode="controls")
+    md = h11_report.markdown(raw)
+    assert "H12" in md and "No agent attempts" in md
+    assert "| Untouched | Original fix | Final |" in md
+    assert "| Fail 5/8 | Fail 7/8 | Pass 8/8 |" in md
+    assert "same tests" in md
+    assert "2 changes" in md and "shared behavior" in md
+    assert "resolved 2 earlier failures" in md and "failed 1 later check." in md
+    assert "**Original fix** · Fail · 7 passed, 1 failed, 1 skipped · 1s" in md
+    assert "unexpected" not in md and "Difficulty" not in md
+
+
+def test_mixed_report_keeps_controls_specific_to_each_task():
+    row = chain_task(signal="followup", number=2)
+    row["chain"].update(first=dict(pair(False), passed=6, failed=2), early_fixed=1, late_failures=2)
+    md = h11_report.markdown(run(task(), row, attempts=0, mode="controls"))
+    assert "H11" in md and "H12" in md
+    assert "| Fail 7/8 | n/a | Pass 8/8 |" in md
+    assert "| Fail 5/8 | Fail 6/8 | Pass 8/8 |" in md
+    assert "resolved 1 earlier failure" in md and "failed 2 later checks." in md
+    assert md.count("**Original fix**") == 1
+    assert "follow-up" in md
+
+
+@pytest.mark.parametrize(
+    ("solves", "label"),
+    [
+        (0, "Fairness audit required"),
+        (1, "Very difficult"),
+        (2, "Difficult"),
+        (3, "Ideal for reward variance"),
+        (4, "Moderate"),
+        (5, "Easy"),
+        (6, "Easy"),
+    ],
+)
+def test_six_scored_attempts_show_pilot_difficulty_in_markdown_only(solves, label):
+    draws = [draw("solved")] * solves + [draw("failed")] * (6 - solves)
+    raw = run(chain_task(*draws), attempts=6)
+    raw["tasks"][0].update(difficulty="private", stats={"solved": 99})
+    data = h11_report.public(raw)
+    assert "difficulty" not in encode(data).decode()
+    md = h11_report.markdown(data)
+    assert "| Difficulty |" in md and "preliminary" in md.lower()
+    row = next(line for line in md.splitlines() if line.startswith("| 1. "))
+    assert f"| {solves}/6 " in row and f"| {label} |" in row
+    assert "private" not in md
+
+
+@pytest.mark.parametrize("attempts", range(6))
+def test_short_runs_cannot_establish_a_difficulty_label(attempts):
+    raw = run(chain_task(*[draw("failed")] * attempts), attempts=attempts)
+    md = h11_report.markdown(raw)
+    assert "Difficulty" not in md and "Fairness audit required" not in md
+
+
+def test_difficulty_uses_each_tasks_scored_attempts_even_in_a_mixed_report():
+    raw = run(
+        task(*[draw("solved")] * 6),
+        chain_task(*[draw("failed")] * 5, number=2),
+        chain_task(*[draw("failed")] * 5, draw("unscored"), number=3),
+        chain_task(*[draw("failed")] * 6, number=4),
+        attempts=6,
+    )
+    md = h11_report.markdown(raw)
+    rows = [line for line in md.splitlines() if "`owner/example.py`" in line]
+    assert [line.split("|")[-2].strip() for line in rows] == [
+        "Easy",
+        "n/a",
+        "n/a",
+        "Fairness audit required",
+    ]
+    assert "0 of 2" in md
+
+
+def test_six_attempts_with_one_unscored_do_not_trigger_difficulty_or_audit():
+    raw = run(chain_task(*[draw("failed")] * 5, draw("unscored")), attempts=6)
+    md = h11_report.markdown(raw)
+    assert "Difficulty" not in md and "Fairness audit required" not in md
+    assert "3 solves and 3 failures" not in md
+    assert "0/5 (0.0%)" in md and "Incomplete" in md

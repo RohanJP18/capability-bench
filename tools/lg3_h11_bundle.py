@@ -14,11 +14,16 @@ from tools import lg3_h11_sources as src
 
 
 def _safe(raw):
+    # The SPDX exception identifier contains the same three characters inside
+    # "Asterisk". Ignore only this complete name while scanning, preserving bytes.
+    scan = re.sub(
+        rb"(?i)(?<![a-z0-9_-])asterisk-linking-protocols-exception(?![a-z0-9_-])", b" ", raw
+    )
     need(
         not re.search(
             rb"(?:sk-[a-zA-Z0-9_-]{16,}|gh[pours]_[a-zA-Z0-9]{20,}|"
             rb"-----BEGIN [\w ]*PRIVATE KEY-----)",
-            raw,
+            scan,
         ),
         "suspicious export",
     )
@@ -62,7 +67,8 @@ def add(archive, number, task, attempts, license_text):
 
 def publish(root, name, db, freeze, tasks, public, *, recover=False):
     require(
-        freeze["config"]["source"] == "preview" and all(t["arm"] == "preview" for t, _ in tasks),
+        freeze["config"]["source"] in ("preview", "history-chain")
+        and all(t["arm"] == "preview" for t, _ in tasks),
         "private archives cannot be published",
     )
     folder = root / name

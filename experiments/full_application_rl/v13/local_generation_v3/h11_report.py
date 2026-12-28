@@ -1,10 +1,27 @@
-"""Allowlisted public H11 artifacts. Only the caller may select public preview inputs."""
+"""Allowlisted H11 and H12 reports. Only the caller may select public preview inputs."""
 
 import html
 import re
 import unicodedata
 
 _ARMS = ("preview", "filtered", "supported")
+_SIGNALS = {
+    "reopened": "reopened issue",
+    "linked": "shared issue",
+    "regression": "regression",
+    "followup": "follow-up",
+    "shared_behavior": "shared behavior",
+}
+# Indexed by solves in a complete six-attempt sample.
+_DIFFICULTY = (
+    "Fairness audit required",
+    "Very difficult",
+    "Difficult",
+    "Ideal for reward variance",
+    "Moderate",
+    "Easy",
+    "Easy",
+)
 _USAGE = ("elapsed_ns", "tokens", "cost_micros")
 _SLUG = r"[a-z][a-z0-9_-]{0,63}"
 _REPOSITORY = r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}"
@@ -66,6 +83,14 @@ def _pair(record):
     }
 
 
+def _chain(record):
+    counts = _metrics(record, "changes", "late_failures", "early_fixed")
+    _require(counts["changes"] >= 2 and counts["late_failures"] >= 1 and counts["early_fixed"] >= 1)
+    return dict(
+        first=_pair(record.get("first")), signal=_choice(record.get("signal"), _SIGNALS), **counts
+    )
+
+
 def _draw(record):
     metrics = _metrics(record, *_USAGE, "changed")
     grade = record.get("grade")
@@ -117,7 +142,7 @@ def _task(record, attempts):
         if stats["scored"] == attempts >= 2
         else None
     )
-    return dict(
+    task = dict(
         id=identity,
         origin=_text(record.get("origin"), _REPOSITORY),
         arm=_choice(record.get("arm"), _ARMS),
@@ -127,6 +152,10 @@ def _task(record, attempts):
         draws=draws,
         stats=stats,
     )
+    # H11 replay checks exact equality with its stored public snapshot.
+    if "chain" in record:
+        task["chain"] = _chain(record["chain"])
+    return task
 
 
 def _rollup(tasks):
@@ -233,45 +262,60 @@ def _control(pair, expected):
     return f"{label} {pair['passed']}/{pair['total'] - pair['skipped']}"
 
 
-def _table(tasks, attempts):
+def _table(tasks, attempts, chains):
     variance = any(t["stats"]["variance"] for t in tasks)
+    complete_six = sum(t["stats"]["scored"] == 6 for t in tasks)
+    if chains:
+        explanation = (
+            "For each task, the same tests run on the untouched starter, the original fix "
+            "(when available) and the final version. Only the final version should pass."
+        )
+        columns = ["Task", "Arm", "Untouched", "Original fix", "Final"]
+    else:
+        explanation = "Expect Oracle **Pass** and No-op **Fail**."
+        columns = ["Task", "Arm", "Oracle", "No-op"]
     lines = [
         "### Task results",
         "",
-        "Expect Oracle **Pass** and No-op **Fail**. Counts show passed / executed. "
-        "Skips are listed below.",
+        explanation + " Counts show passed / executed. Skips are listed below.",
         "",
     ]
-    columns = ["Task", "Arm", "Oracle", "No-op"]
     if attempts:
         columns += ["Solved / scored", "Unscored"]
         if variance:
             columns += ["p(1-p)"]
+        if complete_six:
+            columns += ["Difficulty"]
     lines += ["| " + " | ".join(columns) + " |", "|:--" * len(columns) + "|"]
     for i, task in enumerate(tasks, 1):
-        row = [
-            f"{i}. `{task['origin']}`",
-            task["arm"],
-            _control(task["oracle"], "pass"),
-            _control(task["noop"], "fail"),
-        ]
+        row = [f"{i}. `{task['origin']}`", task["arm"]]
+        oracle = _control(task["oracle"], "pass")
+        noop = _control(task["noop"], "fail")
+        if chains:
+            first = _control(task["chain"]["first"], "fail") if "chain" in task else "n/a"
+            row += [noop, first, oracle]
+        else:
+            row += [oracle, noop]
         stats = task["stats"]
         if attempts:
             row += [_rate(stats), str(stats["unscored"])]
             if variance:
                 value = stats["variance"]
                 row.append(f"{value['numerator'] / value['denominator']:.3f}" if value else "n/a")
+            if complete_six:
+                row.append(_DIFFICULTY[stats["solved"]] if stats["scored"] == 6 else "n/a")
         lines.append("| " + " | ".join(row) + " |")
     lines.append("")
     if attempts:
         note = "Small samples. Solve rates describe these attempts only."
         if variance:
             note += " Empirical population variance requires every planned draw to be scored."
-        if attempts == 6:
+        if complete_six:
             even = sum(t["stats"]["solved"] == t["stats"]["failed"] == 3 for t in tasks)
             lines += [
-                f"**{even} of {len(tasks)}** selected tasks recorded 3 solves and 3 failures "
-                "in six attempts. This split alone cannot establish difficulty.",
+                f"Among tasks with six scored attempts, **{even} of {complete_six}** recorded "
+                "3 solves and 3 failures. Difficulty labels are preliminary. "
+                "Check that failures reflect requirements in the public request.",
                 "",
             ]
         lines += [note, ""]
@@ -305,8 +349,23 @@ def _details(task, number, attempts, single):
         _prompt(task["prompt"]),
         "",
     ]
-    for name, key in (("Oracle", "oracle"), ("No-op", "noop")):
-        pair = task[key]
+    if "chain" in task:
+        chain = task["chain"]
+        early, late = chain["early_fixed"], chain["late_failures"]
+        lines += [
+            f"**{chain['changes']} changes** · {_SIGNALS[chain['signal']]}. "
+            f"The original fix resolved {early} earlier failure{'s' if early != 1 else ''} "
+            f"but failed {late} later check{'s' if late != 1 else ''}.",
+            "",
+        ]
+        controls = (
+            ("Untouched", task["noop"]),
+            ("Original fix", chain["first"]),
+            ("Final", task["oracle"]),
+        )
+    else:
+        controls = (("Oracle", task["oracle"]), ("No-op", task["noop"]))
+    for name, pair in controls:
         lines.append(
             f"- **{name}** · {pair['status'].title()} · {pair['passed']:,} passed, "
             f"{pair['failed']:,} failed, {pair['skipped']:,} skipped · "
@@ -335,9 +394,11 @@ def markdown(run: dict) -> str:
     """Render the same projection in a GitHub Actions step summary."""
     data = public(run)
     tasks, attempts = data["tasks"], data["attempts"]
+    chains = sum("chain" in task for task in tasks)
+    edition = "H11" if not chains else "H12" if chains == len(tasks) else "H11 + H12"
     mode = "API" if data["mode"] == "api" else data["mode"].title()
     lines = [
-        f"## H11 · {mode} diagnostic",
+        f"## {edition} · {mode} diagnostic",
         "",
         f"**Tasks selected** {len(tasks)} of {data['count']} · {data['scanned']:,} scanned · "
         f"{sum(data['rejected'].values()):,} rejected",
@@ -359,7 +420,7 @@ def markdown(run: dict) -> str:
         lines.append("No tasks selected.")
     else:
         lines += _overview(data)
-        lines += _table(tasks, attempts)
+        lines += _table(tasks, attempts, chains)
         lines += ["### Requests and attempts", ""]
         for i, task in enumerate(tasks, 1):
             lines += _details(task, i, attempts, len(tasks) == 1)

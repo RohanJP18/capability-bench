@@ -647,6 +647,59 @@ See [the specification and plan](../../specs/010-h-difficulty/plan.md). Paths wi
 | `tests/full_application_rl/v13/test_pipeline.py` | Resolve only the temporary proof fixture root and test rejection of linked children. |
 | `specs/010-h-difficulty/remaining-files.md` | Protocol, links to aggregate evidence and exact solver requests for the additional diagnostics. |
 
+## V13 H7 historical generation and calibration
+
+[Spec Kit feature 011](../../specs/011-h-multistage/spec.md) contains the [runbook](../../specs/011-h-multistage/quickstart.md) and [evidence ledger](../../specs/011-h-multistage/results.md). The implementation root is `experiments/full_application_rl/v13/local_generation_v3/`. Operator commands are in `tools/`. Corresponding tests use the suffix of each module in `tests/full_application_rl/v13/local_generation_v3/test_h7_*.py`.
+
+| Modules | Operator scripts | Responsibility |
+| --- | --- | --- |
+| `h7_discovery.py` | `lg3_h7.py`, `lg3_h7_recovery.py` | Historical stream reconciliation, bounded relationships, absent mirror recovery and exclusions |
+| `h7_interactions.py` | `lg3_h7_interactions.py`, `lg3_h7_runtime.py` | Cross-module nomination, exact spans, cumulative native test diagnostics and pinned guest dependency checks |
+| `h7_feature.py`, `h7_series.py` | `lg3_h7_feature.py`, `lg3_h7_series.py` | Materialization, stage controls, selected native tests and proof verification |
+| `h7_projection.py`, `h7_calendar.py`, `h7_dependencies.py`, `h7_extension.py` | `lg3_h7_projection.py`, `lg3_h7_extension.py` | Single-module histories and reviewed INI, timezone, dependency and assertion requirements |
+| `h7_construction.py`, `h7_protocol.py`, `h7_ranges.py` | `lg3_h7_construction.py`, `lg3_h7_protocol.py`, `lg3_h7_ranges.py` | Separately controlled class construction, protocol state and version range development features |
+| `h7_performance.py`, `h7_joint.py`, `h7_cost_audit.py` | `lg3_h7_performance.py`, `lg3_h7_joint.py` | RRCache and LFU controls, CPU measurements, matched semantic coverage and raw evidence binding |
+| `h7_sources.py`, `h7_sources.json`, `h7_extra.py`, `h7_extra2.py` | `lg3_h7_sources.py`, `lg3_h7_extra.py`, `lg3_h7_extra2.py` | Pinned newcomers, native witnesses, asynchronous, pathfinding and document behaviors |
+| `h7_horizon.py` | `lg3_h7_horizon.py` | Verified omission links, stage grouping, public previews, matched depth comparison and first-failure diagnostics |
+| `h7_trials.py`, `h7_panel.py` | `lg3_h7_trials.py`, `lg3_h7_panel.py` | Isolated solver processes, private receipt chains, matched comparisons, primary and comparison schedules, restart audit and verified checkpoint |
+
+`results/full-application-rl/v13/local-generation-v3/h-v7/` is private local storage. The development roster has no production allocation authority. Access to private history and control databases is required for evidence replay.
+
+## V13 H8 automatic feature discovery
+
+[Spec Kit 012](../../specs/012-h-feature-discovery/spec.md) records the approved experiment. [Observed results](../../specs/012-h-feature-discovery/results.md) separate real guest evidence from protocol tests. The following Python modules live in `experiments/full_application_rl/v13/local_generation_v3/` and have matching `test_h8_*.py` modules in the V13 test directory.
+
+| Module or command | What it does |
+|---|---|
+| `h8_sources.py` | Checks pinned source trees, lineage, exposure, license, package projections, exact version metadata and repeated inventories. |
+| `h8_store.py` | Owns the SQLite ledger, single writer, byte budget, immutable reservations, content-addressed artifacts and recovery. |
+| `tools/lg3_h8_guest.py` | Prepares hash-pinned pure Python dependencies for the offline V12 guest. Collects project tests, lifecycle traces, public doctests, failures and assertion locations. |
+| `h8_trace.py`, `h8_discovery.py` | Index observed calls and lines, collapse duplicate paths, bound neighborhoods and require repeated dependency omissions for protected behavior credit. |
+| `h8_extract.py` | Protects startup paths, removes reversible bodies including deferred synchronous generators or guarded branches, discovers documented groups and checks the target and retained inventory. |
+| `h8_contract.py`, `h8_controls.py` | Link public requirements to observed tests. Check independent alternatives, typed wrong solutions, joint behavior and fresh control receipts. Evidence-backed ranking is currently limited to whole-feature development candidates. |
+| `h8_milestones.py`, `h8_cost.py` | Validate stage dependencies, reconstruct cumulative reference checks and validate stable timing receipts. The historical timing command is diagnostic. Neither module independently promotes a scored task. |
+| `h8_select.py`, `h8_trials.py` | Score requirements, cluster related behaviors, check quotas, match development pairs, validate draw ledgers, compute decisions and replay. These pure functions require a valid authenticated workload. |
+| `tools/lg3_h8.py`, `test_h8_cli.py` | Run and test the development path, bind the worker and builder identities, separate public inspection from the private ledger, apply prior exposure checks before pilot matching and report shortfalls. |
+
+The private root is `results/full-application-rl/v13/local-generation-v3/h-v8/`. Keep intake, guest traces, SQLite files, grader inputs, solver artifacts and run configuration local. No H8 task has production selection authority.
+
+## V13 H9 feature pilot
+
+[Spec Kit 013](../../specs/013-h-feature-pilot/spec.md) defines a development experiment separate from H8. [Results](../../specs/013-h-feature-pilot/results.md) distinguish code coverage from the live trial. The local command is `tools.lg3_h9`.
+
+- Under `experiments/full_application_rl/v13/local_generation_v3/`, `h9_history.py` reads pinned first-parent changes, `h9_tasks.py` reconstructs the versions and separates public obligations from private checks, and `h9_controls.py` builds and verifies partial solutions and shortcuts.
+- `h9_select.py` rejects overlaps and enforces family and challenge limits. `h9_trials.py` schedules, grades and replays the three attempts per task.
+- `tools/lg3_h9_guest.py` isolates Docker checks and public solver workspaces. `tools/lg3_h9.py` owns the CLI, evidence ledger, reviews and dispatch. Private editions live under the ignored `results/full-application-rl/v13/local-generation-v3/h-v9/` directory.
+- The seven matching `test_h9_*.py` files under `tests/full_application_rl/v13/local_generation_v3/` include synthetic campaigns and opt-in Docker checks. See the [runbook](../../specs/013-h-feature-pilot/quickstart.md).
+
+### H10 generated checks | 2026-12-27
+
+[Spec Kit 014](../../specs/014-h-generated-checks/spec.md) adds a development-only CLI. The [plan](../../specs/014-h-generated-checks/plan.md) maps interfaces and bounds. The [runbook](../../specs/014-h-generated-checks/quickstart.md) covers the excluded preview and offline replay.
+
+- `tools/lg3_h10_sources.py` reads pinned H9 discovery and captures public references. `tools/lg3_h10_author.py` proposes standard collection behavior locally. `tools/lg3_h10.py` binds editions, runs construction, restricts previews to rehearsals and connects qualification and trials to H9.
+- Under `experiments/full_application_rl/v13/local_generation_v3/`, `h10_requests.py` checks links, `h10_intent.py` extracts evidence, `h10_examples.py` varies examples and `h10_contracts.py` composes typed operations. `h10_checks.py` compiles and checks private cases. `h10_proof.py` constructs controlled partial fixes and `h10_validation.py` verifies grades and builds the task.
+- The ten matching `test_h10_*.py` files live in `tests/full_application_rl/v13/local_generation_v3/`. Retain the private archive and edition databases under the ignored `results/full-application-rl/v13/local-generation-v3/h-v10/` directory.
+
 ### H11 empirical diagnostics | 2026-12-27
 
 [Spec Kit 015](../../specs/015-h-empirical-actions/spec.md) adds a manual development experiment and keeps the protected confirmation study separate.
@@ -654,3 +707,8 @@ See [the specification and plan](../../specs/010-h-difficulty/plan.md). Paths wi
 - `tools/lg3_h11.py` coordinates prepare, solve, grade, replay and bundle. The adjacent `lg3_h11_sources.py` reconstructs eligible source changes and public requests, `lg3_h11_agent.py` edits only a production projection, `lg3_h11_grade.py` runs native tests in V12 and `lg3_h11_bundle.py` exports exposed starters and submitted edits.
 - Under `experiments/full_application_rl/v13/local_generation_v3/`, `h11_store.py` owns the SQLite evidence and budget, while `h11_report.py` computes denominators and renders allowlisted reports. Eight matching test files cover those components and the workflow.
 - `.github/workflows/generate-h-tasks.yml` adds manual mode `h11`. The private database lives in the ignored `results/full-application-rl/v13/local-generation-v3/h-v11/` directory. The [runbook](../../specs/015-h-empirical-actions/quickstart.md) describes the only preview artifacts intended for distribution.
+### H12 history-based selection
+
+- `tools/lg3_h12.py` ranks pinned changes and reconstructs starter, historical partial fix, reference and native suite. `tools/lg3_h12_links.py` optionally resolves public issues and close/reopen events locally.
+- `experiments/full_application_rl/v13/local_generation_v3/h12_proof.py` checks matching inventories and attributable resolved and remaining failures. H11 CLI, report, bundle and the manual workflow support history-chain. H11 keeps its single-change default.
+- `specs/016-h-history-chains/` contains the protocol, commands and empirical outcomes. H12 evidence is stored in the same private h-v11 ledger to retain cumulative cost accounting.

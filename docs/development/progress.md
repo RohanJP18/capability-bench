@@ -681,6 +681,36 @@ A default macOS temporary path exposed a fixture problem. Tests now resolve thei
 
 The separate agent checks solved attrs on all five attempts in a median of 68.48 seconds and SQLAlchemy on all five in a median of 141.98 seconds. Every pair of grades agreed. These results provide no new confirmation or efficiency failure. T010 remains open.
 
+## 2026-12-26 | H7 historical task generator
+
+[Spec Kit 011](../../specs/011-h-multistage/spec.md) covers S1, S2A, S2B, S3, S4 and S5. All three generator methods are wired through a separate V13 development study. The two source pools reconciled at 10,376 rebuilt historical candidates. A reviewed group of 22 verified designs yielded 20 primary representatives across 14 project origins under the two-per-family cap. The redesigned smoke harness yielded eight successes and two semantic failures across ten attempts, with 42 grades. Those development observations remain separate from the 100 primary and 100 comparison slots.
+
+[Measured results](../../specs/011-h-multistage/results.md) include the exact frozen panel, known exposure, original regression failures and targeted green reruns. H7 passed 211 focused tests with archived controls enabled. The independent held-out and full production gates remain open. Do not count an unresolved calibration row, an old pilot observation or a source candidate as an accepted release task.
+
+## 2026-12-26 | H7 calibration closed without qualification
+
+The [final development evidence](../../specs/011-h-multistage/results.md) covers all 200 planned attempts. Primary outcomes were 96 solved and four interrupted, with 120.78 seconds median active time on the 96 scored observations. Comparisons were 98 solved and two semantic failures. All 393 completed stages and 786 independent grades replayed identically. Staging added a median 48.35 seconds across 91 matched B/C observations. All 91 scored staged primary attempts passed every stage.
+
+One separately verified version-range task took 665.87 seconds and succeeded. The first ambiguous edition is withdrawn. The repeatable selection tool can group verified consecutive milestones, measure dependency links from omission controls and report supply shortfalls. The depth comparison passed in both configurations and has a timing confound. Expanded V13 verification passed 2,055 tests with 47 legacy skips. All 61 H7 Python files passed Ruff. The original 20 met the stated sample diversity requirement. Difficulty failed. No project in the current 25-design development inventory remains eligible for unseen-family confirmation.
+
+## 2026-12-26 | H8 feature discovery
+
+[Spec Kit 012](../../specs/012-h-feature-discovery/spec.md) and its [evidence ledger summary](../../specs/012-h-feature-discovery/results.md) cover automatic generation from working source snapshots. A repeatable development run produced four verified tasks in four projects with 94 fresh controls. A separate five-operation variant scored seven. Reference reconstruction passed 233, 679 and 682 checks across three cumulative steps twice. A second verifier experiment isolated fallback behavior in w3lib. Both observations used previously exposed features.
+
+The latest screened search produced the same six drafts from 1,424 seed nominations in two output directories. Comparing earlier exposures left zero fresh lineages. The current documented route has only 37 possible combining functions among 60 readable development projects. It cannot supply 40 independent calibration whole features. No timing-qualified pilot pair or scored difficulty estimate exists. The 12 reserved families remain closed. The full V13 run passed 2,447 with 52 skips. The final focused H8 run passed all 405 tests.
+
+### H9 feature pilot | 2026-12-27
+
+**INCOMPLETE.** The [013 pilot](../../specs/013-h-feature-pilot/results.md) has local discovery, construction, partial-fix checks, quota selection, isolated scheduling and replay. The two discovery runs agreed. A separate replay through construction matched with zero dispatches. Of 82 registered development origins, 76 could be examined. From 13,977 changes, 712 structural leads became 542 after excluding prior exposure. Of these, 23 failed source checks and 513 lacked three supported, documented observations or an interaction. Only 26 of 4,369 newly named test functions mapped to a documented behavior. Six changes in four projects reached Docker. All failed the baseline or test inventory requirements. Five also lacked a usable partial-fix plan in a separate diagnostic.
+
+No eligible starters, independent builds or real agent attempts. The target of ten verified difficult tasks across at least five independent projects remains open. The focused suite passed 368 tests including Docker. The V13 regression passed 2,804 with 63 skips before the final eight test additions. The separate H8 CLI run passed 32. No change to H8, production, protected sources or trial time limits.
+
+### H10 generated checks | 2026-12-27
+
+**INCOMPLETE.** [Spec Kit 014](../../specs/014-h-generated-checks/spec.md) now generates private checks from public evidence. The excluded rehearsal and one additional more-itertools change passed construction. Both partial solutions failed the same two combined assertions in each task. The 541 development changes yielded eight plans across five families and six independent features. One passed construction. None qualified. Zero of 30 agent attempts ran. Neither difficulty nor scale is established.
+
+[Results and losses](../../specs/014-h-generated-checks/results.md) include 60 distinct Docker executions, two exact construction replays without dispatch and a separate filter diagnostic. All 256 final H10 tests passed. The broader local generation v3 run passed 1,619 tests before the final additions and the 16 opt-in skips passed separately. No change to the live time limit, historical producers or production pipeline.
+
 ### H11 empirical diagnostic | 2026-12-27
 
 [Spec 015](../../specs/015-h-empirical-actions/spec.md) added native double grading, a restricted real-agent editor, a shared local cost ledger and a manual Actions mode. [Measured results](../../specs/015-h-empirical-actions/results.md) cover 72 slots, 45 submissions, 6 transport interruptions and 21 unstarted slots. The cumulative cost bound is $16.652804. All five complete groups showed zero within-task variance. Six groups were incomplete. Correcting the public Click request changed 0/6 to 6/6 with the same code and tests. Callback and seeded-sampling checks were unsuitable for difficulty claims.
@@ -688,3 +718,6 @@ The separate agent checks solved attrs on all five attempts in a median of 68.48
 The local public examples replay and package correctly. Hosted verification, difficult-task generation at scale and H9 confirmation remain open. No key upload or public release.
 
 H11 postflight passed all 256 focused tests including real Docker and local source checks. The broader sweep passed 1,880 tests with 18 historical skips. The H5 timing benchmark passed separately. See the [verification record](../../specs/015-h-empirical-actions/results.md#verification-record) for the earlier storage interruption and concurrent timing failure.
+### H12 developer follow-up | 2026-12-27
+
+[Spec 016](../../specs/016-h-history-chains/spec.md) connects ranked real change pairs to H11 controls, six-attempt calibration and a manual workflow option. The [pilot](../../specs/016-h-history-chains/results.md) had 24/24 solves on four usable tasks across three repositories. One earlier under-specified Click prompt produced 3/6. Its corrected version scored 6/6. Difficulty remains unproven.
