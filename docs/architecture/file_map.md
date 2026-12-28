@@ -646,3 +646,11 @@ See [the specification and plan](../../specs/010-h-difficulty/plan.md). Paths wi
 | `tests/full_application_rl/v13/local_generation_v3/test_h6_attrs.py`, `test_h6_sqlalchemy.py` | Cover independent changes, projection, collection, control and job integrity. |
 | `tests/full_application_rl/v13/test_pipeline.py` | Resolve only the temporary proof fixture root and test rejection of linked children. |
 | `specs/010-h-difficulty/remaining-files.md` | Protocol, links to aggregate evidence and exact solver requests for the additional diagnostics. |
+
+### H11 empirical diagnostics | 2026-12-27
+
+[Spec Kit 015](../../specs/015-h-empirical-actions/spec.md) adds a manual development experiment and keeps the protected confirmation study separate.
+
+- `tools/lg3_h11.py` coordinates prepare, solve, grade, replay and bundle. The adjacent `lg3_h11_sources.py` reconstructs eligible source changes and public requests, `lg3_h11_agent.py` edits only a production projection, `lg3_h11_grade.py` runs native tests in V12 and `lg3_h11_bundle.py` exports exposed starters and submitted edits.
+- Under `experiments/full_application_rl/v13/local_generation_v3/`, `h11_store.py` owns the SQLite evidence and budget, while `h11_report.py` computes denominators and renders allowlisted reports. Eight matching test files cover those components and the workflow.
+- `.github/workflows/generate-h-tasks.yml` adds manual mode `h11`. The private database lives in the ignored `results/full-application-rl/v13/local-generation-v3/h-v11/` directory. The [runbook](../../specs/015-h-empirical-actions/quickstart.md) describes the only preview artifacts intended for distribution.

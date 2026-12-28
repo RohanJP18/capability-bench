@@ -680,3 +680,11 @@ Both [shared-only repairs](../../specs/010-h-difficulty/contract-probes.md) rece
 A default macOS temporary path exposed a fixture problem. Tests now resolve their temporary root explicitly, and the proof-path checker continues to reject linked children. The [verification notes](../../specs/010-h-difficulty/remaining-files.md#software-verification) record the full-suite capacity failures and separate reruns.
 
 The separate agent checks solved attrs on all five attempts in a median of 68.48 seconds and SQLAlchemy on all five in a median of 141.98 seconds. Every pair of grades agreed. These results provide no new confirmation or efficiency failure. T010 remains open.
+
+### H11 empirical diagnostic | 2026-12-27
+
+[Spec 015](../../specs/015-h-empirical-actions/spec.md) added native double grading, a restricted real-agent editor, a shared local cost ledger and a manual Actions mode. [Measured results](../../specs/015-h-empirical-actions/results.md) cover 72 slots, 45 submissions, 6 transport interruptions and 21 unstarted slots. The cumulative cost bound is $16.652804. All five complete groups showed zero within-task variance. Six groups were incomplete. Correcting the public Click request changed 0/6 to 6/6 with the same code and tests. Callback and seeded-sampling checks were unsuitable for difficulty claims.
+
+The local public examples replay and package correctly. Hosted verification, difficult-task generation at scale and H9 confirmation remain open. No key upload or public release.
+
+H11 postflight passed all 256 focused tests including real Docker and local source checks. The broader sweep passed 1,880 tests with 18 historical skips. The H5 timing benchmark passed separately. See the [verification record](../../specs/015-h-empirical-actions/results.md#verification-record) for the earlier storage interruption and concurrent timing failure.
