@@ -1,0 +1,38 @@
+[
+  {
+    "origin": "omnilib/aiosqlite",
+    "category": "stateful_async",
+    "revision": "9b127cecc7de843bf4f343b6da63b641866533fb",
+    "license": "LICENSE",
+    "license_spdx": "MIT",
+    "license_sha256": "ab0c171dc3ef8bf325a84bb77d855421f2611335ddf6e08816b2922c4edc0f76",
+    "roots": [
+      "aiosqlite"
+    ],
+    "motivation": "Async SQLite connection and cursor lifecycle across awaited operations."
+  },
+  {
+    "origin": "msiemens/tinydb",
+    "category": "data",
+    "revision": "378f4af53c4f02fa70228fc21e2658fc2ec7c2db",
+    "license": "LICENSE",
+    "license_spdx": "MIT",
+    "license_sha256": "b0e2a2d39271e3d96b717d7be8235ac413d74797bf7f742f0801cfaad6c8c912",
+    "roots": [
+      "tinydb"
+    ],
+    "motivation": "Document updates, query evaluation and persistence in a lightweight store."
+  },
+  {
+    "origin": "brean/python-pathfinding",
+    "category": "optimization",
+    "revision": "e271d46f53b39081b5ee33036f875c42f07d5f52",
+    "license": "LICENSE",
+    "license_spdx": "MIT",
+    "license_sha256": "ccd8040251229c588c24263bb5d095a21f391c9cc8adca619f7cb246af9a4f2f",
+    "roots": [
+      "pathfinding"
+    ],
+    "motivation": "Search algorithms on weighted graphs and grids."
+  }
+]
