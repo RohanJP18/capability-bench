@@ -721,3 +721,11 @@ H11 postflight passed all 256 focused tests including real Docker and local sour
 ### H12 developer follow-up | 2026-12-27
 
 [Spec 016](../../specs/016-h-history-chains/spec.md) connects ranked real change pairs to H11 controls, six-attempt calibration and a manual workflow option. The [pilot](../../specs/016-h-history-chains/results.md) had 24/24 solves on four usable tasks across three repositories. One earlier under-specified Click prompt produced 3/6. Its corrected version scored 6/6. Difficulty remains unproven.
+
+### H13 grading reliability | 2026-12-28
+
+[Spec 017](../../specs/017-h-grading-reliability/spec.md) is implemented. H11 and H12 present raw diagnostic results. A separate H13 review verifies disclosure, the independent solution, targeted wrong versions and exact failure attribution. [Verification](../../specs/017-h-grading-reliability/results.md) withheld all 21 unsupported raw failures across five documented incidents, preserved 13 interrupted grades and checked three independent implementations and five defects twice each. The three reviewed tasks accounted for 13 previous agent solves. No new paid model calls. All 483 focused tests passed with private and Docker checks enabled. The overlapping broader regression passed 2,098 tests with 18 historical opt-in skips.
+
+### H14 dependent history | 2026-12-28
+
+[Spec 018](../../specs/018-h-dependent-history/spec.md) implements the five-stage runner, matched arm, qualification and score replay. The focused suite passed 495 tests. Five physical fixture stages proved continuity and four dependency omissions. Removing one fix from the historical cron task proved it had independent requirements. Ten real candidates entered preparation and none qualified. Mean binary variance is still unmeasured. See the [verification](../../specs/018-h-dependent-history/results.md).

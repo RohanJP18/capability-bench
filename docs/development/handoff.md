@@ -2291,3 +2291,15 @@ The pilot's paid protocol ended at $16.652804 in combined cost and holds. No fur
 ### H12 checkpoint | 2026-12-27
 
 Read [H12 results](../../specs/016-h-history-chains/results.md) and [run instructions](../../specs/016-h-history-chains/quickstart.md). Use the original h-v11 SQLite ledger with the recorded hosted debit. Cumulative exposure was $21.758642. Docker Desktop was stopped after grading under disk pressure. Restore capacity before a new batch. Preserve original and recovery results. The developer follow-up signal produced valid early failures but all corrected tasks were solved. Do not qualify the underspecified 3/6 as difficult.
+
+### H13 phase 1 checkpoint | 2026-12-28
+
+Use the [operator guide](../../specs/017-h-grading-reliability/quickstart.md) before interpreting any H11 or H12 result. The raw job can diagnose misses. Only a pinned H13 review can issue scores. `audit` requires no Docker or API. `check` runs the additional controls in the existing sandbox. `score` validates those pairs and the original ledger offline. A missing or disputed rule invalidates the entire group.
+
+The [review](../../specs/017-h-grading-reliability/results.md) caught five known request or verifier defects. Three separate blind solvers passed and five deliberately wrong variants failed as expected. The original paid ledger is unchanged. The 13 archived attempts for the three approved tasks all passed. No new difficult-task claim follows. Maintain the private evidence and a separately trusted digest for future use. H14, paid work and publication are outside this checkpoint.
+
+### H14 checkpoint | 2026-12-28
+
+For continuation on another machine, start with the [H14 PC handoff](../../specs/018-h-dependent-history/HANDOFF.md). It covers the later Cachetools and Packaging proofs, the interrupted agent study, and the private evidence needed to resume.
+
+The runner and score controls are tested. Real candidate supply blocks the pilot. The bounded ranked search and compact-history search did not produce a task eligible for independent review. Preserve all candidate failures and avoid reporting a collection error as a model miss. The [operator guide](../../specs/018-h-dependent-history/quickstart.md) documents generation, preparation, review, freeze and replay. No new model calls. The shared ledger has $3.241358 available under the existing ceiling.

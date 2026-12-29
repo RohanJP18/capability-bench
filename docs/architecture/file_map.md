@@ -712,3 +712,17 @@ The private root is `results/full-application-rl/v13/local-generation-v3/h-v8/`.
 - `tools/lg3_h12.py` ranks pinned changes and reconstructs starter, historical partial fix, reference and native suite. `tools/lg3_h12_links.py` optionally resolves public issues and close/reopen events locally.
 - `experiments/full_application_rl/v13/local_generation_v3/h12_proof.py` checks matching inventories and attributable resolved and remaining failures. H11 CLI, report, bundle and the manual workflow support history-chain. H11 keeps its single-change default.
 - `specs/016-h-history-chains/` contains the protocol, commands and empirical outcomes. H12 evidence is stored in the same private h-v11 ledger to retain cumulative cost accounting.
+
+### H13 grading reliability | 2026-12-28
+
+- [Spec 017](../../specs/017-h-grading-reliability/spec.md), [operator guide](../../specs/017-h-grading-reliability/quickstart.md) and [verification](../../specs/017-h-grading-reliability/results.md) define the phase 1 score boundary.
+- `tools/lg3_h11.py` and `tools/lg3_h11_sources.py` screen disclosures before dispatch. `experiments/full_application_rl/v13/local_generation_v3/h11_report.py` renders raw diagnostics without difficulty labels.
+- `tools/lg3_h13.py` exports the blind input, inspects priors, checks new controls and replays immutable evidence. `experiments/full_application_rl/v13/local_generation_v3/h13_review.py` binds clauses to exact failure sites and decides rewards.
+- `tests/full_application_rl/v13/local_generation_v3/test_h13_*.py` cover review, control rejection, privacy, historical incidents and replay. The manual workflow runs offline policy tests. Private inputs and the separate control database stay outside Git.
+
+### H14 dependent history | 2026-12-28
+
+- `tools/lg3_h14.py` mines five-stage sequences and replays their sandbox qualification receipts.
+- `tools/lg3_h14_run.py` exports one blind stage at a time, pins the H13 review, and runs matched campaigns in the shared H11 cost ledger.
+- `experiments/full_application_rl/v13/local_generation_v3/h14.py` defines the workspace transition, budget allocation, dependency test and variance calculation.
+- `specs/018-h-dependent-history/` describes the protocol and actual calibration status. H14 input and evidence are local private artifacts.

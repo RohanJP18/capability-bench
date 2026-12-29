@@ -489,16 +489,16 @@ def test_mixed_report_keeps_controls_specific_to_each_task():
         (6, "Easy"),
     ],
 )
-def test_six_scored_attempts_show_pilot_difficulty_in_markdown_only(solves, label):
+def test_six_raw_attempts_never_imply_difficulty(solves, label):
     draws = [draw("solved")] * solves + [draw("failed")] * (6 - solves)
     raw = run(chain_task(*draws), attempts=6)
     raw["tasks"][0].update(difficulty="private", stats={"solved": 99})
     data = h11_report.public(raw)
     assert "difficulty" not in encode(data).decode()
     md = h11_report.markdown(data)
-    assert "| Difficulty |" in md and "preliminary" in md.lower()
+    assert "| Difficulty |" not in md and "H13 review" in md
     row = next(line for line in md.splitlines() if line.startswith("| 1. "))
-    assert f"| {solves}/6 " in row and f"| {label} |" in row
+    assert f"| {solves}/6 " in row and f"| {label} |" not in row
     assert "private" not in md
 
 
@@ -509,7 +509,7 @@ def test_short_runs_cannot_establish_a_difficulty_label(attempts):
     assert "Difficulty" not in md and "Fairness audit required" not in md
 
 
-def test_difficulty_uses_each_tasks_scored_attempts_even_in_a_mixed_report():
+def test_mixed_report_keeps_raw_counts_without_difficulty_claims():
     raw = run(
         task(*[draw("solved")] * 6),
         chain_task(*[draw("failed")] * 5, number=2),
@@ -519,13 +519,9 @@ def test_difficulty_uses_each_tasks_scored_attempts_even_in_a_mixed_report():
     )
     md = h11_report.markdown(raw)
     rows = [line for line in md.splitlines() if "`owner/example.py`" in line]
-    assert [line.split("|")[-2].strip() for line in rows] == [
-        "Easy",
-        "n/a",
-        "n/a",
-        "Fairness audit required",
-    ]
-    assert "0 of 2" in md
+    assert len(rows) == 4
+    assert [row.split("|")[-2].strip() for row in rows] == ["0.000", "n/a", "n/a", "0.000"]
+    assert "| Difficulty |" not in md
 
 
 def test_six_attempts_with_one_unscored_do_not_trigger_difficulty_or_audit():

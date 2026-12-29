@@ -292,7 +292,7 @@ jobs:
       - name: Verify H11 controls and budget rules
         run: |
           python -m pip install pytest==8.3.5
-          python -m pytest -q -p no:cacheprovider tests/full_application_rl/v13/local_generation_v3/test_h11_*.py tests/full_application_rl/v13/local_generation_v3/test_h12_*.py
+          python -m pytest -q -p no:cacheprovider tests/full_application_rl/v13/local_generation_v3/test_h11_*.py tests/full_application_rl/v13/local_generation_v3/test_h12_*.py tests/full_application_rl/v13/local_generation_v3/test_h13_*.py
 
       - name: Fetch the public history and pinned offline runtime
         run: |

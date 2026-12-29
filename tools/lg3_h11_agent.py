@@ -11,6 +11,8 @@ ASTRA = "gpt-6.3-astra"
 MODEL = "gpt-5.4-mini-2026-03-17"
 MODELS = (ASTRA, MODEL)
 MAX_CALLS = 12
+MAX_MATCHED_CALLS = 5 * MAX_CALLS
+MAX_MATCHED_OUTPUT = 16_384
 MAX_INPUT = 63_999
 MAX_OUTPUT = 4096
 _MAX_RESPONSE = 1_048_576
@@ -25,9 +27,9 @@ def _cost(rates, inputs, outputs, cached=0):
     return (units + 39) // 40
 
 
-def reserve_max(model):
+def reserve_max(model, output_limit=MAX_OUTPUT):
     """One launch, including the entire input and output limits at the higher rates."""
-    return _cost(_UPPER[model], MAX_INPUT, MAX_OUTPUT)
+    return _cost(_UPPER[model], MAX_INPUT, output_limit)
 
 
 _OPERATIONS = {
@@ -171,7 +173,7 @@ def _search(files, query):
     return found
 
 
-def _request(model, state, history, remaining):
+def _request(model, state, history, remaining, output_limit=MAX_OUTPUT):
     # A byte per token is a conservative bound for UTF-8 byte BPE. Count the
     # entire escaped wire request as well as 4096 tokens for server framing.
     recent = history.copy()
@@ -184,7 +186,7 @@ def _request(model, state, history, remaining):
             store=False,
             service_tier="default",
             reasoning=dict(effort="medium"),
-            max_output_tokens=MAX_OUTPUT,
+            max_output_tokens=output_limit,
         )
         if len(_json(payload)) + 4096 <= MAX_INPUT:
             return payload
@@ -204,7 +206,7 @@ def _request(model, state, history, remaining):
             raise ValueError
 
 
-def _receipt(response, model, seen, trace):
+def _receipt(response, model, seen, trace, output_limit=MAX_OUTPUT):
     trace["receipt_stage"] = "model"
     _check(response["status"] == "completed" and response["model"] == model)
     _check(response.get("error") is None and response.get("incomplete_details") is None)
@@ -217,7 +219,7 @@ def _receipt(response, model, seen, trace):
     usage = response["usage"]
     inputs, outputs = usage["input_tokens"], usage["output_tokens"]
     _check(type(inputs) is int and 0 < inputs <= MAX_INPUT)
-    _check(type(outputs) is int and 0 < outputs <= MAX_OUTPUT)
+    _check(type(outputs) is int and 0 < outputs <= output_limit)
     total = usage.get("total_tokens", inputs + outputs)
     _check(type(total) is int and total == inputs + outputs)
     trace["receipt_stage"] = "cache"
@@ -236,11 +238,11 @@ def _receipt(response, model, seen, trace):
         or bool(set(ttl) - {"ttl_30m_tokens", "ttl_12h_tokens"})
     )
     bill = (
-        reserve_max(model)
+        reserve_max(model, output_limit)
         if uncertain
         else (_cost(_STANDARD[model], inputs - writes, outputs, cached) + short * 10 + long * 20)
     )
-    _check(bill <= reserve_max(model))
+    _check(bill <= reserve_max(model, output_limit))
     trace["receipt_stage"] = "messages"
     output = response["output"]
     _check(type(output) is list)
@@ -317,7 +319,18 @@ def _apply(files, actions, api_key):
     return updated, results
 
 
-def solve(code, prompt, *, model, seconds, budget_micros, api_key, transport=None):
+def solve(
+    code,
+    prompt,
+    *,
+    model,
+    seconds,
+    budget_micros,
+    api_key,
+    transport=None,
+    max_calls=MAX_CALLS,
+    output_limit=MAX_OUTPUT,
+):
     """Return the full tree and private JSON evidence. Only 'submitted' is gradeable.
 
     The caller owns durable reservations and the outer kill deadline. A test transport
@@ -352,6 +365,8 @@ def solve(code, prompt, *, model, seconds, budget_micros, api_key, transport=Non
         _check(type(prompt) is str and prompt.strip() and api_key not in prompt)
         _check(type(model) is str and model in MODELS)
         _check(type(budget_micros) is int and budget_micros >= 0)
+        _check(type(max_calls) is int and 1 <= max_calls <= MAX_MATCHED_CALLS)
+        _check(type(output_limit) is int and MAX_OUTPUT <= output_limit <= MAX_MATCHED_OUTPUT)
         _check(type(seconds) in (float, int) and math.isfinite(seconds) and 0 <= seconds <= 1800)
         deadline = start + int(seconds * 1e9)
         state = _overview(files, prompt)
@@ -359,12 +374,12 @@ def solve(code, prompt, *, model, seconds, budget_micros, api_key, transport=Non
         return finish("invalid")
 
     send = _https if transport is None else transport
-    reserve = reserve_max(model)
+    reserve = reserve_max(model, output_limit)
     history = []
     seen = set()
-    for remaining in range(MAX_CALLS, 0, -1):
+    for remaining in range(max_calls, 0, -1):
         try:
-            payload = _request(model, state, history, remaining)
+            payload = _request(model, state, history, remaining, output_limit)
         except ValueError:
             return finish("invalid")
         now = monotonic_ns()
@@ -384,7 +399,7 @@ def solve(code, prompt, *, model, seconds, budget_micros, api_key, transport=Non
         response = None
         try:
             response = send(payload, api_key=api_key, timeout=(deadline - now) / 1e9)
-            text, receipt = _receipt(response, model, seen, call)
+            text, receipt = _receipt(response, model, seen, call, output_limit)
             call.update(receipt)
         except Exception as exc:
             # Never include provider messages, response bodies or exception details.
@@ -397,6 +412,10 @@ def solve(code, prompt, *, model, seconds, budget_micros, api_key, transport=Non
                 call["problem"] = "connection"
             elif type(response) is dict and response.get("status") == "incomplete":
                 call["problem"] = "incomplete"
+                details = response.get("incomplete_details")
+                reason = details.get("reason") if isinstance(details, dict) else None
+                if reason in ("max_output_tokens", "content_filter"):
+                    call["incomplete_reason"] = reason
             else:
                 call["problem"] = "invalid_receipt"
                 call.setdefault("receipt_stage", "decode")

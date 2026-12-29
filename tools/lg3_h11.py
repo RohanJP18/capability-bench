@@ -20,6 +20,7 @@ from experiments.full_application_rl.v13.local_generation_v3 import (
 from experiments.full_application_rl.v13.local_generation_v3 import h11_report as report
 from experiments.full_application_rl.v13.local_generation_v3 import h11_store as store
 from experiments.full_application_rl.v13.local_generation_v3 import h12_proof as proof
+from experiments.full_application_rl.v13.local_generation_v3 import h13_review as review
 from tools import lg3_h11_agent as agent
 from tools import lg3_h11_grade as grade
 from tools import lg3_h11_sources as src
@@ -119,13 +120,15 @@ def _config(args):
         repeat=args.repeat,
         screen_private_state=True,
         screen_seeded=True,
+        assessment="diagnostic_only",
     )
 
 
-def _grade(task, role, code, receipts, reference, seen, *, replay):
+def _grade(task, role, code, receipts, reference, seen, *, replay, isolated=False):
+    options = {"isolated": True} if isolated else {}
     if not replay:
         for _ in range(len(receipts), 2):
-            receipts.append(grade.run(code, task["suite"], roots=task["roots"]))
+            receipts.append(grade.run(code, task["suite"], roots=task["roots"], **options))
     require(len(receipts) == 2, "missing physical grade")
     for row in receipts:
         require(
@@ -133,7 +136,9 @@ def _grade(task, role, code, receipts, reference, seen, *, replay):
             "reused or unrelated receipt",
         )
         seen.add(row["execution_id"])
-    return grade.pair(*receipts, code=code, suite=task["suite"], role=role, reference=reference)
+    return grade.pair(
+        *receipts, code=code, suite=task["suite"], role=role, reference=reference, **options
+    )
 
 
 def witness(receipt, changed):
@@ -175,6 +180,11 @@ def controls(task, raw, seen, *, replay):
 def _reason(error):
     text = str(error).lower()
     for pattern, slug in (
+        ("missing numeric requirement", "missing_numeric_limit"),
+        ("request missing_numeric_limit", "missing_numeric_limit"),
+        ("request missing_public_rule", "missing_public_rule"),
+        ("request missing_field_rule", "missing_field_rule"),
+        ("request timing_dependency", "timing_dependency"),
         ("intervening", "overlap"),
         ("earlier witnessed", "no_early_fix"),
         ("witnessed late", "no_late_failure"),
@@ -223,6 +233,34 @@ def _rows(db, config):
     return src.archive() if config["source"] == "h10" else src.preview()
 
 
+def screen(task, groups):
+    """Check old and new requests against current disclosure rules without rewriting them."""
+    nodes = {node for issues in groups for node in issues}
+    if src.requires_internals(task, nodes, seeded=False):
+        return "private_state"
+    if src.requires_internals(task, nodes):
+        return "fixed_random_sequence"
+    if review.timing(task, nodes):
+        return "timing_dependency"
+    prompt = task["prompt"]
+    try:
+        src.check_numeric(prompt)
+    except Hold:
+        return "missing_numeric_limit"
+    for path, after in task["reference"].items():
+        before = task["starter"].get(path, b"")
+        if before == after:
+            continue
+        if any(line not in prompt for line in history.binding_changes(before, after)):
+            return "missing_field_rule"
+        old = src._requirements(before)
+        if any(
+            line not in prompt for k, line in src._requirements(after).items() if old.get(k) != line
+        ):
+            return "missing_public_rule"
+    return None
+
+
 def prepare(db, name, config):
     store.put(db, name, "config", config)
     admitted = []
@@ -266,6 +304,9 @@ def prepare(db, name, config):
                 not src.requires_internals(t, checks["noop"]["witness_nodes"]),
                 "implementation detail",
             )
+            reason = screen(t, [record[k][0]["issues"] for k in ("noop", "first") if k in record])
+            if reason:
+                raise Hold(f"request {reason}")
             record["task"] = t
             starters.add(t["hashes"][0])
             admitted.append(slot)
@@ -348,6 +389,11 @@ def solve(db, name, config, tasks):
             and os.getenv("GITHUB_RUN_ATTEMPT") == "1",
             "manual first run required",
         )
+    for task, checks in tasks:
+        targets = [checks["noop"]["witness_nodes"]]
+        if "chain" in checks:
+            targets.append(checks["chain"]["first"]["witness_nodes"])
+        need(not screen(task, targets), "incomplete public request")
     credential = _credential()
     store.put(db, name, "dispatch", dict(model=config["model"]))
     stop = ""
@@ -640,9 +686,15 @@ def main(argv=None):
                 from tools import lg3_h11_bundle
 
                 lg3_h11_bundle.publish(
-                    args.root, name, db, freeze, tasks, safe, recover=args.recover
+                    args.root,
+                    name,
+                    db,
+                    freeze,
+                    tasks,
+                    dict(safe, assessment="diagnostic_only"),
+                    recover=args.recover,
                 )
-        export(args.root, target, safe)
+        export(args.root, target, dict(safe, assessment="diagnostic_only"))
         print(
             f"{name} {args.stage}: {len(tasks)} tasks, "
             f"{store.used(db)} microdollars charged or reserved"

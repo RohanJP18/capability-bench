@@ -292,6 +292,17 @@ def behavior(docs):
     return "\n".join(paragraphs)[:1950]
 
 
+def check_numeric(body):
+    if re.search(
+        r"(?i)\b(?:smaller|larger|reduce|lower|raise|decrease|increase)\s+(?:the\s+)?(?:max|min|limit|threshold)",
+        body,
+    ):
+        need(
+            re.search(r"(?i)(?:\bto |\bat |\bof |\bis |[=<>:]\s*)\d+\b(?!\.\d)", body) is not None,
+            "missing numeric requirement",
+        )
+
+
 def _prompt(message, starter, reference):
     lines = []
     for raw in message.splitlines():
@@ -348,14 +359,7 @@ def _prompt(message, starter, reference):
             selected.append(desc)
     if selected:
         body += "\n\nPublic behavior\n" + "\n".join(selected)
-    if re.search(
-        r"(?i)\b(?:smaller|larger|reduce|lower|raise|decrease|increase)\s+(?:the\s+)?(?:max|min|limit|threshold)",
-        body,
-    ):
-        need(
-            re.search(r"(?i)(?:\bto |\bat |\bof |\bis |[=<>:]\s*)\d+\b(?!\.\d)", body) is not None,
-            "missing numeric requirement",
-        )
+    check_numeric(body)
     need(len(body.split()) >= 5 and not UNSAFE.search(body), "insufficient public request")
     return (
         "Update the Python package to satisfy this upstream request.\n\n"

@@ -12,16 +12,6 @@ _SIGNALS = {
     "followup": "follow-up",
     "shared_behavior": "shared behavior",
 }
-# Indexed by solves in a complete six-attempt sample.
-_DIFFICULTY = (
-    "Fairness audit required",
-    "Very difficult",
-    "Difficult",
-    "Ideal for reward variance",
-    "Moderate",
-    "Easy",
-    "Easy",
-)
 _USAGE = ("elapsed_ns", "tokens", "cost_micros")
 _SLUG = r"[a-z][a-z0-9_-]{0,63}"
 _REPOSITORY = r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}"
@@ -179,6 +169,7 @@ def public(run: dict) -> dict:
     tasks = [_task(task, metrics["attempts"]) for task in run["tasks"]]
     return dict(
         **metrics,
+        **({"assessment": "diagnostic_only"} if run.get("assessment") == "diagnostic_only" else {}),
         mode=_choice(run.get("mode"), ("controls", "api", "codex", "replay")),
         model=_text(run.get("model"), r"[A-Za-z0-9_./-]{0,100}"),
         rejected=dict(sorted(rejected.items())),
@@ -235,7 +226,7 @@ def _overview(run):
         label += " · " + next(iter(arms))
         arms = {}
     lines = [
-        "| Arm | Tasks | Solved / scored | Failed | Unscored | Median solve | Cost exposure |",
+        "| Arm | Tasks | Pass / checked | Checks failed | Unscored | Median pass | Cost exposure |",
         "|:--|--:|--:|--:|--:|--:|--:|",
         f"| {label} | {stats['tasks']} | {_result(stats)}",
         *[f"| {arm} | {row['tasks']} | {_result(row)}" for arm, row in arms.items()],
@@ -264,7 +255,6 @@ def _control(pair, expected):
 
 def _table(tasks, attempts, chains):
     variance = any(t["stats"]["variance"] for t in tasks)
-    complete_six = sum(t["stats"]["scored"] == 6 for t in tasks)
     if chains:
         explanation = (
             "For each task, the same tests run on the untouched starter, the original fix "
@@ -281,11 +271,9 @@ def _table(tasks, attempts, chains):
         "",
     ]
     if attempts:
-        columns += ["Solved / scored", "Unscored"]
+        columns += ["Pass / checked", "Unscored"]
         if variance:
             columns += ["p(1-p)"]
-        if complete_six:
-            columns += ["Difficulty"]
     lines += ["| " + " | ".join(columns) + " |", "|:--" * len(columns) + "|"]
     for i, task in enumerate(tasks, 1):
         row = [f"{i}. `{task['origin']}`", task["arm"]]
@@ -302,20 +290,18 @@ def _table(tasks, attempts, chains):
             if variance:
                 value = stats["variance"]
                 row.append(f"{value['numerator'] / value['denominator']:.3f}" if value else "n/a")
-            if complete_six:
-                row.append(_DIFFICULTY[stats["solved"]] if stats["scored"] == 6 else "n/a")
         lines.append("| " + " | ".join(row) + " |")
     lines.append("")
     if attempts:
         note = "Small samples. Solve rates describe these attempts only."
         if variance:
             note += " Empirical population variance requires every planned draw to be scored."
+        complete_six = sum(t["stats"]["scored"] == 6 for t in tasks)
         if complete_six:
             even = sum(t["stats"]["solved"] == t["stats"]["failed"] == 3 for t in tasks)
             lines += [
-                f"Among tasks with six scored attempts, **{even} of {complete_six}** recorded "
-                "3 solves and 3 failures. Difficulty labels are preliminary. "
-                "Check that failures reflect requirements in the public request.",
+                f"Raw results only. **{even} of {complete_six}** complete groups recorded "
+                "3 solves and 3 failures. These require H13 review.",
                 "",
             ]
         lines += [note, ""]
@@ -380,7 +366,11 @@ def _details(task, number, attempts, single):
         for i, draw in enumerate(task["draws"], 1):
             grade = draw["grade"]
             tests = f"{grade['passed']}/{grade['total'] - grade['skipped']}" if grade else "n/a"
-            label = f"**{draw['status'].title()}**"
+            label = {
+                "solved": "**Checks passed**",
+                "failed": "**Checks failed**",
+                "unscored": "**Unscored**",
+            }[draw["status"]]
             if draw["status"] != "solved":
                 label += f" `{draw['reason']}`"
             lines.append(
@@ -399,6 +389,9 @@ def markdown(run: dict) -> str:
     mode = "API" if data["mode"] == "api" else data["mode"].title()
     lines = [
         f"## {edition} · {mode} diagnostic",
+        "",
+        "**Raw checks only.** H13 review is required before using any outcome as a reward "
+        "or as evidence of difficulty. Variance below describes raw checks.",
         "",
         f"**Tasks selected** {len(tasks)} of {data['count']} · {data['scanned']:,} scanned · "
         f"{sum(data['rejected'].values()):,} rejected",

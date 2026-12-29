@@ -286,6 +286,23 @@ with os.fdopen(out, "w") as report:
 )
 _RUNTIME = key("h11-runtime", [sandbox.BASE, WHEELS, PROPERTY_WHEELS, digest(_SCRIPT.encode())])
 
+# Pytest may import a dependency with the same name as the task before exposing
+# the project path. H14 grades in a fresh process with those imports removed.
+_ISOLATED_SCRIPT = _SCRIPT.replace(
+    "    importlib.invalidate_caches()",
+    """    package_names = {os.path.basename(root).removesuffix(".py") for root in request["roots"]}
+    for module_name in list(sys.modules):
+        if module_name.split(".", 1)[0] in package_names:
+            del sys.modules[module_name]
+    importlib.invalidate_caches()
+    if "packaging" in package_names:
+        importlib.import_module("packaging")""",
+    1,
+)
+_ISOLATED_RUNTIME = key(
+    "h14-runtime", [sandbox.BASE, WHEELS, PROPERTY_WHEELS, digest(_ISOLATED_SCRIPT.encode())]
+)
+
 _OBSERVATION = {"collected", "passed", "failed", "skipped", "issues", "exit_code", "problem", "api"}
 _RECEIPT = _OBSERVATION | {
     "execution_id",
@@ -315,7 +332,7 @@ def _unique(names):
     )
 
 
-def _validate(record, inputs, suite):
+def _validate(record, inputs, suite, *, runtime=_RUNTIME):
     require(type(record) is dict and record.keys() == _RECEIPT, "invalid receipt")
     require(
         record["execution_id"]
@@ -325,7 +342,7 @@ def _validate(record, inputs, suite):
     require(valid_id(record["challenge"]) and valid_id(record["worker"]), "physical IDs")
     require(
         record["roots"] == inputs["roots"]
-        and record["runtime"] == _RUNTIME
+        and record["runtime"] == runtime
         and record["tree"] == key("h11-tree", inputs["code"])
         and record["suite"] == key("h11-tree", inputs["suite"]),
         "input drift",
@@ -383,14 +400,15 @@ def _object(pairs):
     return data
 
 
-def run(code, suite, *, roots):
+def run(code, suite, *, roots, isolated=False):
     """One fresh BuildKit dispatch. There is no retry, host fallback or output forwarding."""
     inputs = _inputs(code, suite, roots)
     challenge = os.urandom(32).hex()
     request = dict(challenge=challenge, **inputs)
     start = time.monotonic_ns()
+    script, runtime = (_ISOLATED_SCRIPT, _ISOLATED_RUNTIME) if isolated else (_SCRIPT, _RUNTIME)
     try:
-        raw = sandbox.batch(code | suite, _SCRIPT, (request,), timeout=180, property_tests=True)
+        raw = sandbox.batch(code | suite, script, (request,), timeout=180, property_tests=True)
         elapsed = time.monotonic_ns() - start
     except (sandbox.InfrastructureError, OSError, ValueError):
         raise Hold("sandbox unavailable or timed out") from None
@@ -410,12 +428,12 @@ def run(code, suite, *, roots):
         **payload,
         elapsed_ns=elapsed,
         roots=inputs["roots"],
-        runtime=_RUNTIME,
+        runtime=runtime,
         tree=key("h11-tree", inputs["code"]),
         suite=key("h11-tree", inputs["suite"]),
     )
     record["execution_id"] = _seal("h11-execution", record)
-    _validate(record, inputs, suite)
+    _validate(record, inputs, suite, runtime=runtime)
     return record
 
 
@@ -477,14 +495,15 @@ def _reference(ref, first, ids):
         )
 
 
-def pair(first, second, *, code, suite, reference=None, role="oracle"):
+def pair(first, second, *, code, suite, reference=None, role="oracle", isolated=False):
     """Recheck two physical receipts without new execution. Return private details."""
     require(role in ("oracle", "noop", "submission"), "unknown grade role")
     require((role == "oracle") == (reference is None), "oracle required only for other roles")
     require(type(first) is dict, "invalid grade")
     inputs = _inputs(code, suite, first.get("roots"))
+    runtime = _ISOLATED_RUNTIME if isolated else _RUNTIME
     for record in (first, second):
-        _validate(record, inputs, suite)
+        _validate(record, inputs, suite, runtime=runtime)
     ids = {k + "s": [first[k], second[k]] for k in ("execution_id", "worker", "challenge")}
     require(all(a != b for a, b in ids.values()), "reused physical execution")
     for record in (first, second):
@@ -526,7 +545,7 @@ def pair(first, second, *, code, suite, reference=None, role="oracle"):
         tree=first["tree"],
         suite=first["suite"],
         roots=first["roots"].copy(),
-        runtime=_RUNTIME,
+        runtime=runtime,
         elapsed_ns=first["elapsed_ns"] + second["elapsed_ns"],
         **ids,
     )

@@ -437,3 +437,34 @@ def test_invalid_receipt_diagnostic_is_only_a_stage(section):
     r, _ = run(response)
     assert r["terminal"] == "transport" and KEY not in str(r)
     assert r["calls"][0]["receipt_stage"] == section
+
+
+def test_matched_call_budget_is_enforced():
+    result, sent = run(reply(READ), reply(EDIT, submit=True, number=2), max_calls=1)
+    assert result["terminal"] == "invalid" and len(sent) == 1
+    assert json.loads(sent[0][0]["input"])["turns_left"] == 1
+    result, sent = run(reply(EDIT, submit=True), max_calls=agent.MAX_MATCHED_CALLS)
+    assert result["terminal"] == "submitted"
+    assert json.loads(sent[0][0]["input"])["turns_left"] == agent.MAX_MATCHED_CALLS
+
+
+def test_matched_output_limit_bounds_actual_reservation():
+    limit = 8192
+    ceiling = agent.reserve_max(agent.MODEL, limit)
+    assert ceiling > agent.reserve_max(agent.MODEL)
+    result, sent = run(
+        reply(EDIT, submit=True, model=agent.MODEL),
+        model=agent.MODEL,
+        output_limit=limit,
+        budget_micros=ceiling,
+    )
+    assert result["terminal"] == "submitted" and sent[0][0]["max_output_tokens"] == limit
+    assert result["calls"][0]["reserved_micros"] == ceiling
+
+
+def test_incomplete_response_publishes_only_known_reason():
+    result, _ = run(dict(status="incomplete", incomplete_details={"reason": "max_output_tokens"}))
+    assert result["terminal"] == "transport"
+    assert result["calls"][0]["incomplete_reason"] == "max_output_tokens"
+    result, _ = run(dict(status="incomplete", incomplete_details={"reason": "private snippet"}))
+    assert "incomplete_reason" not in result["calls"][0]
